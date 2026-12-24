@@ -30,7 +30,6 @@ import app.morphe.gui.ui.components.LocalFrameWindowScope
 import app.morphe.gui.util.AppNotifier
 import app.morphe.gui.util.DeviceMonitor
 import app.morphe.gui.util.X11UiScale
-import io.github.vinceglb.filekit.FileKit
 import java.awt.Dimension
 import java.awt.Taskbar
 import javax.imageio.ImageIO
@@ -48,9 +47,6 @@ fun launchGui(args: Array<String>) {
     try {
         WorkspaceManager.reapStaleWorkspaces()
     } catch (_: Exception) {}
-
-    // Initialize native file dialogs before use.
-    FileKit.init(appId = "app.morphe.desktop")
 
     // Use native look and feel for Swing fallbacks.
     try {

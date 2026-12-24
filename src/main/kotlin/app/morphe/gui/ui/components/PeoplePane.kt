@@ -1446,7 +1446,7 @@ private fun ProfileRow(
  */
 private fun monthRange(first: Instant?, latest: Instant?, locale: Locale): Pair<String, String?>? {
     if (first == null || latest == null) return null
-    val formatter = DateTimeFormatter.ofLocalizedPattern("yMMM").withLocale(locale)
+    val formatter = DateTimeFormatter.ofPattern("yMMM", locale)
     val zone = ZoneId.systemDefault()
     val firstMonth = first.atZone(zone).truncatedTo(ChronoUnit.DAYS).withDayOfMonth(1)
     val latestMonth = latest.atZone(zone).truncatedTo(ChronoUnit.DAYS).withDayOfMonth(1)
