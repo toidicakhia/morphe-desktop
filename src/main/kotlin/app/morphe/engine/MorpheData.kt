@@ -38,6 +38,9 @@ object MorpheData {
     /** Directory for cached app icons extracted from APKs. */
     val appIconsDir: File by lazy { File(root, "app-icons").also { it.mkdirs() } }
 
+    /** Directory for cached content translations. */
+    val translationsDir: File by lazy { File(root, "translations").also { it.mkdirs() } }
+
     /** Directory for temporary patcher scratch files. */
     val tmpDir: File by lazy { File(root, "tmp").also { it.mkdirs() } }
 
@@ -47,8 +50,17 @@ object MorpheData {
     /** Directory for the kept original APKs of patched apps, see [OriginalApkStore]. */
     val originalApksDir: File get() = File(root, "original-apks")
 
+    /** Directory for the original APKs fetched by download helpers. */
+    val downloadedApksDir: File get() = File(root, "downloaded-apks")
+
+    /** Directory for the scratch folders of running download helper requests. */
+    val helperRequestsDir: File get() = File(root, "helper-requests")
+
     /** Configuration file path. */
     val configFile: File get() = File(root, "config.json")
+
+    /** Cached JSON payload of the remote source blocklist so offline launches still enforce it. */
+    val blockedSourcesCacheFile: File get() = File(root, "blocked-sources.json")
 
     /** Default signing keystore file. */
     val defaultKeystoreFile: File get() = File(root, "morphe.keystore")

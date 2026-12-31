@@ -30,6 +30,9 @@ import app.morphe.gui.batch.BatchInstallOutcome
 import app.morphe.gui.batch.BatchItemState
 import app.morphe.gui.batch.BatchPatchItem
 import app.morphe.gui.batch.BatchPhase
+import app.morphe.gui.helpers.ApkDownloadProblem
+import app.morphe.gui.helpers.ApkDownloadStage
+import app.morphe.gui.ui.components.ContentWithTrailing
 import app.morphe.gui.ui.components.FormFactorBadge
 import app.morphe.gui.ui.components.MorpheAppAvatar
 import app.morphe.gui.ui.components.MorpheAvatarSize
@@ -39,7 +42,7 @@ import app.morphe.gui.ui.components.MorpheButton
 import app.morphe.gui.ui.components.MorpheButtonSize
 import app.morphe.gui.ui.components.MorpheButtonVariant
 import app.morphe.gui.ui.components.MorphePanel
-import app.morphe.gui.ui.components.parseHexColor
+import app.morphe.gui.ui.components.appAccentColor
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.screens.patching.components.PatchingReportButton
 import app.morphe.gui.ui.theme.MorpheTheme
@@ -51,6 +54,8 @@ import app.morphe.morphe_desktop.generated.resources.*
 import java.io.File
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
+
+private val CardTextMinWidth = 120.dp
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -76,7 +81,7 @@ internal fun BatchItemCard(
     modifier: Modifier = Modifier,
 ) {
     val isExcluded = item.state == BatchItemState.EXCLUDED
-    val accentColor = parseHexColor(item.appIconColorHex, MorpheTheme.colors.primary)
+    val accentColor = appAccentColor(item.appIconColorHex)
     val iconSources = remember(
         item.outputApkPath,
         item.source?.file?.path,
@@ -127,38 +132,50 @@ internal fun BatchItemCard(
                     icon = appIcon,
                 )
 
-                Column(modifier = Modifier.weight(1f)) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    ) {
+                ContentWithTrailing(
+                    minContentWidth = CardTextMinWidth,
+                    gap = 8.dp,
+                    modifier = Modifier.weight(1f),
+                    trailing = {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        ) {
+                            if (isBusy) {
+                                LoadingIndicator(
+                                    modifier = Modifier.size(18.dp),
+                                    color = MorpheTheme.colors.primary,
+                                )
+                            }
+                            ItemStatusBadges(item = item)
+                        }
+                    },
+                ) {
+                    Column {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            Text(
+                                text = item.appName,
+                                style = MorpheTheme.typography.titleMedium,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f, fill = false),
+                            )
+                            FormFactorBadge(formFactor = item.formFactor)
+                        }
+
                         Text(
-                            text = item.appName,
-                            style = MorpheTheme.typography.titleMedium,
-                            color = MaterialTheme.colorScheme.onSurface,
+                            text = item.packageName,
+                            style = MorpheTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f, fill = false),
                         )
-                        FormFactorBadge(formFactor = item.formFactor)
                     }
-
-                    Text(
-                        text = item.packageName,
-                        style = MorpheTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
                 }
-
-                if (isBusy) {
-                    LoadingIndicator(
-                        modifier = Modifier.size(18.dp),
-                        color = MorpheTheme.colors.primary,
-                    )
-                }
-                ItemStatusBadges(item = item)
             }
 
             val detailText = buildDetailText(item)
@@ -216,6 +233,7 @@ internal fun BatchItemCard(
                                 icon = MorpheIcons.Download,
                                 variant = MorpheButtonVariant.OUTLINED,
                                 size = MorpheButtonSize.COMPACT,
+                                enabled = !item.isFetching,
                                 onClick = onDownloadApk,
                             )
                         }
@@ -335,9 +353,10 @@ internal fun BatchItemCard(
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun ItemStatusBadges(item: BatchPatchItem) {
-    Row(
+    FlowRow(
         horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalAlignment = Alignment.CenterVertically,
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+        itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         if (item.useMount && item.state != BatchItemState.EXCLUDED) {
             MorpheBadge(
@@ -412,7 +431,7 @@ private fun ItemStatusBadges(item: BatchPatchItem) {
 }
 
 @Composable
-private fun buildDetailText(item: BatchPatchItem): String? = when (item.state) {
+private fun buildDetailText(item: BatchPatchItem): String? = item.helperFetch?.let { helperFetchText(it) } ?: when (item.state) {
     BatchItemState.NEEDS_APK -> {
         val wrongPkg = item.message
         if (!wrongPkg.isNullOrBlank()) {
@@ -450,5 +469,25 @@ private fun buildDetailText(item: BatchPatchItem): String? = when (item.state) {
             }
         }
         parts.takeIf { it.isNotEmpty() }?.joinToString(" · ")
+    }
+}
+
+@Composable
+private fun helperFetchText(stage: ApkDownloadStage): String = when (stage) {
+    ApkDownloadStage.Waiting -> stringResource(Res.string.batch_helper_waiting)
+    is ApkDownloadStage.Downloading -> {
+        val fraction = stage.progress?.fraction
+        if (fraction != null) {
+            stringResource(Res.string.batch_helper_downloading_percent, "${(fraction * 100).toInt()}%")
+        } else {
+            stringResource(Res.string.batch_helper_downloading)
+        }
+    }
+    ApkDownloadStage.Checking -> stringResource(Res.string.download_helper_step_checking)
+    ApkDownloadStage.CancelledInHelper -> stringResource(Res.string.batch_helper_cancelled)
+    is ApkDownloadStage.Failed -> when (val problem = stage.problem) {
+        is ApkDownloadProblem.Helper -> problem.message ?: stringResource(Res.string.batch_helper_failed)
+        is ApkDownloadProblem.WrongFile -> stringResource(Res.string.batch_helper_wrong_file)
+        ApkDownloadProblem.NotSaved -> stringResource(Res.string.download_helper_not_saved_body)
     }
 }

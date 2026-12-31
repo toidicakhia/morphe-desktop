@@ -22,6 +22,7 @@ import app.morphe.engine.model.VersionStatus
 import app.morphe.engine.patches.SupportedAppCatalog
 import app.morphe.engine.patches.resolveVersionStatus
 import app.morphe.engine.util.AdbException
+import app.morphe.engine.util.Logger
 import app.morphe.gui.BatchPatcherScreenRoute
 import app.morphe.gui.LocalExitApplication
 import app.morphe.gui.LocalIsPatching
@@ -38,26 +39,34 @@ import app.morphe.gui.data.model.PatchSourceType
 import app.morphe.gui.data.repository.AppUpdateManager
 import app.morphe.gui.data.repository.AppUpdateState
 import app.morphe.gui.data.repository.PatchSourceManager
+import app.morphe.gui.data.repository.writeManagerSources
 import app.morphe.gui.navigateComplex
 import app.morphe.gui.ui.components.LocalSettingsState
 import app.morphe.gui.ui.components.MorpheErrorBar
+import app.morphe.gui.ui.components.MorpheToastState
 import app.morphe.gui.ui.components.PatchSourceDialog
 import app.morphe.gui.ui.components.SettingsPage
 import app.morphe.gui.ui.components.SourcesPage
 import app.morphe.gui.ui.screens.home.components.ForgetConfirmDialog
 import app.morphe.gui.ui.screens.home.components.FullScreenDropZone
+import app.morphe.gui.ui.screens.home.components.FullWindowDropOverlay
 import app.morphe.gui.ui.screens.home.components.HeaderBar
+import app.morphe.gui.ui.screens.home.components.HideAppConfirmDialog
+import app.morphe.gui.ui.screens.home.components.HomeAppEntry
 import app.morphe.gui.ui.screens.home.components.HomeBanners
 import app.morphe.gui.ui.screens.home.components.HomeSplitLayout
 import app.morphe.gui.ui.screens.home.components.PatchedAppDetailDialog
+import app.morphe.gui.ui.screens.home.components.UnhideAllConfirmDialog
 import app.morphe.gui.ui.screens.home.components.UninstallConfirmDialog
 import app.morphe.gui.ui.screens.home.components.VersionWarningDialog
+import app.morphe.gui.ui.screens.home.components.AppListFilter
 import app.morphe.gui.ui.screens.home.components.handleContinue
 import app.morphe.gui.ui.screens.home.components.openFilesPicker
 import app.morphe.gui.ui.screens.home.components.proceedToPatching
 import app.morphe.gui.ui.theme.Defaults
 import app.morphe.gui.ui.theme.backgrounds.startBackgroundMotion
 import app.morphe.gui.util.LocalPatchSourceHeader
+import app.morphe.gui.util.MorpheFilePicker
 import app.morphe.gui.util.PatchException
 import app.morphe.gui.util.getUserMessage
 import app.morphe.gui.util.humanizePatchLoadError
@@ -71,11 +80,14 @@ import app.morphe.gui.util.sourceVersionMap
 import app.morphe.morphe_desktop.generated.resources.*
 import java.awt.Desktop
 import java.io.File
+import java.io.IOException
 import java.util.UUID
 import kotlin.math.abs
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.jetbrains.compose.resources.getPluralString
 import org.jetbrains.compose.resources.getString
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
@@ -108,7 +120,9 @@ fun HomeScreenContent(
     val patchSourceManager: PatchSourceManager = koinInject()
     val batchPatchCoordinator: BatchPatchCoordinator = koinInject()
     val appUpdateManager: AppUpdateManager = koinInject()
+    val toastState: MorpheToastState = koinInject()
     val allSources by patchSourceManager.allSources.collectAsState()
+    val blockedSources by patchSourceManager.blockedSources.collectAsState()
     val batchState by batchPatchCoordinator.state.collectAsState()
     val savedBatchQueue by batchPatchCoordinator.savedQueue.collectAsState()
     val isBatchRunning = batchState?.isActive == true
@@ -228,11 +242,140 @@ fun HomeScreenContent(
     }
 
     var detailRecord by remember { mutableStateOf<PatchedAppRecord?>(null) }
+    var inspectedPackage by remember { mutableStateOf<String?>(null) }
+    var hideConfirmEntry by remember { mutableStateOf<HomeAppEntry?>(null) }
+    var unhideAllConfirmCount by remember { mutableStateOf<Int?>(null) }
+    val hidePackagesWithToast: (Collection<String>) -> Unit = { pkgs ->
+        val clean = pkgs.filter { it.isNotBlank() }.distinct()
+        if (clean.isNotEmpty()) {
+            viewModel.hidePackages(clean)
+            if (inspectedPackage in clean && uiState.appListFilter != AppListFilter.HIDDEN) {
+                inspectedPackage = null
+            }
+            coroutineScope.launch {
+                toastState.show(getPluralString(Res.plurals.home_apps_hidden_toast, clean.size, clean.size))
+            }
+        }
+    }
+    val unhidePackagesWithToast: (Collection<String>) -> Unit = { pkgs ->
+        val clean = pkgs.filter { it.isNotBlank() }.distinct()
+        if (clean.isNotEmpty()) {
+            viewModel.unhidePackages(clean)
+            if (inspectedPackage in clean && uiState.appListFilter == AppListFilter.HIDDEN) {
+                inspectedPackage = null
+            }
+            coroutineScope.launch {
+                toastState.show(getPluralString(Res.plurals.home_apps_unhidden_toast, clean.size, clean.size))
+            }
+        }
+    }
+    val unhideAllWithToast: (Int) -> Unit = { count ->
+        viewModel.unhideAllPackages()
+        if (uiState.appListFilter == AppListFilter.HIDDEN) {
+            inspectedPackage = null
+        }
+        if (count > 0) {
+            coroutineScope.launch {
+                toastState.show(getPluralString(Res.plurals.home_apps_unhidden_toast, count, count))
+            }
+        }
+    }
+    hideConfirmEntry?.let { entry ->
+        HideAppConfirmDialog(
+            entry = entry,
+            onDismiss = { hideConfirmEntry = null },
+            onConfirm = {
+                hideConfirmEntry = null
+                hidePackagesWithToast(listOf(entry.packageName))
+            },
+        )
+    }
+    unhideAllConfirmCount?.let { count ->
+        UnhideAllConfirmDialog(
+            count = count,
+            onDismiss = { unhideAllConfirmCount = null },
+            onConfirm = {
+                unhideAllConfirmCount = null
+                unhideAllWithToast(count)
+            },
+        )
+    }
     val onShowDetail: (PatchedAppRecord) -> Unit = { detailRecord = it }
+    LaunchedEffect(uiState.isAnalyzing, uiState.apkInfo?.filePath) {
+        if (uiState.isAnalyzing || uiState.apkInfo != null) inspectedPackage = null
+    }
+    LaunchedEffect(uiState.supportedApps, uiState.patchedRecords, inspectedPackage) {
+        val pkg = inspectedPackage ?: return@LaunchedEffect
+        val stillPresent = uiState.supportedApps.any { it.packageName == pkg } ||
+            uiState.patchedRecords.any { it.packageName == pkg }
+        if (!stillPresent) inspectedPackage = null
+    }
+    val openPatchedFolder: (PatchedAppRecord) -> Unit = { record ->
+        coroutineScope.launch(Dispatchers.IO) {
+            try {
+                val parent = File(record.outputApkPath).parentFile
+                if (parent != null && parent.exists()) Desktop.getDesktop().open(parent)
+            } catch (_: Exception) {}
+        }
+    }
     var bundleVersionsBySource by remember { mutableStateOf(emptyMap<String, List<BundleRelease>>()) }
     var showAddSourceDialog by remember { mutableStateOf(false) }
     var preparingPatch by remember { mutableStateOf(false) }
     var patchPrepProgress by remember { mutableStateOf<Pair<String, Float>?>(null) }
+    val repatchRecord: (PatchedAppRecord, String, Map<String, BundleChoice>, String?) -> Unit =
+        { record, apkPath, overrides, chosenSource ->
+            coroutineScope.launch {
+                if (viewModel.isBatchRunning()) {
+                    viewModel.showError(getString(Res.string.batch_patch_already_running))
+                    return@launch
+                }
+                preparingPatch = true
+                patchPrepProgress = null
+                try {
+                    viewModel.resolvePatchFilesFor(record, overrides, chosenSource) { name, pct ->
+                        patchPrepProgress = name to pct
+                    }
+                        .onSuccess { [files, names] ->
+                            detailRecord = null
+                            if (isSimple) {
+                                val config = viewModel.createSimpleRepatchConfig(record, apkPath, files.map { File(it) }, chosenSource)
+                                // Fall back to manual patch selection if the source has no default patches to apply.
+                                if (config.enabledPatches.isEmpty()) launchPatch(record, apkPath, files, names)
+                                else navController.navigateComplex(PatchingScreenRoute, config)
+                            } else {
+                                launchPatch(record, apkPath, files, names)
+                            }
+                        }
+                        .onFailure {
+                            val userMsg = (it as? PatchException)?.getUserMessage()
+                                ?: (it as? AdbException)?.getUserMessage()
+                                ?: humanizePatchLoadError(it)
+                            viewModel.showError(userMsg)
+                        }
+                } finally {
+                    preparingPatch = false
+                    patchPrepProgress = null
+                }
+            }
+        }
+    val onQuickRepatch: (PatchedAppRecord) -> Unit = { record ->
+        if (!preparingPatch) {
+            val inputExists = File(record.inputApkPath).exists()
+            val compatible = viewModel.compatiblePatchSourcesFor(record.packageName)
+            val preferred = uiState.preferredPatchSourceByPackage[record.packageName]
+            val chosenSource = if (isSimple) {
+                preferred?.let { pref -> compatible.firstOrNull { it.name.equals(pref, ignoreCase = true) }?.name }
+                    ?: compatible.firstOrNull()?.name
+            } else {
+                null
+            }
+            if (inputExists && (!isSimple || chosenSource != null) && compatible.isNotEmpty()) {
+                repatchRecord(record, record.inputApkPath, emptyMap(), chosenSource)
+            } else {
+                detailRecord = record
+            }
+        }
+    }
     val activeSources = viewModel.activePatchSources()
     val detailRecordSources = detailRecord?.let { viewModel.activePatchSourcesFor(it) } ?: activeSources
     val detailCompatibleSources = detailRecord?.let { viewModel.compatiblePatchSourcesFor(it.packageName) } ?: emptyList()
@@ -262,13 +405,44 @@ fun HomeScreenContent(
         )
     }
 
+    val importSources: (List<PatchSource>) -> Unit = { imported ->
+        coroutineScope.launch {
+            val added = patchSourceManager.importSources(imported)
+            val skipped = imported.size - added
+            toastState.show(
+                if (skipped == 0) {
+                    getPluralString(Res.plurals.sources_import_added, added, added)
+                } else {
+                    getString(Res.string.sources_import_added_and_skipped, added, skipped)
+                }
+            )
+        }
+    }
+    val exportSources: () -> Unit = {
+        coroutineScope.launch {
+            val file = MorpheFilePicker.saveFile(
+                title = getString(Res.string.sources_export),
+                baseName = "morphe_sources",
+                extension = "json",
+            ) ?: return@launch
+            val message = try {
+                withContext(Dispatchers.IO) { file.writeText(writeManagerSources(allSources)) }
+                Res.string.sources_export_success
+            } catch (e: IOException) {
+                Logger.error("Failed to export sources", e)
+                Res.string.sources_export_failed
+            }
+            toastState.show(getString(message))
+        }
+    }
+
     var openChangelogToken by remember { mutableIntStateOf(0) }
     var isChangelogOpen by remember { mutableStateOf(false) }
 
     detailRecord?.let { record ->
         val recordSources = remember(record, allSources) { viewModel.activePatchSourcesFor(record) }
         val compSources = remember(record, allSources) { viewModel.compatiblePatchSourcesFor(record.packageName) }
-        val updateInfo = remember(record) { viewModel.recallUpdateInfo(record) }
+        val updateInfo = remember(record, uiState.updateInfoByPackage) { viewModel.recallUpdateInfo(record) }
         PatchedAppDetailDialog(
             record = record,
             state = uiState.patchedStates[record.packageName] ?: PatchedAppState.PATCHED,
@@ -278,6 +452,7 @@ fun HomeScreenContent(
             activeSources = recordSources,
             compatibleSources = compSources,
             allSources = allSources,
+            blockedSourceIds = blockedSources.keys,
             bundleVersionsBySource = bundleVersionsBySource,
             isSimple = isSimple,
             onSetSourceEnabled = { id, enabled ->
@@ -308,47 +483,10 @@ fun HomeScreenContent(
             preparingPatch = preparingPatch,
             patchPrepProgress = patchPrepProgress,
             onPatchWith = { apkPath, overrides, chosenSource ->
-                coroutineScope.launch {
-                    if (viewModel.isBatchRunning()) {
-                        viewModel.showError(getString(Res.string.batch_patch_already_running))
-                        return@launch
-                    }
-                    preparingPatch = true
-                    patchPrepProgress = null
-                    try {
-                        viewModel.resolvePatchFilesFor(record, overrides, chosenSource) { name, pct ->
-                            patchPrepProgress = name to pct
-                        }
-                            .onSuccess { [files, names] ->
-                                detailRecord = null
-                                if (isSimple) {
-                                    val config = viewModel.createSimpleRepatchConfig(record, apkPath, files.map { File(it) }, chosenSource)
-                                    navController.navigateComplex(PatchingScreenRoute, config)
-                                } else {
-                                    launchPatch(record, apkPath, files, names)
-                                }
-                            }
-                            .onFailure {
-                                val userMsg = (it as? PatchException)?.getUserMessage()
-                                    ?: (it as? AdbException)?.getUserMessage()
-                                    ?: humanizePatchLoadError(it)
-                                viewModel.showError(userMsg)
-                            }
-                    } finally {
-                        preparingPatch = false
-                        patchPrepProgress = null
-                    }
-                }
+                repatchRecord(record, apkPath, overrides, chosenSource)
             },
             onForget = { onForget(record.packageName) },
-            onOpenFolder = {
-                coroutineScope.launch(Dispatchers.IO) {
-                    try {
-                        val parent = File(record.outputApkPath).parentFile
-                        if (parent != null && parent.exists()) Desktop.getDesktop().open(parent)
-                    } catch (_: Exception) {}
-                }
-            },
+            onOpenFolder = { openPatchedFolder(record) },
             onInstall = { viewModel.installPatchedApp(record.packageName) },
             onUninstall = { onUninstall(record.packageName) },
             installing = uiState.installingPackage == record.packageName,
@@ -371,8 +509,6 @@ fun HomeScreenContent(
             modifier = Modifier
                 .fillMaxSize()
         ) {
-            val padding = 24.dp
-
             val resolvedSnapshot = viewModel.getResolvedSourcesSnapshot()
             // Patch sources providing patches for the selected APK.
             val patchSourcesForSelectedApk: List<String> = uiState.apkInfo?.let { info ->
@@ -531,6 +667,7 @@ fun HomeScreenContent(
                             installation = appUpdateManager.installation,
                             isPatching = isPatching,
                             hideUpdateBanner = isChangelogOpen && uiState.selectedPage == HomePage.SETTINGS,
+                            blockedSourcesCount = blockedSources.size,
                             onStartUpdate = { info ->
                                 appUpdateManager.startUpdate(info, { isPatching }, exitApplication)
                             },
@@ -550,7 +687,6 @@ fun HomeScreenContent(
                             onDismissUpdateVersion = { viewModel.dismissUpdateForVersion() },
                             onDismissMultiSourceHint = { viewModel.dismissMultiSourceHint() },
                             onManageSources = { openPage(HomePage.SOURCES) },
-                            onDismissSourcesFailed = { viewModel.dismissSourcesFailedBanner() },
                             onShowChangelog = {
                                 isChangelogOpen = true
                                 openChangelogToken++
@@ -572,14 +708,15 @@ fun HomeScreenContent(
                                 HomePage.SOURCES -> {
                                     val snapshot = viewModel.getResolvedSourcesSnapshot()
                                     val details = remember(snapshot) { snapshot.sourceDetailsMap() }
-                                    val openSourceScreen: (String) -> Unit = { sourceId ->
+                                    val openSourceScreen: (String, Boolean) -> Unit = { sourceId, changelogOnly ->
                                         coroutineScope.launch {
                                             patchSourceManager.switchSource(sourceId)
-                                            navController.navigate(PatchesScreenRoute)
+                                            navController.navigate(PatchesScreenRoute(showChangelogOnly = changelogOnly))
                                         }
                                     }
                                     SourcesPage(
                                         sources = allSources,
+                                        blockedSources = blockedSources,
                                         sourceDetails = details,
                                         totalPatches = snapshot?.unionPatches?.size ?: 0,
                                         totalApps = remember(details) { details.values.flatMap { d -> d.apps.map { it.packageName } }.toSet().size },
@@ -597,7 +734,7 @@ fun HomeScreenContent(
                                                 viewModel.retryLoadPatches()
                                             }
                                         },
-                                        isLoading = uiState.isLoadingPatches,
+                                        isLoading = uiState.isUpdatingSources,
                                         reloadingSourceIds = uiState.reloadingSourceIds,
                                         onToggleEnabled = { id, enabled ->
                                             coroutineScope.launch {
@@ -607,6 +744,8 @@ fun HomeScreenContent(
                                         onAdd = { source, position ->
                                             coroutineScope.launch { patchSourceManager.addSource(source, position - 1) }
                                         },
+                                        onImport = importSources,
+                                        onExport = exportSources,
                                         onEdit = { updated, orderedIds ->
                                             coroutineScope.launch {
                                                 patchSourceManager.updateSource(updated)
@@ -631,7 +770,6 @@ fun HomeScreenContent(
                                 HomePage.APPS -> {
                                     HomeSplitLayout(
                                         uiState = if (activeApkInfo != null) uiState.copy(apkInfo = activeApkInfo) else uiState,
-                                        padding = padding,
                                         sourceNamesByPackage = sourceNamesByPackage,
                                         patchSourcesForSelectedApk = patchSourcesForSelectedApk,
                                         selectedPatchSource = effectiveSimplePatchSource,
@@ -658,6 +796,21 @@ fun HomeScreenContent(
                                         onBatchPatchSelected = { pkgs ->
                                             viewModel.enqueueBatchTargets(pkgs.map { BatchTarget(it) })
                                         },
+                                        onRequestHideApp = { hideConfirmEntry = it },
+                                        onHidePackages = hidePackagesWithToast,
+                                        onUnhidePackages = unhidePackagesWithToast,
+                                        onRequestUnhideAll = { unhideAllConfirmCount = it },
+                                        selectedPackage = inspectedPackage,
+                                        onSelectPackage = { inspectedPackage = it },
+                                        groupBySource = uiState.groupBySource,
+                                        onGroupBySourceChange = { viewModel.setGroupBySource(it) },
+                                        sourceOrder = allSources.map { it.name },
+                                        onQuickRepatch = onQuickRepatch,
+                                        onInstallPatched = { viewModel.installPatchedApp(it) },
+                                        onOpenPatchedFolder = openPatchedFolder,
+                                        installingPackage = uiState.installingPackage,
+                                        preparingPatch = preparingPatch,
+                                        patchPrepProgress = patchPrepProgress,
                                         modifier = Modifier.fillMaxSize(),
                                     )
                                 }
@@ -676,6 +829,10 @@ fun HomeScreenContent(
                 }
             }
         }
+
+                FullWindowDropOverlay(
+                    visible = uiState.isDragHovering && uiState.selectedPage == HomePage.APPS && !uiState.isAnalyzing,
+                )
 
                 // Custom error notification bar replacing Material3 Snackbar.
                 uiState.error?.let { error ->

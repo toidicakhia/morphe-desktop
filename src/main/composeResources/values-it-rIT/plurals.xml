@@ -4,9 +4,13 @@
         <item quantity="one">Non è stato possibile caricare %1$d fonte di patch. Utilizzo quelle caricate correttamente</item>
         <item quantity="other">Non è stato possibile caricare %1$d fonti di patch. Utilizzo quelle caricate correttamente</item>
     </plurals>
-    <plurals name="home_banner_update_available">
-        <item quantity="one">%1$d applicazione modificata ha un aggiornamento disponibile</item>
-        <item quantity="other">%1$d applicazioni modificate hanno aggiornamenti disponibili</item>
+    <plurals name="home_inspector_device_patched_count">
+        <item quantity="one">%1$d app patchata installata</item>
+        <item quantity="other">%1$d app patchate installate</item>
+    </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d sorgente patch bloccata è stata disabilitata. Revisionala e rimuovila in Sorgenti</item>
+        <item quantity="other">%1$d sorgenti patch bloccate sono state disabilitate. Revisionale e rimuovile in Sorgenti</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Salvata %1$d riga in %2$s</item>
@@ -15,6 +19,10 @@
     <plurals name="count_sources">
         <item quantity="one">%1$d fonte</item>
         <item quantity="other">%1$d fonti</item>
+    </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d sorgente aggiunta</item>
+        <item quantity="other">%1$d sorgenti aggiunte</item>
     </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d libreria</item>
@@ -55,6 +63,18 @@
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d modifica</item>
         <item quantity="other">%1$d modifiche</item>
+    </plurals>
+    <plurals name="home_seconds_ago">
+        <item quantity="one">%1$d sec fa</item>
+        <item quantity="other">%1$d sec fa</item>
+    </plurals>
+    <plurals name="home_minutes_ago">
+        <item quantity="one">%1$d min fa</item>
+        <item quantity="other">%1$d min fa</item>
+    </plurals>
+    <plurals name="home_hours_ago">
+        <item quantity="one">%1$do fa</item>
+        <item quantity="other">%1$do fa</item>
     </plurals>
     <plurals name="changelog_days_ago">
         <item quantity="one">%1$d giorno fa</item>
@@ -133,5 +153,49 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s commit</item>
         <item quantity="other">+%1$s commit</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Mostra %1$d applicazione nascosta</item>
+        <item quantity="other">Mostra %1$d app nascoste</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d app nascosta</item>
+        <item quantity="other">%1$d app nascoste</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d app mostrata</item>
+        <item quantity="other">%1$d app mostrate</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d applicazione nascosta tornerà nell'elenco delle app</item>
+        <item quantity="other">Tutte le %1$d app nascoste torneranno all'elenco delle app</item>
+    </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d app patchata</item>
+        <item quantity="other">%1$d app patchate</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Patching fallito per %1$d app</item>
+        <item quantity="other">Patching fallito per %1$d app</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d app installata</item>
+        <item quantity="other">%1$d app installate</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Errore nell'installazione di %1$d app</item>
+        <item quantity="other">Errore nell'installazione di %1$d app</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">Installata %1$d app su %2$d</item>
+        <item quantity="other">Installate %1$d app su %2$d</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s installato su %2$d di %3$d dispositivo</item>
+        <item quantity="other">%1$s installato su %2$d di %3$d dispositivi</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s montato su %2$d di %3$d dispositivo</item>
+        <item quantity="other">%1$s montato su %2$d di %3$d dispositivi</item>
     </plurals>
 </resources>

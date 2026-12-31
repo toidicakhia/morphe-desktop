@@ -4,9 +4,13 @@
         <item quantity="one">%1$d पैच सोर्स लोड नहीं हो सका। सफलतापूर्वक लोड हुए सोर्स का उपयोग किया जा रहा है</item>
         <item quantity="other">%1$d पैच सोर्स लोड नहीं हुए। सफलतापूर्वक लोड हुए सोर्स का उपयोग किया जा रहा है</item>
     </plurals>
-    <plurals name="home_banner_update_available">
-        <item quantity="one">%1$d पैच किए गए ऐप के लिए अपडेट उपलब्ध है</item>
-        <item quantity="other">%1$d पैच किए गए ऐपों के लिए अपडेट उपलब्ध हैं</item>
+    <plurals name="home_inspector_device_patched_count">
+        <item quantity="one">%1$d पैच किया गया ऐप इंस्टॉल किया गया</item>
+        <item quantity="other">%1$d पैच किए गए ऐप इंस्टॉल किए गए</item>
+    </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d ब्लॉक किया गया पैच स्रोत अक्षम कर दिया गया था। इसे Sources में देखें और हटा दें</item>
+        <item quantity="other">%1$d ब्लॉक किए गए पैच स्रोत अक्षम कर दिए गए थे। उन्हें Sources में देखें और हटा दें</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">%2$s में %1$d लाइन सेव की गई</item>
@@ -15,6 +19,10 @@
     <plurals name="count_sources">
         <item quantity="one">%1$d सोर्स</item>
         <item quantity="other">%1$d सोर्स</item>
+    </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d सोर्स जोड़ा गया है</item>
+        <item quantity="other">%1$d सोर्स जोड़े गए हैं</item>
     </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d लाइब्रेरी</item>
@@ -55,6 +63,18 @@
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d बदलाव</item>
         <item quantity="other">%1$d बदलाव</item>
+    </plurals>
+    <plurals name="home_seconds_ago">
+        <item quantity="one">%1$d सेकंड पहले</item>
+        <item quantity="other">%1$d सेकंड पहले</item>
+    </plurals>
+    <plurals name="home_minutes_ago">
+        <item quantity="one">%1$d मिनट पहले</item>
+        <item quantity="other">%1$d मिनट पहले</item>
+    </plurals>
+    <plurals name="home_hours_ago">
+        <item quantity="one">%1$d घंटे पहले</item>
+        <item quantity="other">%1$d घंटे पहले</item>
     </plurals>
     <plurals name="changelog_days_ago">
         <item quantity="one">%1$d दिन पहले</item>
@@ -133,5 +153,49 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s कमिट</item>
         <item quantity="other">+%1$s कमिट्स</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">%1$d छिपा हुआ ऐप दिखाएं</item>
+        <item quantity="other">%1$d छिपे हुए ऐप दिखाएं</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d ऐप छिपा हुआ</item>
+        <item quantity="other">%1$d ऐप्स छिपे हुए</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d ऐप अनहाइड किया गया</item>
+        <item quantity="other">%1$d ऐप्स अनहाइड किए गए</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d छिपा हुआ ऐप आपकी ऐप सूची में वापस आ जाएगा</item>
+        <item quantity="other">सभी %1$d छिपे हुए ऐप्स आपकी ऐप्स सूची में वापस आ जाएंगे</item>
+    </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d ऐप पैच किया गया</item>
+        <item quantity="other">%1$d ऐप्स पैच किए गए</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">%1$d ऐप के लिए पैचिंग विफल रही</item>
+        <item quantity="other">%1$d ऐप्स के लिए पैचिंग विफल रही</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d ऐप इंस्टॉल किया गया</item>
+        <item quantity="other">%1$d ऐप्स इंस्टॉल किए गए हैं</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">%1$d ऐप इंस्टॉल करने में विफल</item>
+        <item quantity="other">%1$d ऐप्स इंस्टॉल करने में विफल</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%2$d में से %1$d ऐप इंस्टॉल हो गया</item>
+        <item quantity="other">%2$d में से %1$d ऐप्स इंस्टॉल किए गए</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s %3$d में से %2$d डिवाइस पर इंस्टॉल किया गया</item>
+        <item quantity="other">%1$s %3$d में से %2$d डिवाइस पर इंस्टॉल किए गए</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s %3$d में से %2$d डिवाइस पर माउंट किया गया</item>
+        <item quantity="other">%1$s %3$d में से %2$d डिवाइस पर माउंट किए गए</item>
     </plurals>
 </resources>

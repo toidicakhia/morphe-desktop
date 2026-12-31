@@ -3,14 +3,20 @@
     <plurals name="home_header_sources_failed">
         <item quantity="other">%1$d sumber tampalan gagal dimuatkan. Menggunakan sumber yang berjaya dimuatkan</item>
     </plurals>
-    <plurals name="home_banner_update_available">
-        <item quantity="other">%1$d aplikasi yang ditampal mempunyai kemas kini tersedia</item>
+    <plurals name="home_inspector_device_patched_count">
+        <item quantity="other">%1$d aplikasi yang ditampal dipasang</item>
+    </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="other">%1$d sumber tampalan yang disekat telah dinyahaktifkan. Semak dan padamkannya dalam Sumber</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="other">%1$d baris disimpan ke %2$s</item>
     </plurals>
     <plurals name="count_sources">
         <item quantity="other">%1$d sumber</item>
+    </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="other">%1$d sumber ditambah</item>
     </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="other">%1$d pustaka</item>
@@ -41,6 +47,15 @@
     </plurals>
     <plurals name="changelog_change_count">
         <item quantity="other">%1$d perubahan</item>
+    </plurals>
+    <plurals name="home_seconds_ago">
+        <item quantity="other">%1$d saat yang lalu</item>
+    </plurals>
+    <plurals name="home_minutes_ago">
+        <item quantity="other">%1$d min yang lalu</item>
+    </plurals>
+    <plurals name="home_hours_ago">
+        <item quantity="other">%1$d jam yang lalu</item>
     </plurals>
     <plurals name="changelog_days_ago">
         <item quantity="other">%1$d hari yang lalu</item>
@@ -100,5 +115,38 @@
     <!-- Commits of a contributor in the period shown, the number already formatted -->
     <plurals name="contributor_commits">
         <item quantity="other">+%1$s komit</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="other">Tunjukkan %1$d aplikasi tersorok</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="other">%1$d aplikasi tersorok</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="other">%1$d aplikasi tidak lagi tersorok</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="other">Semua %1$d aplikasi tersorok akan dikembalikan ke senarai aplikasi anda</item>
+    </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="other">%1$d aplikasi ditampal</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="other">Penampalan gagal untuk %1$d aplikasi</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="other">%1$d aplikasi dipasang</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="other">Gagal untuk memasang %1$d aplikasi</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="other">%1$d daripada %2$d aplikasi dipasang</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="other">%1$s dipasang pada %2$d daripada %3$d peranti</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="other">%1$s dipasang pada %2$d daripada %3$d peranti</item>
     </plurals>
 </resources>

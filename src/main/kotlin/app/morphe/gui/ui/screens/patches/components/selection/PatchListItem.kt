@@ -56,6 +56,7 @@ import app.morphe.gui.ui.components.MorpheIconButton
 import app.morphe.gui.ui.components.MorpheIconButtonSize
 import app.morphe.gui.ui.components.MorpheIconButtonVariant
 import app.morphe.gui.ui.components.handCursor
+import app.morphe.gui.ui.components.rememberTranslated
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
@@ -112,17 +113,19 @@ internal fun PatchListItem(
         val disabledString = stringResource(Res.string.patch_selection_option_disabled)
         val newString = stringResource(Res.string.patch_selection_badge_new)
         val rowDescription = listOfNotNull(
-            patch.name,
+            patch.displayName,
             if (isSelected) enabledString else disabledString,
             newString.takeIf { isNew },
         ).joinToString(", ")
         val isLocked = lockState == PatchLockState.LOCKED_OFF
+        // Allow enabling a LOCKED_ON patch if unselected, but block turning it off once selected.
+        val isHeldOn = lockState == PatchLockState.LOCKED_ON && isSelected
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .alpha(if (isLocked) 0.5f else 1f)
                 .then(
-                    if (!isLocked) Modifier.handCursor().clickable(interactionSource = interactionSource, indication = null, onClick = onToggle)
+                    if (!isLocked && !isHeldOn) Modifier.handCursor().clickable(interactionSource = interactionSource, indication = null, onClick = onToggle)
                     else Modifier
                 )
                 .semantics(mergeDescendants = true) { contentDescription = rowDescription }
@@ -162,7 +165,7 @@ internal fun PatchListItem(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text(
-                        text = patch.name,
+                        text = patch.displayName,
                         style = MorpheTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
@@ -172,6 +175,10 @@ internal fun PatchListItem(
 
                     if (lockState == PatchLockState.LOCKED_OFF) {
                         MorpheBadge(text = stringResource(Res.string.patch_selection_lock_unavailable), tone = MorpheBadgeTone.Neutral)
+                    }
+
+                    if (isHeldOn) {
+                        MorpheBadge(text = stringResource(Res.string.patch_selection_lock_required), tone = MorpheBadgeTone.Neutral)
                     }
 
                     if (isNew) {
@@ -204,7 +211,7 @@ internal fun PatchListItem(
                 if (patch.description.isNotBlank()) {
                     Spacer(modifier = Modifier.height(3.dp))
                     Text(
-                        text = patch.description,
+                        text = rememberTranslated(patch.description),
                         style = MorpheTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 2,

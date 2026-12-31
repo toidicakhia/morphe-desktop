@@ -27,10 +27,21 @@ enum class BackgroundType {
     PARTICLES,
     LAVA,
     MATRIX,
-    NONE;
+    HALLOWEEN,
+    FIREWORKS,
+    NONE,
+    RANDOM;
 
     companion object {
         val DEFAULT = CIRCLES
+
+        /** Shown only during seasonal events; excluded from manual selection and [RANDOM]. */
+        val SEASONAL: Set<BackgroundType> = setOf(HALLOWEEN, FIREWORKS)
+
+        val PICKABLE: List<BackgroundType> = entries.filter { it !in SEASONAL }
+
+        val RANDOMIZABLE: List<BackgroundType> =
+            entries.filter { it != NONE && it != RANDOM && it !in SEASONAL }
     }
 
     val displayName: String
@@ -48,7 +59,10 @@ enum class BackgroundType {
             PARTICLES -> MorpheIcons.BubbleChart
             LAVA -> MorpheIcons.WaterDrop
             MATRIX -> MorpheIcons.Code
+            HALLOWEEN -> MorpheIcons.NightsStay
+            FIREWORKS -> MorpheIcons.Flare
             NONE -> MorpheIcons.VisibilityOff
+            RANDOM -> MorpheIcons.Shuffle
         }
 }
 
@@ -56,10 +70,12 @@ enum class BackgroundType {
 @Composable
 fun AnimatedBackground(
     type: BackgroundType = BackgroundType.CIRCLES,
+    resolvedType: BackgroundType? = null,
     enableParallax: Boolean = true,
     speedMultiplier: () -> Float = { 1f },
     patchingCompleted: () -> Boolean = { false }
 ) {
+    val effectiveType = if (type == BackgroundType.RANDOM) resolvedType ?: BackgroundType.DEFAULT else type
     val resolvedSpeed = speedMultiplier()
     val resolvedPatchingCompleted = patchingCompleted()
 
@@ -71,7 +87,7 @@ fun AnimatedBackground(
                 compositingStrategy = CompositingStrategy.Offscreen
             }
     ) {
-        when (type) {
+        when (effectiveType) {
             BackgroundType.CIRCLES -> CirclesBackground(
                 modifier = Modifier.fillMaxSize(),
                 enableParallax = enableParallax,
@@ -132,7 +148,19 @@ fun AnimatedBackground(
                 speedMultiplier = resolvedSpeed,
                 patchingCompleted = resolvedPatchingCompleted
             )
-            BackgroundType.NONE -> Unit
+            BackgroundType.HALLOWEEN -> HalloweenBackground(
+                modifier = Modifier.fillMaxSize(),
+                enableParallax = enableParallax,
+                speedMultiplier = resolvedSpeed,
+                patchingCompleted = resolvedPatchingCompleted
+            )
+            BackgroundType.FIREWORKS -> FireworksBackground(
+                modifier = Modifier.fillMaxSize(),
+                enableParallax = enableParallax,
+                speedMultiplier = resolvedSpeed,
+                patchingCompleted = resolvedPatchingCompleted
+            )
+            BackgroundType.NONE, BackgroundType.RANDOM -> Unit
         }
     }
 }

@@ -15,6 +15,9 @@
     <string name="close">Tanca</string>
     <string name="trust">Confiança</string>
     <string name="delete">Eliminar</string>
+    <string name="hide">Ocultar</string>
+    <string name="hidden">Ocult</string>
+    <string name="unhide">Mostrar</string>
     <string name="disabled_while_patching">Desactivat mentre es parxa</string>
     <string name="drop_apk_here">Solta l'APK (o els APKs) aquí</string>
     <string name="release_to_drop">Deixa anar per soltar</string>
@@ -68,6 +71,7 @@
     <string name="app_info_arch_label">Arq</string>
     <string name="app_info_min_sdk_label">SDK mín</string>
     <string name="app_info_extensions_label">.apk  ·  .apkm  ·  .xapk  ·  .apks</string>
+    <string name="form_factor_phone">Telèfon</string>
     <string name="form_factor_tv">TV</string>
     <string name="form_factor_automotive">Automoció</string>
     <string name="patches_search_hint">Cerca pegats…</string>
@@ -193,19 +197,20 @@
     <string name="home_dialog_uninstall_title">Desinstal·lar %1$s?</string>
     <string name="home_dialog_uninstall_message">Això elimina %1$s del dispositiu connectat. L'APK modificat al disc i el teu historial es mantenen, a menys que triïs el contrari a continuació</string>
     <string name="home_dialog_uninstall_also_forget">També elimina de Les teves apps</string>
+    <string name="home_dialog_hide_title">Ocultar %1$s?</string>
+    <string name="home_dialog_hide_message">%1$s s'ocultarà de la llista d'aplicacions. Podeu restaurar-lo en qualsevol moment des de la pestanya d'Ocultes o trobar-lo mitjançant la cerca</string>
+    <string name="home_dialog_unhide_all_title">Mostrar totes les aplicacions?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Gestiona les fonts</string>
     <string name="home_header_multi_source_hint">Els pegats de totes les fonts habilitades s'uneixen. Gestiona-ho des del botó de fonts de dalt</string>
     <!-- Home Screen - SupportedAppListRow -->
     <string name="home_app_row_latest_experimental">Darrer experimental</string>
     <string name="home_app_row_any">Qualsevol</string>
-    <string name="home_app_row_na">N/A</string>
     <string name="home_app_row_not_on_device">No està en aquest dispositiu</string>
     <string name="home_app_row_on_device">Al dispositiu</string>
     <string name="home_app_row_on_device_with_version">Al dispositiu · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">Al dispositiu · no signat per Morphe</string>
     <string name="home_app_row_on_device_with_version_not_signed">Al dispositiu · v%1$s · no signat per Morphe</string>
-    <string name="home_app_row_patched_as">Patxat com a %1$s</string>
     <string name="home_app_row_update_available_badge">Actualització disponible</string>
     <string name="home_app_row_modified_badge">Modificat</string>
     <string name="home_app_row_apk_missing_badge">Falta l'APK</string>
@@ -225,8 +230,67 @@
     <string name="home_sort_recently_patched">Pegats recents</string>
     <string name="home_sort_recently_patched_desc">Primer els pegats més recents</string>
     <!-- Home Screen - YourAppsPane -->
-    <string name="home_filter_all_apps">Totes les aplicacions</string>
-    <string name="home_filter_your_apps">Les teves aplicacions</string>
+    <string name="home_filter_all">Tots</string>
+    <string name="home_filter_updates">Actualitzacions</string>
+    <string name="home_filter_on_device">Al dispositiu</string>
+    <string name="home_filter_hidden">Ocultes</string>
+    <string name="home_all_apps_hidden_title">Totes les aplicacions estan ocultes</string>
+    <string name="home_all_apps_hidden_subtitle">Heu ocultat totes les aplicacions del catàleg</string>
+    <string name="home_no_hidden_apps">No hi ha aplicacions ocultes</string>
+    <string name="home_group_by_source">Per font</string>
+    <string name="home_group_other">Altres</string>
+    <string name="home_card_recommended_version">Recomanat · %1$s</string>
+    <string name="home_card_any_version">Qualsevol versió</string>
+    <string name="home_card_patched_version">Aplica · %1$s</string>
+    <string name="home_card_update_to_version">Actualització disponible · %1$s</string>
+    <string name="home_inspector_staged_apk">APK preparat</string>
+    <string name="home_inspector_last_patched">Últim patch</string>
+    <string name="home_inspector_open_folder">Obre la carpeta de sortida</string>
+    <string name="home_inspector_full_options">Opcions completes…</string>
+    <string name="home_inspector_download_apk">Descarrega l'APK compatible</string>
+    <string name="home_inspector_stable_hint">Recomanat per a una millor estabilitat</string>
+    <string name="home_inspector_experimental_hint">Pot contenir canvis no provats</string>
+    <string name="home_inspector_all_stable_versions">Totes les versions estables suportades</string>
+    <string name="home_inspector_all_experimental_versions">Totes les versions experimentals suportades</string>
+    <string name="home_inspector_mini_drop_hint">Has descarregat l'APK? Arrossega'l aquí o fes clic per buscar</string>
+    <string name="home_inspector_updates_title">Actualitzacions disponibles (%1$d)</string>
+    <string name="home_inspector_idle_hint">Seleccioneu qualsevol aplicació per inspeccionar versions, fonts &amp; enllaços de descàrrega</string>
+    <!-- Home Screen - Time-of-day greetings -->
+    <string name="home_greeting_1">Quina aplicació vols aplicar els pedaços?</string>
+    <string name="home_greeting_2">Esteu llestos per convertir les aplicacions en llegendàries de nou?</string>
+    <string name="home_greeting_3">Aguanta't, és l'hora dels pedaços</string>
+    <string name="home_greeting_4">Un dia més, una obra mestra més sense anuncis</string>
+    <string name="home_greeting_5">Vols veure anuncis? Ja, jo tampoc</string>
+    <string name="home_greeting_6">Fem que les teves aplicacions es comportin</string>
+    <string name="home_greeting_7">Pronòstic d'avui: 100% de probabilitat de pedaços</string>
+    <string name="home_greeting_8">Llestos per canviar de decebedor a fantàstic?</string>
+    <string name="home_greeting_9">Salvant aplicacions de si mateixes des d'avui</string>
+    <string name="home_greeting_10">Funciona a base de cafeïna i bons pedaços</string>
+    <string name="home_greeting_morning_1">Lleva't i patxa</string>
+    <string name="home_greeting_morning_2">Bon dia! Les aplicacions no es patchatgen soles</string>
+    <string name="home_greeting_afternoon_1">Baixada d'energia a la tarda? Patcheu alguna cosa</string>
+    <string name="home_greeting_afternoon_2">Patchejar després del dinar és diferent</string>
+    <string name="home_greeting_afternoon_3">El torn de la tarda: edició de patchs</string>
+    <string name="home_greeting_evening_1">Bona nit! Els patchs del vespre són diferents</string>
+    <string name="home_greeting_evening_2">Desconnectant? Patcheu una aplicació primer</string>
+    <string name="home_greeting_evening_3">Acabant la jornada? Patcheu alguna cosa primer</string>
+    <string name="home_greeting_late_night_1">Encara desvetat? També ho estan les aplicacions que cal patchejar</string>
+    <string name="home_greeting_late_night_2">Sessió de patchs a la nit? Respecte</string>
+    <string name="home_greeting_late_night_3">Mode noctolambra: activat</string>
+    <string name="home_greeting_super_late_1">Hores punta de patxatge… suposadament</string>
+    <string name="home_greeting_super_late_2">No pots dormir? Patxa alguna cosa</string>
+    <string name="home_greeting_super_late_3">A aquest pas, simplement queda despert i patxa</string>
+    <string name="home_greeting_super_late_4">Tu i els servidors, tots dos desperts</string>
+    <string name="home_greeting_super_late_5">Nocturn i productiu</string>
+    <string name="home_greeting_halloween_3">Temporada de sustos, patxes noves</string>
+    <string name="home_greeting_halloween_4">Alguna cosa malvada arriba amb patxes</string>
+    <string name="home_greeting_winter_1">Bones festes, patxes frescos</string>
+    <string name="home_greeting_winter_2">Que neviï, que patxi</string>
+    <string name="home_greeting_winter_3">Any nou, patxes noves</string>
+    <string name="home_greeting_new_year_2">Compte enrere per a nous patxes</string>
+    <string name="home_action_reinstall_to_device">Reinstal·lar (ADB)</string>
+    <string name="home_drag_overlay_title">Arrossega l'APK (o els APKs) a qualsevol lloc per patxar</string>
+    <string name="home_drag_overlay_subtitle">Arrossega 1 fitxer per preparar &amp; inspeccionar · Arrossega 2+ fitxers per obrir el Patxador per Lots</string>
     <string name="home_filter_pin_tooltip">Obre l'Inici en aquesta pestanya</string>
     <string name="home_filter_pinned_tooltip">L'Inici s'obre en aquesta pestanya</string>
     <string name="home_filter_pin_description">Obre l'Inici a %1$s</string>
@@ -238,6 +302,9 @@
     <string name="home_action_update">Actualitza</string>
     <string name="home_action_repatch">Tornar a aplicar pegats</string>
     <string name="home_action_uninstalling">Desinstal·lant…</string>
+    <string name="home_action_hide_app">Ocultar aplicació</string>
+    <string name="home_action_unhide_app">Mostrar aplicació</string>
+    <string name="home_action_unhide_all">Mostrar-ho tot</string>
     <string name="home_detail_source_apk_label">APK d'origen</string>
     <string name="home_detail_patch_bundle_label">Conjunt de pedaços</string>
     <string name="home_detail_no_sources_enabled">No hi ha fonts habilitades</string>
@@ -279,12 +346,13 @@
     <string name="home_detail_no_compatible_source">No hi ha cap font compatible activada</string>
     <string name="home_detail_choose_source">Tria la font del pedaç</string>
     <string name="home_advice_unsupported_by_patches">v%1$s ja no és compatible amb els últims pegats</string>
-    <string name="home_date_today">avui</string>
     <string name="home_date_yesterday">ahir</string>
+    <string name="home_date_seconds_ago">fa %1$ds</string>
+    <string name="home_date_minutes_ago">fa %1$dm</string>
+    <string name="home_date_hours_ago">fa %1$dh</string>
     <string name="home_date_days_ago">fa %1$d d</string>
     <string name="home_your_apps_empty_title">Encara no hi ha aplicacions amb correccions</string>
     <string name="home_your_apps_empty_subtitle">Aplica una correcció a una aplicació i apareixerà aquí</string>
-    <string name="home_your_apps_no_matches_subtitle">No hi ha coincidències per a "%1$s"</string>
     <!-- Patches Screen -->
     <string name="patches_dialog_error_title">Error</string>
     <string name="patches_title_select_bundle_version">Seleccioneu la versió del paquet</string>
@@ -297,6 +365,7 @@
     <string name="patches_error_local_file_not_found">No s'ha trobat l'arxiu de pedaç local: %1$s</string>
     <string name="patches_error_failed_to_load_releases">Error en carregar els llançaments</string>
     <string name="patches_error_failed_to_download_patches">Error en descarregar els pedaços</string>
+    <string name="patches_error_failed_to_delete_patches">Error en eliminar %1$s</string>
     <string name="patches_error_failed_to_export_options">Error en exportar les opcions: %1$s</string>
     <!-- Patch Selection Screen -->
     <string name="patch_selection_error_title">Error en carregar els pedaços</string>
@@ -413,6 +482,32 @@
     <string name="patching_banner_native_libs_kept">Conservades</string>
     <string name="patching_banner_native_libs_stripped">Eliminades</string>
     <string name="patching_error_failed_patches">Pegats fallits: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Transformant la teva aplicació en alguna cosa increïble… 🏆</string>
+    <string name="patcher_message_2">Ensenyant trucos nous a apps velles… 🎩</string>
+    <string name="patcher_message_3">Fent una puesta a punt digital a la teva app… 🔧</string>
+    <string name="patcher_message_4">Preparant màgia digital… ☕</string>
+    <string name="patcher_message_5">Es recomana un descans per al cafè… ☕</string>
+    <string name="patcher_message_6">Mira fora, fa un dia maca… 🌤️</string>
+    <string name="patcher_message_7">Ajustant 1s i 0s… 🤖</string>
+    <string name="patcher_message_8">Destrestant espaguetis digitals… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Corregint errors a l'app sense patxar… 🪲</string>
+    <string name="patcher_message_10">Els millors retalls valen la pena l'espera… ⏳</string>
+    <string name="patcher_message_11">Polint píxels fins que brillin… 💎</string>
+    <string name="patcher_message_12">Si us plau, romaniu asseguts fins que el capità apagi el senyal "Patxatge en curs"… 💺✈️</string>
+    <string name="patcher_message_13">Cuinant la vostra aplicació patxada, calenta i fresca… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Negociant educadament amb el codi de l'app… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Tots els sistemes nominals… la trajectòria del patxatge és estable… 🚀</string>
+    <string name="patcher_message_16">Extraient potència extra, com suc d'una citrona digital… 🍋</string>
+    <string name="patcher_message_17">Animant l'app a acceptar la seva nova i millor versió… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Canviant la superposició de l'aplicació de no patxada a patxada… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">La vostra aplicació té febre, i l'únic remei són més patxes… 🩺🔔</string>
+    <string name="patcher_message_20">Eliminant les tonteries. Si us plau, espereu… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Aplicar pegats a un altre</string>
     <string name="patcher_report_title">Informe del patxat</string>
@@ -512,6 +607,12 @@
     <string name="batch_home_multiselect_deselect_all">Deselecciona tot</string>
     <string name="batch_home_multiselect_patch">Patxa els seleccionats (%1$d)</string>
     <string name="batch_home_multiselect_add">Afegeix a la cua (%1$d)</string>
+    <string name="batch_helper_waiting">Esperant l'ajudant de descàrrega</string>
+    <string name="batch_helper_downloading">Descarregant amb l'ajudant…</string>
+    <string name="batch_helper_downloading_percent">Descarregant amb l'ajudant · %1$s</string>
+    <string name="batch_helper_cancelled">Cancel·lat a l'ajudant</string>
+    <string name="batch_helper_failed">L'ajudant ha fallat en descarregar l'APK</string>
+    <string name="batch_helper_wrong_file">L'ajudant ha retornat un APK inesperat i s'ha descartat তোর</string>
     <!-- Icon Studio -->
     <string name="icon_studio_title">Icon Studio</string>
     <string name="icon_studio_shape_circle">Cercle</string>
@@ -592,7 +693,6 @@
     <string name="source_sheet_title">Fonts de pegats</string>
     <string name="source_sheet_reload_description">Recarregar pegats</string>
     <string name="source_sheet_builtin">Integrat</string>
-    <string name="source_sheet_status_resolving">Resolent…</string>
     <string name="source_sheet_edit_description">Edita</string>
     <string name="source_sheet_ignored_mpp_title">Patrons .mpp ignorats</string>
     <string name="source_sheet_ignored_mpp_hint">Només afecta a les fonts de carpeta, que carreguen automàticament el .mpp més recent d'una carpeta. En triar aquesta compilació més recent, es saltaran els fitxers el nom dels quals coincideixi amb un patró aquí. Una paraula simple coincideix amb qualsevol fitxer que la contingui (p. ex. debug). Utilitzeu * per a globs (p. ex. *-debug.mpp). *-sources.mpp i *-javadoc.mpp s'ignoren sempre</string>
@@ -603,27 +703,42 @@
     <string name="sources_page_summary">%1$d de %2$d activades, %3$d pedaços en %4$d apps</string>
     <string name="sources_page_priority_hint">Arrossega les fonts per establir la prioritat. Els números més baixos tenen prioritat quan dues fonts inclouen el mateix pedaç</string>
     <string name="sources_page_reloading">Recarregant fonts…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Importa des del Manager</string>
+    <string name="sources_import_step_export">A Morphe Manager, obriu Ajustos → Còpia de seguretat → Ajustos de Morphe i toqueu Exportar</string>
+    <string name="sources_import_step_save">Mantineu seleccionades les Fonts i deseu el fitxer</string>
+    <string name="sources_import_step_choose">Moveu el fitxer a aquest ordinador i trieu-lo a continuació</string>
+    <string name="sources_import_local_note">Els fitxers .mpp locals no s'importen. Torneu-los a afegir amb Afegir font</string>
+    <string name="sources_import_choose_file">Trieu fitxer</string>
+    <string name="sources_import_error_invalid">Aquest no és un fitxer d'ajustos exportat des de Morphe Manager</string>
+    <string name="sources_import_error_empty">Aquest fitxer no té fonts per importar. Seleccioneu Fonts quan l'exporteu des del Manager</string>
+    <string name="sources_export">Exportar per al Manager</string>
+    <string name="sources_export_local_note">Els fitxers .mpp locals no s'inclouen</string>
+    <string name="sources_export_success">Fonts exportades. Al Manager, importeu el fitxer amb "Merge with existing"</string>
+    <string name="sources_export_failed">No s'han pogut exportar les fonts</string>
     <string name="source_card_version">Versió</string>
     <string name="source_card_refresh_tooltip">Torna a comprovar</string>
     <string name="source_card_refresh_description">Torna a comprovar %1$s</string>
     <string name="source_card_pull_request">Solicitud de pull</string>
     <string name="source_card_pinned">Fixat</string>
-    <string name="source_card_pinned_tip">Fixat en totes les versions</string>
     <string name="source_card_cached">En memòria cau</string>
     <string name="source_card_cached_tip">No s'ha pogut connectar amb aquesta font. S'està utilitzant la còpia descarregada</string>
     <string name="source_card_patches">Pedaços</string>
-    <string name="source_card_browse_patches_tip">Navega per les patxes</string>
+    <string name="source_card_browse_patches_tip">Navega per tots els patxes</string>
+    <string name="source_card_browse_versions_tip">Navega per totes les versions</string>
+    <string name="source_card_browse_apps_tip">Navega per totes les aplicacions</string>
     <string name="source_card_size">Mida</string>
     <string name="source_card_apps">Aplicacions</string>
     <string name="source_card_search_apps">Cerca %1$d apps</string>
     <string name="source_card_channel">Canal</string>
-    <string name="source_card_updates">Actualitzacions</string>
-    <string name="source_card_updates_manual">Manual (substitueix el fitxer)</string>
-    <string name="source_card_loads_newest">El .mpp més recent de la carpeta</string>
-    <string name="source_card_loads_pr">L'última compilació de la sol·licitud de pull</string>
-    <string name="source_card_loads_json">Des del manifest JSON</string>
+    <string name="source_card_updates_manual">Substitueix el fitxer manualment per actualitzar</string>
+    <string name="source_card_loads_newest">Utilitza el .mpp més recent d'aquesta carpeta</string>
+    <string name="source_card_loads_pr">S'actualitza automàticament des de la última compilació de PR</string>
+    <string name="source_card_loads_json">S'actualitza des del manifest JSON</string>
+    <string name="source_card_loads_channel">Actualitzacions automàtiques del canal seleccionat</string>
     <string name="source_card_disabled">Aquesta font està deshabilitada. Habilita-la per carregar patxes</string>
     <string name="source_card_disabled_tag">Desactivat</string>
+    <string name="source_card_blocked_tag">Bloquejat</string>
     <string name="source_card_last_enabled">Almenys una font ha de romandre habilitada</string>
     <string name="source_card_retry">Reintentar</string>
     <string name="source_card_review_key">Revisa la clau de signatura</string>
@@ -631,13 +746,12 @@
     <string name="source_card_signed">Signat</string>
     <string name="source_card_signed_tip">Signat per %1$s. Feu clic per copiar la clau</string>
     <string name="source_card_all_versions">Totes les versions</string>
+    <string name="source_card_open_repo">Obre el repo</string>
     <string name="source_card_update_to">Actualitzar a %1$s</string>
     <string name="source_card_show_in_folder">Mostrar a la carpeta</string>
     <string name="source_card_more_description">Més accions</string>
-    <string name="source_card_browse_patches">Navegar per les patxes</string>
     <string name="source_card_report_issue">Informa't d'un problema</string>
     <string name="source_card_priority">Prioritat %1$d</string>
-    <string name="source_card_open_link">Obrir %1$s al navegador</string>
     <string name="source_card_enable_description">Activar %1$s</string>
     <string name="versions_search_hint">Cerca versions</string>
     <string name="versions_in_use">En ús</string>
@@ -662,7 +776,6 @@
     <string name="versions_universal_scope">Qualsevol app</string>
     <string name="versions_new_app">App nova</string>
     <string name="versions_search_apps_and_patches">Cerca aplicacions i patxes</string>
-    <string name="versions_search_patches">Cerca %1$d patxes</string>
     <string name="versions_patch_removed">Eliminat</string>
     <string name="versions_patch_off">Desactivat per defecte</string>
     <string name="versions_patch_off_tip">Desactivat per defecte a menys que s'habiliti manualment</string>
@@ -671,6 +784,7 @@
     <string name="versions_version_new_tip">No compatibles a %1$s (en ús)</string>
     <string name="versions_version_dropped_tip">Compatible a %1$s (en ús), eliminat en aquesta versió</string>
     <string name="versions_locked">Descarrega aquesta versió per veure les seves aplicacions i patxes</string>
+    <string name="versions_locked_use">Descarrega aquest paquet per utilitzar aquesta versió</string>
     <string name="versions_reading">Llegint pedaços…</string>
     <string name="versions_whats_new">Què hi ha de nou</string>
     <string name="versions_column_released">Publicat</string>
@@ -692,6 +806,8 @@
     <string name="sources_signing_key_trusted">Clau fiable</string>
     <!-- Patch Source Dialogs -->
     <string name="patch_source_dialog_error_invalid_url">Introduïu una URL vàlida de GitHub, GitLab, Codeberg o .json</string>
+    <string name="patch_source_dialog_error_blocked">Aquesta font de patch està bloquejada i no es pot afegir</string>
+    <string name="patch_source_dialog_error_blocked_with_reason">Aquesta font de patch està bloquejada: %1$s</string>
     <string name="patch_source_dialog_edit_title">Edita la font</string>
     <string name="patch_source_dialog_picker_select_folder">Seleccioneu una carpeta (s'utilitza el .mpp més recent)</string>
     <string name="patch_source_dialog_field_placeholder">Enganxa un enllaç, o propietari/repo</string>
@@ -714,6 +830,7 @@
     <string name="patch_source_dialog_priority_up"> Puja</string>
     <string name="patch_source_dialog_priority_down"> Baixa</string>
     <string name="patch_source_dialog_move_to">Moveu a #%1$d, abans de %2$s</string>
+    <string name="patch_source_dialog_move_after">Moveu-lo a #%1$d, després de %2$s</string>
     <string name="patch_source_dialog_new_tag">Nou</string>
     <string name="patch_source_dialog_prerelease_warning">Les versions pre-llançament poden ser inestables o interrompre el pegat</string>
     <string name="patch_source_dialog_no_mpp">No s'ha trobat cap .mpp</string>
@@ -776,6 +893,7 @@
     <string name="home_update_success">Actualització completada</string>
     <string name="home_update_success_subtitle">Les teves fonts estan actualitzades</string>
     <string name="home_sources_failed_title">Algunes sources de patch no estan disponibles</string>
+    <string name="home_blocked_source_title">S'ha detectat una font de patch bloquejada</string>
     <string name="home_multi_source_hint_title">Diverses sources de patch habilitades</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">Llicències de codi obert</string>
@@ -870,7 +988,7 @@
     <string name="settings_after_install_subtitle">Necessita un dispositiu connectat</string>
     <string name="settings_signing_subtitle">Keystore utilitzada per signar els APK patxats</string>
     <string name="settings_signing_keystore_title">Keystore</string>
-    <string name="settings_signing_same_key_note">Android només actualitza una app signada amb la mateixa clau. Si l'app instal·lada utilitza una clau diferent, seleccioneu aquest keystore aquí</string>
+    <string name="settings_signing_same_key_note">Android només actualitza una aplicació signada amb la mateixa clau. Si l'aplicació instal·lada utilitza una clau diferent, seleccioneu aquest magatzem de claus aquí. Morphe Manager exporta la seva clau a Ajustos $\rightarrow$ Còpia de seguretat $\rightarrow$ Clau de signatura</string>
     <string name="settings_strip_libs_subtitle">Nomesment es conserven les arquitectures seleccionades a l'APK patxat</string>
     <string name="settings_developer_subtitle">Per a desenvolupadors de patxes</string>
     <string name="settings_about_up_to_date">Actualitzat</string>
@@ -899,7 +1017,7 @@
     <string name="settings_notifications_desc">Mostra una notificació quan el patxatge o la instal·lació s'acabin en segon pla</string>
     <string name="settings_notifications_test">Enviar prova</string>
     <string name="settings_notifications_patching_title">Patxatge finalitzat</string>
-    <string name="settings_notifications_patching_desc">Notifica quan el retallat s'ha completat o ha fallat</string>
+    <string name="settings_notifications_patching_desc">Notificar quan el pegat d'un sol element o per lots tingui èxit o falli</string>
     <string name="settings_notifications_install_title">Instal·lació finalitzada o fallida</string>
     <string name="settings_notifications_install_desc">Notifica quan la instal·lació finalitzi o falli en un dispositiu</string>
     <string name="settings_notifications_sound_title">Reprodueix un so</string>
@@ -919,6 +1037,8 @@
     <string name="settings_cache_desc_logs">Fitxers de registre de l'aplicació i volcades del logcat del dispositiu</string>
     <string name="settings_cache_desc_app_icons">Icones d'APK, dispositius i de la Play Store</string>
     <string name="settings_cache_desc_avatars">Avatars de col·laboradors i patrocinadors emmagatzemats a la memòria cau</string>
+    <string name="settings_cache_desc_translations">Traduccions Emmagatzemades de registres de canvis i descripcions de correccions</string>
+    <string name="settings_cache_desc_downloaded_apks">APKs originals descarregats per les aplicacions ajudants</string>
     <string name="settings_preview_title">Vista prèvia en directe</string>
     <string name="settings_preview_subtitle">Els canvis s'apliquen instantàniament</string>
     <string name="settings_preview_footnote">Previsualització escalada de la pantalla d'inici seguint el tema, l'accent, les cantonades, els contorns, l'animació del fons i les targetes de l'aplicació</string>
@@ -955,6 +1075,12 @@
     <string name="notification_installed_title">%1$s està instal·lat</string>
     <string name="notification_installed_body">Instalat el %1$s</string>
     <string name="notification_install_failed_title">Error en instal·lar %1$s</string>
+    <string name="notification_batch_patch_partial_title">El pegat per lots ha acabat</string>
+    <string name="notification_batch_patch_partial_body">%1$d patchats, %2$d fallits</string>
+    <string name="notification_batch_install_partial_body">%1$d fallits a %2$s</string>
+    <string name="notification_mounted_title">%1$s està muntat</string>
+    <string name="notification_mounted_body">Muntat a %1$s</string>
+    <string name="notification_mount_failed_title">Error en muntar %1$s</string>
     <string name="notification_test_title">Notificació de prova</string>
     <string name="notification_test_body">Les notificacions apareixeran aquí quan el pegat o la instal·lació s'hagin completat en segon pla</string>
     <!-- Settings - Appearance -->
@@ -962,6 +1088,8 @@
     <string name="settings_language_dialog_title">Idioma de l'aplicació</string>
     <string name="settings_language_translate_title">Ajuda a traduir Morphe</string>
     <string name="settings_language_search_no_results">No s'han trobat resultats</string>
+    <string name="settings_appearance_translation_language">Traduir el contingut a</string>
+    <string name="settings_appearance_translation_language_automatic_description">Idioma de l'aplicació, o el idioma del sistema mentre l'aplicació està en anglès</string>
     <string name="settings_section_theme">Tema</string>
     <string name="settings_appearance_theme_mode">Mode del tema</string>
     <string name="settings_theme_light">Clar</string>
@@ -981,11 +1109,13 @@
     <string name="settings_accent_remove_color_description">Eliminar el color desat</string>
     <string name="settings_section_app_cards">Targetes de l'app</string>
     <string name="settings_app_cards_color_all">Color per a cada targeta</string>
-    <string name="settings_app_cards_color_all_desc">Les targetes que hàgiu personalitzades individualment conserven el seu propi color</string>
+    <string name="settings_app_cards_reset_overrides">Restaurar substitucions</string>
     <string name="settings_toggle_app_icons_label">Descarrega les icones de les aplicacions que falten</string>
     <string name="settings_toggle_app_icons_desc">Obté les icones de Play Store de publicmetadata.co.uk per a les aplicacions que no s'han trobat localment o en un dispositiu connectat, amb un memòria cau de 30 dies. Envia el nom del paquet de l'aplicació. Quan està desactivat, les aplicacions mostren la seva inicial</string>
     <string name="settings_appearance_more_apps_card">Targeta de més aplicacions</string>
     <string name="settings_appearance_more_apps_card_description">Una targeta sota les aplicacions que porta als patxes de la comunitat</string>
+    <string name="settings_appearance_greeting_phrases">Frases de salutació</string>
+    <string name="settings_appearance_greeting_phrases_subtitle">Mostra un missatge de salutació</string>
     <string name="settings_section_effects">Efectes</string>
     <string name="settings_appearance_background_animation">Animació del fons</string>
     <string name="settings_appearance_background_animation_description">S'executa darrere les pantalles de l'aplicació</string>
@@ -999,6 +1129,15 @@
     <string name="settings_background_particles">Partícules</string>
     <string name="settings_background_lava">Làmpada de lava</string>
     <string name="settings_background_matrix">Matrix</string>
+    <string name="settings_background_random">Aleatori</string>
+    <string name="settings_background_random_active">Reproduint actualment %1$s</string>
+    <string name="settings_background_random_interval_title">Canvia el fons</string>
+    <string name="settings_background_random_interval_launch">En iniciar</string>
+    <string name="settings_background_random_interval_daily">Diari</string>
+    <string name="settings_background_random_interval_3days">Cada 3 dies</string>
+    <string name="settings_background_random_interval_desc_launch">Tria un fons diferent cada vegada que s'obri Morphe</string>
+    <string name="settings_background_random_interval_desc_daily">Canvia una vegada per dia del calendari local</string>
+    <string name="settings_background_random_interval_desc_3days">Canvia cada tres dies del calendari local</string>
     <string name="settings_toggle_parallax_label">Efecte de paral·laxi</string>
     <string name="settings_toggle_parallax_desc">El fons es desplaça amb el ratolí</string>
     <!-- Settings - Advanced -->
@@ -1061,10 +1200,16 @@
     <string name="settings_cache_confirm_avatars_message">Això eliminarà totes les imatges d'avatars remotes emmagatzemades a la cache</string>
     <string name="settings_cache_confirm_app_icons_title">N'esteu segur que voleu esborrar la cache de icones d'aplicacions?</string>
     <string name="settings_cache_confirm_app_icons_message">Això esborra totes les icones de les aplicacions, incloses les descarregades de Play Store. Tornaran a aparèixer quan les aplicacions es tornin a mostrar</string>
+    <string name="settings_cache_category_downloaded_apks">APKs descarregades</string>
+    <string name="settings_cache_category_translations">Traduccions</string>
+    <string name="settings_cache_confirm_downloaded_apks_title">Eliminar les APKs descarregades?</string>
+    <string name="settings_cache_confirm_downloaded_apks_message">Això eliminarà els APKs originals descarregats per les aplicacions ajudants. Els originals conservats i les aplicacions retallades no s'en veuran afectades</string>
+    <string name="settings_cache_confirm_translations_title">Es borren les traduccions?</string>
+    <string name="settings_cache_confirm_translations_message">Això elimina les traduccions emmagatzemades del registre de canvis i de la descripció dels pegats. Es tornaran a descarregar quan sigui necessari</string>
     <string name="settings_cache_category_cleared">%1$s netejat</string>
     <string name="settings_cache_category_clear_failed">Error en netejar %1$s</string>
     <string name="settings_cache_confirm_title">Netejar la memòria cau?</string>
-    <string name="settings_cache_confirm_message">Això elimina els retalls descarregats, els registres, els fitxers temporals, les icones de l'aplicació i els avatars. Els retalls, les icones i els avatars es tornaran a descarregar quan sigui necessari</string>
+    <string name="settings_cache_confirm_message">Això elimina els pegats descarregats, els APK descarregats, els registres, els fitxers temporals, les icones de l'aplicació, els avatars i les traduccions. Els pegats, les icones, els avatars i les traduccions es tornaran a descarregar quan sigui necessari</string>
     <string name="settings_storage_open_app_data_button">Obre les dades de l'aplicació</string>
     <string name="settings_storage_open_logs_button">Obre els registres</string>
     <string name="settings_section_about">Quant a</string>
@@ -1142,6 +1287,33 @@
     <string name="settings_access_token_account">Iniciat la sessió a %1$s com a %2$s</string>
     <string name="settings_access_token_rejected">%1$s ha rebutjat aquest token. Potser ha caducat o ha estat revocat</string>
     <string name="settings_access_token_unreachable">No s'ha pogut connectar amb %1$s per comprovar aquest token</string>
+    <!-- Settings - APK Download Helpers -->
+    <string name="settings_section_download_helpers">Ajudants de descàrrega d'APK</string>
+    <string name="settings_download_helpers_subtitle">Les aplicacions ajudants poden descarregar APKs originals per a tu</string>
+    <string name="settings_download_helpers_apps_title">Aplicacions ajudants</string>
+    <string name="settings_download_helpers_apps_desc">Les aplicacions ajudants s'enregistren la primera vegada que s'executen. Només s'utilitzen ajudants fiables, i Morphe comprova cada fitxer abans de retallar-lo</string>
+    <string name="settings_download_helpers_trusted_count">De confiança: %1$d de %2$d</string>
+    <string name="settings_download_helpers_rescan">Tornar a escanejar</string>
+    <string name="settings_download_helpers_add">Afegeix un assessor…</string>
+    <string name="settings_download_helpers_add_title">Seleccioneu l'aplicació ajudant</string>
+    <string name="settings_download_helpers_add_no_answer">El fitxer seleccionat no ha responès com a assessor de descàrregues</string>
+    <string name="settings_download_helpers_add_invalid">El fitxer seleccionat ha retornat metadades d'assessor invàlides</string>
+    <string name="settings_download_helpers_add_not_saved">No s'ha pogut desar l'assessor a la carpeta d'assessors</string>
+    <string name="settings_download_helpers_empty_title">Encara no hi ha aplicacions assessores</string>
+    <string name="settings_download_helpers_empty_desc">Executa una aplicació assessora un cop per registrar-la aquí, o afegeix-la manualment. Morphe preguntarà si vols confiar-hi abans d'utilitzar-la</string>
+    <string name="settings_download_helpers_untrust">Deixar de confiar</string>
+    <string name="settings_download_helpers_tag_trusted">Confiable</string>
+    <string name="settings_download_helpers_tag_not_trusted">No confiable</string>
+    <string name="settings_download_helpers_tag_missing">Falta</string>
+    <string name="settings_download_helpers_tag_updated">Actualitzat des de %1$s</string>
+    <string name="settings_download_helpers_untrusted_desc">No s'utilitza fins que no sigui fiable</string>
+    <string name="settings_download_helpers_missing_desc">Fitxer assessor no trobat. Torna'l a executar des de la seva nova ubicació, o oblida'l</string>
+    <string name="settings_download_helpers_open_right_away">Obrir l'ajudant immediatament</string>
+    <string name="settings_download_helpers_open_right_away_desc">Omet el menú de descàrregues i obre directament l'assessor fiable quan només n'hi ha un de fiable</string>
+    <string name="settings_download_helpers_batch">Descarregar APKs automàticament en lots</string>
+    <string name="settings_download_helpers_batch_desc">Descarrega els APKs faltants per a les aplicacions en cola utilitzant el primer assessor fiable</string>
+    <string name="settings_download_helpers_docs">Està construint un ajudant?</string>
+    <string name="settings_download_helpers_docs_desc">Documentació per crear un JAR o un helper executable compatible amb Morphe</string>
     <!-- App Info Dialog -->
     <string name="about_component">Escriptori</string>
     <string name="about_version_patcher">Patcher v%1$s</string>
@@ -1298,7 +1470,7 @@
     <string name="handoff_unmount">Desmuntar</string>
     <string name="handoff_another_phone">Un altre dispositiu</string>
     <string name="handoff_fail_other_key_title">%1$s a %2$s utilitza una clau diferent</string>
-    <string name="handoff_fail_other_key_desc">L'aplicació instal·lada està signada amb una clau diferent. Substitueix-la o signa amb el mateix magatzem de claus</string>
+    <string name="handoff_fail_other_key_desc">L'aplicació instal·lada està signada amb una clau diferent. Substitueix-la o signa amb el mateix magatzem de claus. Si Morphe Manager l'ha patxat, exporta la clau allà a Ajustos $\rightarrow$ Còpia de seguretat $\rightarrow$ Clau de signatura, selecciona-la en els ajustos de signatura aquí i torna a patxar</string>
     <string name="handoff_fail_version_title">Incoincidència de versió de %1$s d'origen</string>
     <string name="handoff_fail_version_desc">El muntatge de root requereix la mateixa versió que aquest APK. Actualitzeu primer l'aplicació d'origen des de Google Play</string>
     <string name="handoff_fail_no_stock_title">L'aplicació original %1$s no està instal·lada</string>
@@ -1312,7 +1484,7 @@
     <string name="handoff_copy_error">Error de còpia</string>
     <string name="handoff_signing_settings">Configuració de la signatura</string>
     <string name="handoff_other_key_title">%2$s a %1$s utilitza una clau diferent</string>
-    <string name="handoff_other_key_desc">Android no pot actualitzar una aplicació signada amb una clau diferent. Substitueix l'aplicació existent o signa amb el mateix magatzem de claus</string>
+    <string name="handoff_other_key_desc">Android no pot actualitzar una aplicació signada amb una clau diferent. Substitueix l'aplicació existent o signa amb el mateix magatzem de claus. Si Morphe Manager l'ha patxat, exporta la clau allà a Ajustos $\rightarrow$ Còpia de seguretat $\rightarrow$ Clau de signatura, selecciona-la en els ajustos de signatura aquí i torna a patxar</string>
     <string name="handoff_replace_and_install">Substitueix i instal·la</string>
     <string name="handoff_wipe_title">Desinstal·la %1$s de %2$s primer</string>
     <string name="handoff_wipe_desc">La desinstal·lació esborra permanentment totes les dades de l'aplicació. L'aplicació amb el pache començarà de zero</string>
@@ -1397,4 +1569,64 @@
     <string name="handoff_toast_deleted">S'ha esborrat %1$s</string>
     <string name="handoff_toast_links_restored">S'ha restaurat el manejament d'enllaços per defecte</string>
     <string name="handoff_toast_pick_one">Seleccione almenys un dispositiu</string>
+    <!-- APK Download Helpers -->
+    <string name="download_helper_get_with">Descarrega amb %1$s</string>
+    <string name="download_helper_get_with_desc">Descarrega l'APK original i el carrega automàticament</string>
+    <string name="download_helper_busy_desc">Hi ha una altra descarrega en curs</string>
+    <string name="download_helper_open_in_browser">Obrir al navegador</string>
+    <string name="download_helper_open_in_browser_desc">Obre la pàgina de descàrrega al teu navegador</string>
+    <string name="download_helper_untrusted_note">S'ha trobat %1$s però encara no és fiable, per això no s'ofereix aquí</string>
+    <string name="download_helper_review">Revisar %1$s</string>
+    <string name="download_helper_trust_title">Confies en aquest ajudant?</string>
+    <string name="download_helper_trust_subtitle">S'ha trobat un nou helper de descàrrega d'APK en aquest ordinador</string>
+    <string name="download_helper_version">v%1$s</string>
+    <!-- Version and self-reported author of a download helper -->
+    <string name="download_helper_version_by">v%1$s · per %2$s</string>
+    <!-- Field label before the file path of the download helper -->
+    <string name="download_helper_trust_runs">Arxiu</string>
+    <string name="download_helper_trust_sends">Compartit amb l'ajudant</string>
+    <string name="download_helper_trust_sends_app">App i versió seleccionades</string>
+    <string name="download_helper_trust_sends_folder">Carpeta de descàrrega temporal</string>
+    <string name="download_helper_trust_never_sends">Mai compartit</string>
+    <string name="download_helper_trust_never_sends_keys">Claus de signatura i contrasenyes</string>
+    <string name="download_helper_trust_never_sends_settings">Configuració de l'app i apps patxades</string>
+    <string name="download_helper_trust_warning">Les apps ajudants s'executen directament al vostre ordinador, així que només feu confiança a les que coneixeu. Morphe encara comprova el paquet i la versió de cada arxiu retornat abans de patxar-lo</string>
+    <string name="download_helper_run_file_title">Executar aquest fitxer?</string>
+    <string name="download_helper_run_file_subtitle">Morphe executa aquest arxiu un cop per llegir les seves metadades d'ajudant</string>
+    <string name="download_helper_run_file_warning">Això executa el fitxer abans de confiar-hi, amb accés total al vostre ordinador. Només executeu fitxers que coneixeu. Morphe preguntarà si voleu confiar-hi després</string>
+    <string name="download_helper_run_file_confirm">Executar</string>
+    <string name="download_helper_not_now">Ara no</string>
+    <string name="download_helper_getting_with">Descarregant amb %1$s</string>
+    <string name="download_helper_failed_title">%1$s ha fallat la descàrrega</string>
+    <string name="download_helper_cancelled_title">Cancel·lat a %1$s</string>
+    <string name="download_helper_wrong_file_title">L'APK no coincideix amb %1$s %2$s</string>
+    <!-- Field label above target ABI and device form factor, e.g. arm64-v8a · Phone -->
+    <string name="download_helper_for_label">Desti</string>
+    <string name="download_helper_step_started">Iniciat %1$s</string>
+    <string name="download_helper_step_downloading">Descarregant amb %1$s</string>
+    <string name="download_helper_step_downloaded">Descarregat</string>
+    <string name="download_helper_step_checking">Verificant l'APK</string>
+    <string name="download_helper_step_cancelled">Cancel·lat</string>
+    <string name="download_helper_keep_using">Podeu continuar utilitzant Morphe mentre es descarrega l'APK</string>
+    <string name="download_helper_said">Missatge de %1$s</string>
+    <string name="download_helper_failed_no_reason">L'aplicació d'ajuda ha sortit sense retornar cap resultat</string>
+    <string name="download_helper_could_not_start">No s'ha pogut iniciar l'aplicació d'ajuda. Comproveu que el fitxer encara existeix i que es pot executar en aquest ordinador</string>
+    <string name="download_helper_no_file">L'aplicació d'ajuda no ha retornat cap fitxer .apk, .apkm, .xapk o .apks vàlid</string>
+    <string name="download_helper_split_not_allowed">L'aplicació d'ajuda ha retornat un arxiu APK dividit, però cal un APK complet</string>
+    <string name="download_helper_cancelled_body">La descàrrega s'ha cancel·lat a l'aplicació d'ajuda abans de finalitzar</string>
+    <string name="download_helper_checked_file">La verificació ha fallat</string>
+    <string name="download_helper_wrong_file_body">L'aplicació d'ajuda ha retornat %1$s en lloc de %2$s. El fitxer s'ha descartat</string>
+    <string name="download_helper_not_saved_title">No s'ha pogut desar %1$s %2$s</string>
+    <string name="download_helper_not_saved_body">No s'ha pogut desar l'APK descarregat. Comproveu que hi hagi prou espai lliure al disc</string>
+    <string name="download_helper_unreadable_file">No s'ha pogut llegir l'APK retornat per l'aplicació d'ajuda. El fitxer s'ha descartat</string>
+    <string name="download_helper_try_version">Prova %1$s</string>
+    <!-- Label before the badge naming which download helper provided the APK -->
+    <string name="download_helper_downloaded_by">Descarregat per</string>
+    <string name="download_helper_other_version">Sol·licitat %1$s · aquesta versió també és compatible</string>
+    <!-- Content translation -->
+    <string name="automatic">Automàtic</string>
+    <string name="content_translate">Traduir</string>
+    <string name="content_show_original">Original</string>
+    <string name="content_translation_failed">S'ha produït un error en traduir: %1$s</string>
+    <string name="content_translation_no_network">No hi ha connexió a internet</string>
 </resources>

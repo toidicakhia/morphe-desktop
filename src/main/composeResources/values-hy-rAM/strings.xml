@@ -15,6 +15,9 @@
     <string name="close">Փակել</string>
     <string name="trust">Վստահություն</string>
     <string name="delete">Ջնջել</string>
+    <string name="hide">Թաքցնել</string>
+    <string name="hidden">Թաքցված</string>
+    <string name="unhide">Ցուցադրել</string>
     <string name="disabled_while_patching">Անջատված է փոփոխման ժամանակ</string>
     <string name="drop_apk_here">Տեղադրեք APK-ն(երը) այստեղ</string>
     <string name="release_to_drop">Բաց թողեք տեղադրելու համար</string>
@@ -68,6 +71,7 @@
     <string name="app_info_arch_label">Ճարտարապետություն</string>
     <string name="app_info_min_sdk_label">Min SDK</string>
     <string name="app_info_extensions_label">.apk  ·  .apkm  ·  .xapk  ·  .apks</string>
+    <string name="form_factor_phone">Հեռախոս</string>
     <string name="form_factor_tv">Հեռուստացույց</string>
     <string name="form_factor_automotive">Ավտոմոբիլային</string>
     <string name="patches_search_hint">Փնտրել պատչերը…</string>
@@ -193,19 +197,20 @@
     <string name="home_dialog_uninstall_title">Հեռացնե՞լ %1$s-ը։</string>
     <string name="home_dialog_uninstall_message">Սա %1$s-ը հեռացնում է միացված սարքից: Սկավառակի վրայի փոփոխված APK-ն և ձեր պատմությունը պահպանվում են, եթե ստորև այլապես չնշեք</string>
     <string name="home_dialog_uninstall_also_forget">Հեռացնել նաև «Ձեր հավելվածներից»</string>
+    <string name="home_dialog_hide_title">Թաքցնե՞լ %1$s-ը։</string>
+    <string name="home_dialog_hide_message">%1$s-ը կթաքցվի հավելվածների ցուցակից: Դուք կարող եք վերականգնել այն ցանկացած պահի «Թաքցված» ներդիրից կամ գտնել որոնման միջոցով</string>
+    <string name="home_dialog_unhide_all_title">Ցուցադրե՞լ բոլոր հավելվածները։</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Կառավարել աղբյուրները</string>
     <string name="home_header_multi_source_hint">Յուրաքանչյուր միացված աղբյուրի պատչերը միավորվում են: Կառավարեք վերևի «աղբյուրները» կոճակի միջոցով</string>
     <!-- Home Screen - SupportedAppListRow -->
     <string name="home_app_row_latest_experimental">Վերջին փորձարարական տարբերակը</string>
     <string name="home_app_row_any">Ցանկացած</string>
-    <string name="home_app_row_na">Ն/Ա</string>
     <string name="home_app_row_not_on_device">Այս սարքի վրա չկա</string>
     <string name="home_app_row_on_device">Սարքի վրա է</string>
     <string name="home_app_row_on_device_with_version">Սարքի վրա է · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">Սարքի վրա է · չի ստորագրվել Morphe-ով</string>
     <string name="home_app_row_on_device_with_version_not_signed">Սարքի վրա է · v%1$s · չի ստորագրվել Morphe-ով</string>
-    <string name="home_app_row_patched_as">Փոփոխված է որպես %1$s</string>
     <string name="home_app_row_update_available_badge">Թարմացում հասանելի է</string>
     <string name="home_app_row_modified_badge">Փոփոխված է</string>
     <string name="home_app_row_apk_missing_badge">APK-ն բացակայում է</string>
@@ -225,8 +230,61 @@
     <string name="home_sort_recently_patched">Վերջերս պատչված</string>
     <string name="home_sort_recently_patched_desc">Ամենավերջին թարմացվածները սկզբում</string>
     <!-- Home Screen - YourAppsPane -->
-    <string name="home_filter_all_apps">Բոլոր հավելվածները</string>
-    <string name="home_filter_your_apps">Ձեր հավելվածները</string>
+    <string name="home_filter_all">Բոլորը</string>
+    <string name="home_filter_updates">Թարմացումներ</string>
+    <string name="home_filter_on_device">Սարքի վրա</string>
+    <string name="home_filter_hidden">Թաքցված</string>
+    <string name="home_all_apps_hidden_title">Բոլոր հավելվածները թաքցված են</string>
+    <string name="home_all_apps_hidden_subtitle">Դուք թաքցրել եք կատալոգի բոլոր հավելվածները</string>
+    <string name="home_no_hidden_apps">Չկան թաքցված հավելվածներ</string>
+    <string name="home_group_by_source">Ըստ աղբյուրի</string>
+    <string name="home_group_other">Այլ</string>
+    <string name="home_card_recommended_version">Խորհուրդ տրվող · %1$s</string>
+    <string name="home_card_any_version">Ցանկացած տարբերակ</string>
+    <string name="home_card_patched_version">Փոփոխված · %1$s</string>
+    <string name="home_card_update_to_version">Հասանելի է թարմացում · %1$s</string>
+    <string name="home_inspector_staged_apk">Պատրաստի APK</string>
+    <string name="home_inspector_last_patched">Վերջին թարմացումը</string>
+    <string name="home_inspector_open_folder">Բացել արդյունքների թղթապանակը</string>
+    <string name="home_inspector_full_options">Լրիվ տարբերակները…</string>
+    <string name="home_inspector_download_apk">Ներբեռնել համատեղելի APK-ն</string>
+    <string name="home_inspector_stable_hint">Խորհուրդ է տրվում լավագույն կայունության համար</string>
+    <string name="home_inspector_experimental_hint">Կարող է պարունակել չփորձարկված փոփոխություններ</string>
+    <string name="home_inspector_all_stable_versions">Բոլոր աջակցվող կայուն տարբերակները</string>
+    <string name="home_inspector_all_experimental_versions">Բոլոր աջակցվող փորձարարական տարբերակները</string>
+    <string name="home_inspector_mini_drop_hint">Ներբեռնե՞լ եք APK-ն: Տեղադրեք այն այստեղ կամ սեղմեք՝ ֆայլը գտնելու համար</string>
+    <string name="home_inspector_updates_title">Հասանելի թարմացումներ (%1$d)</string>
+    <string name="home_inspector_idle_hint">Ընտրեք ցանկացած հավելված՝ տարբերակները, աղբյուրները և ներբեռնման հղումները ստուգելու համար</string>
+    <!-- Home Screen - Time-of-day greetings -->
+    <string name="home_greeting_1">Ո՞ր հավելվածն եք ցանկանում փոփոխել:</string>
+    <string name="home_greeting_2">Պատրա՞ստ եք հավելվածները կրկին լեգենդար դարձնել:</string>
+    <string name="home_greeting_3">Պատրաստվեք, փոփոխությունների ժամանակն է</string>
+    <string name="home_greeting_4">Նոր օր, նոր գլխագործոց՝ առանց գովազդների</string>
+    <string name="home_greeting_5">Ցանկանո՞ւմ եք դիտել գովազդներ: Ես էլ չեմ</string>
+    <string name="home_greeting_6">Եկեք ստիպենք ձեր հավելվածներին իրենց պահել</string>
+    <string name="home_greeting_7">Այսօրվա կանխատեսումը՝ 100% հավանականություն փոփոխումների համար</string>
+    <string name="home_greeting_8">Պատրա՞ստ եք սովորականը փոխել հիանալիի։</string>
+    <string name="home_greeting_9">Փրկում ենք հավելվածները իրենցից սկսած այսօրից</string>
+    <string name="home_greeting_10">Գործում է սուրճի և լավ պատչերի շնորհիվ</string>
+    <string name="home_greeting_morning_1">Արթնացիր և պատչիր</string>
+    <string name="home_greeting_morning_2">Բարի լույս: Հավելվածները ինքնուրույն չեն պատչվում</string>
+    <string name="home_greeting_afternoon_1">Կեսօրյա հոգնություն: Պատչ արա ինչ-որ բան</string>
+    <string name="home_greeting_afternoon_2">Ճաշից հետո պատչ անելն այլ զգացողություն է</string>
+    <string name="home_greeting_afternoon_3">Կեսօրյա հերթափոխը՝ պատչի տարբերակով</string>
+    <string name="home_greeting_evening_1">Բարի երեկո! Երեկոյան պատչերը ուրիշ են</string>
+    <string name="home_greeting_evening_2">Հանգստնո՞ւմ եք: Նախ փոփոխեք մի հավելված</string>
+    <string name="home_greeting_evening_3">Աշխատանքն ավարտե՞լ եք: Նախ փոփոխեք ինչ-որ բան</string>
+    <string name="home_greeting_late_night_1">Դեռ արթու՞ն եք: Այնպես էլ հավելվածները, որոնք պետք է թարմացնել</string>
+    <string name="home_greeting_late_night_2">Գիշերային թարմացման սեսի՞ա: Հարգանք</string>
+    <string name="home_greeting_late_night_3">«Գիշերային արթուն» ռեժիմը՝ ակտիվացված</string>
+    <string name="home_greeting_super_late_1">Թարմացումների պիկ ժամերն են... իբր</string>
+    <string name="home_greeting_super_late_2">Չե՞ք կարողանում քնել: Փոփոխեք ինչ-որ բան</string>
+    <string name="home_greeting_super_late_3">Այս պահին արդեն պարզապես արթնացեք և թարմացրեք</string>
+    <string name="home_greeting_super_late_4">Դուք և սերվերները, երկուսդ էլ արթուն եք</string>
+    <string name="home_greeting_super_late_5">Գիշերային և արտադրողական</string>
+    <string name="home_action_reinstall_to_device">Վերակայացնել (ADB)</string>
+    <string name="home_drag_overlay_title">Տեղադրեք APK(ներ)ը ցանկացած տեղ թարմացնելու համար</string>
+    <string name="home_drag_overlay_subtitle">Տեղադրեք 1 ֆայլ՝ նախնական փուլի և ստուգման համար · Տեղադրեք 2+ ֆայլ՝ Batch Patcher-ը բացելու համար</string>
     <string name="home_filter_pin_tooltip">Բացել Գլխավոր էջը այս ներդիրում</string>
     <string name="home_filter_pinned_tooltip">Գլխավոր էջը բացվում է այս ներդիրում</string>
     <string name="home_filter_pin_description">Բացել Գլխավոր էջը %1$s-ում</string>
@@ -238,6 +296,9 @@
     <string name="home_action_update">Թարմացնել</string>
     <string name="home_action_repatch">Նորից պատչել</string>
     <string name="home_action_uninstalling">Հեռացվում է…</string>
+    <string name="home_action_hide_app">Թաքցնել հավելվածը</string>
+    <string name="home_action_unhide_app">Ցուցադրել հավելվածը</string>
+    <string name="home_action_unhide_all">Ցուցադրել բոլորը</string>
     <string name="home_detail_source_apk_label">Աղբյուր APK</string>
     <string name="home_detail_patch_bundle_label">Պատչի փաթեթ</string>
     <string name="home_detail_no_sources_enabled">Աղբյուրներ միացված չեն</string>
@@ -279,12 +340,13 @@
     <string name="home_detail_no_compatible_source">Համատեղելի աղբյուր չկա</string>
     <string name="home_detail_choose_source">Ընտրեք փաթեթի աղբյուրը</string>
     <string name="home_advice_unsupported_by_patches">v%1$s-ը այլևս չի աջակցվի վերջին փաթեթներով</string>
-    <string name="home_date_today">այսօր</string>
     <string name="home_date_yesterday">երեկ</string>
+    <string name="home_date_seconds_ago">%1$dv վկյան առաջ</string>
+    <string name="home_date_minutes_ago">%1$dv րոպե առաջ</string>
+    <string name="home_date_hours_ago">%1$d ժամ առաջ</string>
     <string name="home_date_days_ago">%1$d օր առաջ</string>
     <string name="home_your_apps_empty_title">Դեռ չկան փաթեթավորված հավելվածներ</string>
     <string name="home_your_apps_empty_subtitle">Փաթեթավորեք հավելվածը, և այն կհայտնվի այստեղ</string>
-    <string name="home_your_apps_no_matches_subtitle">"%1$s"-ին համապատասխանող ոչինչ չկա</string>
     <!-- Patches Screen -->
     <string name="patches_dialog_error_title">Սխալ</string>
     <string name="patches_title_select_bundle_version">Ընտրեք փաթեթի տարբերակը</string>
@@ -297,6 +359,7 @@
     <string name="patches_error_local_file_not_found">Տեղական փաթեթի ֆայլը չի գտնվել՝ %1$s</string>
     <string name="patches_error_failed_to_load_releases">Չհաջողվեց բեռնել թողարկումները</string>
     <string name="patches_error_failed_to_download_patches">Չհաջողվեց ներբեռնել փաթեթները</string>
+    <string name="patches_error_failed_to_delete_patches">Չհաջողվեց ջնջել %1$s</string>
     <string name="patches_error_failed_to_export_options">Չհաջողվեց արտահանել տարբերակները. %1$s</string>
     <!-- Patch Selection Screen -->
     <string name="patch_selection_error_title">Սխալ փաթեթների բեռնման ժամանակ</string>
@@ -413,6 +476,32 @@
     <string name="patching_banner_native_libs_kept">Պահվել է</string>
     <string name="patching_banner_native_libs_stripped">Հեռացվել է</string>
     <string name="patching_error_failed_patches">Ձախողված փաթեթներ՝ %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Ձևափոխում ենք ձեր հավելվածը ինչ-որ հիասքանչ bagayի… 🏆</string>
+    <string name="patcher_message_2">Սովորեցնում ենք նոր հնարքներ հին հավելվածներին… 🎩</string>
+    <string name="patcher_message_3">Կատարում ենք ձեր հավելվածի թվային տեխսպասարկում… 🔧</string>
+    <string name="patcher_message_4">Պատրաստում ենք թվային կախարդանք… ☕</string>
+    <string name="patcher_message_5">Խորհուրդ է տրվում սուրճի ընդմիջում անել… ☕</string>
+    <string name="patcher_message_6">Նայեք դրսին, այնտեղ հրաշալի եղանակ է… 🌤️</string>
+    <string name="patcher_message_7">Կարգավորում ենք 1-երը և 0-երը… 🤖</string>
+    <string name="patcher_message_8">Արձակում ենք թվային սպագետիի կծիկը… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Ուղղում ենք սխալները չփաթեթավորված հավելվածում… 🪲</string>
+    <string name="patcher_message_10">Լավ փաթեթավորումները արժեն սպասելը… ⏳</string>
+    <string name="patcher_message_11">Հղկում ենք պիքսելները, մինչև փայլեն… 💎</string>
+    <string name="patcher_message_12">Խնդրում ենք մնալ նստատեղերին, մինչև կապիտանը անջատի "Փաթեթավորումն ընթացքի մեջ է" նշանը… 💺✈️</string>
+    <string name="patcher_message_13">Պատրաստում ենք ձեր փոփոխված հավելվածը, թարմ ու տաք… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Քաղաքավարի բանակցում ենք հավելվածի կոդի հետ… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Բոլոր համակարգերը նորմալ են… փոփոխման հետագիծը կայուն է… 🚀</string>
+    <string name="patcher_message_16">Հանում ենք հավելյալ հզորություն, ինչպես հյութը թվային լիմոնից… 🍋</string>
+    <string name="patcher_message_17">Քաջալերում ենք հավելվածին ընդունել իր նոր, ավելի լավ եսին… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Փոխում ենք հավելվածի սուպերպոզիցիան՝ չփոփոխվածից փոփոխվածի… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Ձեր հավելվածն ունի ջերմություն, և միակ բուժումն ավելի շատ փոփոխություններն են… 🩺🔔</string>
+    <string name="patcher_message_20">Հեռացնում ենք անիմաստությունները: Խնդրում ենք սպասել… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Փաթեթավորել մեկ այլը</string>
     <string name="patcher_report_title">Փոփոխման հաշվետվություն</string>
@@ -512,6 +601,12 @@
     <string name="batch_home_multiselect_deselect_all">Չընտրել բոլորը</string>
     <string name="batch_home_multiselect_patch">Փաթեթավորել ընտրվածները (%1$d)</string>
     <string name="batch_home_multiselect_add">Ավելացնել հերթի մեջ (%1$d)</string>
+    <string name="batch_helper_waiting">Սպասում ենք ներբեռնման օգնականին</string>
+    <string name="batch_helper_downloading">Ներբեռնվում է օգնականի միջոցով…</string>
+    <string name="batch_helper_downloading_percent">Ներբեռնվում է օգնականի միջոցով · %1$s</string>
+    <string name="batch_helper_cancelled">Չեղիացված է օգնականի կողմից</string>
+    <string name="batch_helper_failed">Օգնականին չհաջողվեց ներբեռնել APK-ն</string>
+    <string name="batch_helper_wrong_file">Օգնականը վերադարձրել է անսպասելի APK, և այն հեռացվել է</string>
     <!-- Icon Studio -->
     <string name="icon_studio_title">Սիկոնների ստուդիա</string>
     <string name="icon_studio_shape_circle">Շրջան</string>
@@ -592,7 +687,6 @@
     <string name="source_sheet_title">Պատչերի աղբյուրներ</string>
     <string name="source_sheet_reload_description">Վերաբեռնել պատչերը</string>
     <string name="source_sheet_builtin">Ներկառուցված</string>
-    <string name="source_sheet_status_resolving">Լուծվում է…</string>
     <string name="source_sheet_edit_description">Խմբագրել</string>
     <string name="source_sheet_ignored_mpp_title">Անտեսված .mpp նմուշները</string>
     <string name="source_sheet_ignored_mpp_hint">Ազդում է միայն թղթապանակի աղբյուրների վրա, որոնք ավտոմատ բեռնում են թղթապանակի ամենանոր .mpp ֆայլը: Այդ ամենանոր կառուցվածքը ընտրելիս բաց են թողնվում այն ֆայլերը, որոնց անունը համապատասխանում է այստեղ նշված օրինաչափությանը: Սովորական բառը համապատասխանում է այն ցանկացած ֆայլի, որը պարունակում է այդ բառը (օր.՝ debug): Օգտագործեք * նշանը globs-ի համար (օր.՝ *-debug.mpp): *-sources.mpp և *-javadoc.mpp ֆայլերը միշտ անտեսվում են</string>
@@ -603,27 +697,43 @@
     <string name="sources_page_summary">%1$d-ը %2$d-ից ակտիվ է, %3$d պատչ %4$d հավելվածներում</string>
     <string name="sources_page_priority_hint">Քաշեք աղբյուրները՝ առաջնահերթությունը սահմանելու համար: Ավելի փոքր թվերը ունեն առաջնահերթություն, երբ երկու աղբյուրներ ներառում են նույն պատչը</string>
     <string name="sources_page_reloading">Աղբյուրների վերբեռնում...</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Ներմուծել Manager-ից</string>
+    <string name="sources_import_step_export">Morphe Manager-ում բացեք Կարգավորումներ → Պահպանում → Morphe կարգավորումներ և սեղմեք Արտահանել</string>
+    <string name="sources_import_step_save">Թողեք «Աղբյուրներ»-ը ընտրված և պահպանեք ֆայլը</string>
+    <string name="sources_import_step_choose">Տեղափոխեք ֆայլը այս համակարգիչ և ընտրեք այն ստորև</string>
+    <string name="sources_import_local_note">Տեղային .mpp ֆայլերը չեն ներմուծվում: Ավելացրեք դրանք կրկին «Ավելացնել աղբյուր» տարբերակով</string>
+    <string name="sources_import_choose_file">Ընտրել ֆայլը</string>
+    <string name="sources_import_error_invalid">Սա Morphe Manager-ից արտահանված կարգավորումների ֆայլ չէ</string>
+    <string name="sources_import_error_empty">Այս ֆայլը չունի ներմուծելու աղբյուրներ: Արտահանելիս Manager-ից ընտրեք «Աղբյուրներ» տարբերակը</string>
+    <string name="sources_import_added_and_skipped">%1$d ավելացված է, %2$d բաց թողնված է</string>
+    <string name="sources_export">Արտահանել Manager-ի համար</string>
+    <string name="sources_export_local_note">Տեղական .mpp ֆայլերը ներառված չեն</string>
+    <string name="sources_export_success">Աղբյուրները արտահանված են: Manager-ում ներմուծեք ֆայլը՝ օգտագործելով "Merge with existing" տարբերակը</string>
+    <string name="sources_export_failed">Չհաջողվեց արտահանել աղբյուրները</string>
     <string name="source_card_version">Տարբերակ</string>
     <string name="source_card_refresh_tooltip">Ստուգել նորից</string>
     <string name="source_card_refresh_description">Ստուգել %1$s-ը նորից</string>
     <string name="source_card_pull_request">Pull request</string>
     <string name="source_card_pinned">Ամրացված է</string>
-    <string name="source_card_pinned_tip">Ամրացված է բոլոր տարբերակներում</string>
     <string name="source_card_cached">Քեշավորված է</string>
     <string name="source_card_cached_tip">Չհաջողվեց կապն established այս աղբյուրի հետ: Օգտագործվում է ներբեռնված պատճենը</string>
     <string name="source_card_patches">Պատչեր</string>
-    <string name="source_card_browse_patches_tip">Դիտել պատչերը</string>
+    <string name="source_card_browse_patches_tip">Դիտել բոլոր պատչերը</string>
+    <string name="source_card_browse_versions_tip">Դիտել բոլոր տարբերակները</string>
+    <string name="source_card_browse_apps_tip">Դիտել բոլոր հավելվածները</string>
     <string name="source_card_size">Չափը</string>
     <string name="source_card_apps">Հավելվածներ</string>
     <string name="source_card_search_apps">Որոնել %1$d հավելված</string>
     <string name="source_card_channel">Ալիք</string>
-    <string name="source_card_updates">Թարմացումներ</string>
-    <string name="source_card_updates_manual">Ձեռքով (փոխարինել ֆայլը)</string>
-    <string name="source_card_loads_newest">Ամենանոր .mpp-ն թղթապանակում</string>
-    <string name="source_card_loads_pr">Վերջին pull request-ի կառուցումը</string>
-    <string name="source_card_loads_json">JSON մանիֆեստից</string>
+    <string name="source_card_updates_manual">Թարմացնելու համար փոխարինեք ֆայլը ձեռքով</string>
+    <string name="source_card_loads_newest">Օգտագործում է այս թղթապանակի ամենանոր .mpp ֆայլը</string>
+    <string name="source_card_loads_pr">Ավտոմատ թարմացվում է վերջին PR build-ից</string>
+    <string name="source_card_loads_json">Թարմացումներ JSON մանիֆեստից</string>
+    <string name="source_card_loads_channel">Ավտոթարմացումներ ընտրված ալիքից</string>
     <string name="source_card_disabled">Այս աղբյուրը անջատված է: Միացրեք այն՝ փաթեթներ բեռնելու համար</string>
     <string name="source_card_disabled_tag">Անջատված է</string>
+    <string name="source_card_blocked_tag">Արգելված է</string>
     <string name="source_card_last_enabled">Առնվազն մեկ աղբյուր պետք է մնա միացված</string>
     <string name="source_card_retry">Կրկնել</string>
     <string name="source_card_review_key">Վերանայել ստորագրման բանալին</string>
@@ -631,13 +741,12 @@
     <string name="source_card_signed">Ստորագրված է</string>
     <string name="source_card_signed_tip">Ստորագրված է %1$s-ի կողմից: Սեղմեք՝ բանալին պատճենելու համար</string>
     <string name="source_card_all_versions">Բոլոր տարբերակները</string>
+    <string name="source_card_open_repo">Բացել ռեպոզիտորիան</string>
     <string name="source_card_update_to">Թարմացնել մինչև %1$s</string>
     <string name="source_card_show_in_folder">Ցույց տալ թղթապանակում</string>
     <string name="source_card_more_description">Ավելի 많은 գործողություններ</string>
-    <string name="source_card_browse_patches">Դիտել ուղղումները</string>
     <string name="source_card_report_issue">Հայտնել խնդրի մասին</string>
     <string name="source_card_priority">Առաջնահերթություն %1$d</string>
-    <string name="source_card_open_link">Բացել %1$s-ը բրաուզերում</string>
     <string name="source_card_enable_description">Միացնել %1$s-ը</string>
     <string name="versions_search_hint">Փնտրել տարբերակները</string>
     <string name="versions_in_use">Օգտագործվում է</string>
@@ -662,7 +771,6 @@
     <string name="versions_universal_scope">Ցանկացած հավելված</string>
     <string name="versions_new_app">Նոր հավելված</string>
     <string name="versions_search_apps_and_patches">Որոնել հավելվածներում և պատչերում</string>
-    <string name="versions_search_patches">Փնտրել %1$d պատչերը</string>
     <string name="versions_patch_removed">Հեռացված է</string>
     <string name="versions_patch_off">Լռելյայն անջատված է</string>
     <string name="versions_patch_off_tip">Լռելյայն անջատված է, եթե ձեռքով չի միացվել</string>
@@ -671,6 +779,7 @@
     <string name="versions_version_new_tip">Չի աջակցվում %1$s-ում (օգտագործվում է)</string>
     <string name="versions_version_dropped_tip">Աջակցվում է %1$s-ում (օգտագործվում է), հեռացված է այս թողարկման մեջ</string>
     <string name="versions_locked">Ներբեռնեք այս թողարկումը՝ դրա հավելվածներն ու պատչերը տեսնելու համար</string>
+    <string name="versions_locked_use">Ներբեռնեք այս փաթեթը՝ այս տարբերակն օգտագործելու համար</string>
     <string name="versions_reading">Պատչերի ընթերցում…</string>
     <string name="versions_whats_new">Ինչ նորություն կա</string>
     <string name="versions_column_released">Թողարկված է</string>
@@ -692,6 +801,8 @@
     <string name="sources_signing_key_trusted">Վստահելի բանալի</string>
     <!-- Patch Source Dialogs -->
     <string name="patch_source_dialog_error_invalid_url">Մուտքագրեք GitHub-ի, GitLab-ի, Codeberg-ի կամ .json-ի վավեր URL</string>
+    <string name="patch_source_dialog_error_blocked">Այս փաթեթի աղբյուրն արգելված է և չի կարող ավելացվել</string>
+    <string name="patch_source_dialog_error_blocked_with_reason">Այս փաթեթի աղբյուրն արգելված է. %1$s</string>
     <string name="patch_source_dialog_edit_title">Խմբագրել աղբյուրը</string>
     <string name="patch_source_dialog_picker_select_folder">Ընտրեք թղթապանակը (օգտագործվում է ամենանոր .mpp-ն)</string>
     <string name="patch_source_dialog_field_placeholder">Տեղադրեք հղումը կամ սեփականատիրոջ/ռեպոզիտորիայի անվանումը</string>
@@ -714,6 +825,7 @@
     <string name="patch_source_dialog_priority_up">Տեղափոխել վերև</string>
     <string name="patch_source_dialog_priority_down">Տեղափոխել ներքև</string>
     <string name="patch_source_dialog_move_to">Տեղափոխել #%1$d, %2$s-ից առաջ</string>
+    <string name="patch_source_dialog_move_after">Տեղափոխել #%1$d, %2$s-ից հետո</string>
     <string name="patch_source_dialog_new_tag">Նոր</string>
     <string name="patch_source_dialog_prerelease_warning">Նախաքողովիթային build-երը կարող են լինել անկայուն կամ խաթարել թարմացումը</string>
     <string name="patch_source_dialog_no_mpp">.mpp ֆայլ չի գտնվել</string>
@@ -776,6 +888,7 @@
     <string name="home_update_success">Աղբյուրների թարմացումն ավարտված է</string>
     <string name="home_update_success_subtitle">Ձեր աղբյուրները թարմացված են</string>
     <string name="home_sources_failed_title">Փոփոխման որոշ աղբյուրներ անհասանելի են</string>
+    <string name="home_blocked_source_title">Հայտնաբերվել է արգելված փաթեթի աղբյուր</string>
     <string name="home_multi_source_hint_title">Միացված է թարմացումների մի քանի աղբյուր</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">Բաց կոդի լիցենզիաներ</string>
@@ -870,7 +983,7 @@
     <string name="settings_after_install_subtitle">Անհրաժեշտ է միացված սարք</string>
     <string name="settings_signing_subtitle">Բանալիների պահոց, որն օգտագործվում է փոփոխված APK-ները ստորագրելու համար</string>
     <string name="settings_signing_keystore_title">Բանալիների պահոց</string>
-    <string name="settings_signing_same_key_note">Android-ը թարմացնում է միայն նույն բանալիով ստորագրված հավելվածը: Եթե տեղադրված հավելվածն օգտագործում է այլ բանալի, ընտրեք համապատասխան keystore-ը այստեղ</string>
+    <string name="settings_signing_same_key_note">Android-ը թարմացնում է միայն նույն բանալիով ստորագրված հավելվածը: Եթե տեղադրված հավելվածն օգտագործում է այլ բանալի, ապա ընտրեք համապատասխան keystore-ը այստեղ: Morphe Manager-ն արտահանում է իր բանալին՝ Կարգավորումներ $&#13;ightarrow$ Պահուստային պատճեն $&#13;ightarrow$ Ստորագրման բանալի</string>
     <string name="settings_strip_libs_subtitle">Պատչավորված APK-ում պահպանվում են միայն ընտրված ճարտարապետությունները</string>
     <string name="settings_developer_subtitle">Պատչերի մշակողների համար</string>
     <string name="settings_about_up_to_date">Թարմացված է</string>
@@ -899,7 +1012,7 @@
     <string name="settings_notifications_desc">Ցուցադրել ծանուցում, երբ փոփոխումը կամ տեղադրումը ավարտվում է հետնապլանում</string>
     <string name="settings_notifications_test">Ուղարկել թեստ</string>
     <string name="settings_notifications_patching_title">Փոփոխումն ավարտված է</string>
-    <string name="settings_notifications_patching_desc">Ծանուցել, երբ փաթեթավորումը հաջողվի կամ ձախողվի</string>
+    <string name="settings_notifications_patching_desc">Ծանուցել, երբ մեկ կամ խմբակային թարմացումը հաջողությամբ ավարտվի կամ ձախողվի</string>
     <string name="settings_notifications_install_title">Տեղադրումն ավարտվեց կամ ձախողվեց</string>
     <string name="settings_notifications_install_desc">Ծանուցել, երբ տեղադրումն ավարտվի կամ ձախողվի սարքի վրա</string>
     <string name="settings_notifications_sound_title">Հնչեցնել ձայն</string>
@@ -919,6 +1032,8 @@
     <string name="settings_cache_desc_logs">Հավելվածի լոգ ֆայլեր և սարքի logcat դամփեր</string>
     <string name="settings_cache_desc_app_icons">Սիկոններ APK-ներից, սարքերից և Play Store-ից</string>
     <string name="settings_cache_desc_avatars">Քեշավորված ներդා contributing-ների և աջակիցների ավատարներ</string>
+    <string name="settings_cache_desc_translations">Փոփոխությունների and թարմացումների նկարագրությունների քեշավորված թարգմանությունները</string>
+    <string name="settings_cache_desc_downloaded_apks">Օգնական հավելվածների կողմից ներբեռնված բնօրինակ APK-ները</string>
     <string name="settings_preview_title">Ուղի նախադիտում</string>
     <string name="settings_preview_subtitle">Փոփոխությունները կիրառվում են ակնթարթորեն</string>
     <string name="settings_preview_footnote">Գլխավոր էջի մասշտաբավորված նախադիտում՝ ըստ թեմայի, շեշտադրման գույնի, անկյունների, կոնտուրների, ֆոնի անիմացիայի և հավելվածի քարտերի</string>
@@ -955,6 +1070,12 @@
     <string name="notification_installed_title">%1$s-ը տեղադրված է</string>
     <string name="notification_installed_body">Տեղադրվել է %1$s-ին</string>
     <string name="notification_install_failed_title">Չհաջողվեց տեղադրել %1$s</string>
+    <string name="notification_batch_patch_partial_title">Խմբակային թարմացումն ավարտվել է</string>
+    <string name="notification_batch_patch_partial_body">%1$d-ն թարմացվեց, %2$d-ն ձախողվեց</string>
+    <string name="notification_batch_install_partial_body">%1$d-ն ձախողվեց %2$s-ի վրա</string>
+    <string name="notification_mounted_title">%1$s-ը մոնտաժված է</string>
+    <string name="notification_mounted_body">Մոնտաժված է %1$s-ի վրա</string>
+    <string name="notification_mount_failed_title">Չհաջողվեց մոնտաժել %1$s-ը</string>
     <string name="notification_test_title">Փորձնական ծանուցում</string>
     <string name="notification_test_body">Ծանուցումները կհայտնվեն այստեղ, երբ ֆոնային ռեժիմում թարմացումը կամ տեղադրումը ավարտվի</string>
     <!-- Settings - Appearance -->
@@ -962,6 +1083,8 @@
     <string name="settings_language_dialog_title">Հավելվածի լեզուն</string>
     <string name="settings_language_translate_title">Օգնեք թարգմանել Morphe-ը</string>
     <string name="settings_language_search_no_results">Արդյունքներ չեն գտնվել</string>
+    <string name="settings_appearance_translation_language">Թարգմանել բովանդակությունը</string>
+    <string name="settings_appearance_translation_language_automatic_description">Հավելվածի լեզուն, կամ համակարգի լեզուն, երբ հավելվածը անգլերեն է</string>
     <string name="settings_section_theme">Թեմա</string>
     <string name="settings_appearance_theme_mode">Թեմայի ռեժիմ</string>
     <string name="settings_theme_light">Լուսավոր</string>
@@ -981,11 +1104,13 @@
     <string name="settings_accent_remove_color_description">Հեռացնել պահպանված գույնը</string>
     <string name="settings_section_app_cards">Հավելվածի քարտեր</string>
     <string name="settings_app_cards_color_all">Գույն բոլոր քարտերի համար</string>
-    <string name="settings_app_cards_color_all_desc">Անհատապես ձևավորված քարտերը պահպանում են իրենց սեփական գույնը</string>
+    <string name="settings_app_cards_reset_overrides">Վերակայացնել փոփոխությունները</string>
     <string name="settings_toggle_app_icons_label">Ներբեռնել բացակայող հավելվածների սրբանշանները</string>
     <string name="settings_toggle_app_icons_desc">Վերցնում է Play Store-ի սրբանշանները publicmetadata.co.uk կայքից այն հավելվածների համար, որոնք չեն գտնվել տեղում կամ միացված սարքի վրա, և պահպանում է դրանք 30 օր. Ուղարկում է հավելվածի փաթեթի անվանումը. Անջատված լինելու դեպքում հավելվածները ցույց են տալիս իրենց սկզբնական սրբանշանները</string>
     <string name="settings_appearance_more_apps_card">Ավելի շատ հավելվածների քարտ</string>
     <string name="settings_appearance_more_apps_card_description">Քարտ ձեր հավելվածների տակ, որը տանում է դեպի համայնքային թարմացումներ</string>
+    <string name="settings_appearance_greeting_phrases">Ողջույնի արտահայտություններ</string>
+    <string name="settings_appearance_greeting_phrases_subtitle">Ցուցադրում է ողջույնի հաղորդագրություն</string>
     <string name="settings_section_effects">Էֆեկտներ</string>
     <string name="settings_appearance_background_animation">Ֆոնի անիմացիա</string>
     <string name="settings_appearance_background_animation_description">Նվագում է հավելվածի էկրանների հետևում</string>
@@ -999,6 +1124,15 @@
     <string name="settings_background_particles">Մասնիկներ</string>
     <string name="settings_background_lava">Լավայի լամպ</string>
     <string name="settings_background_matrix">Մատրից</string>
+    <string name="settings_background_random">Պատահական</string>
+    <string name="settings_background_random_active">Այս պահին հնչում է %1$s</string>
+    <string name="settings_background_random_interval_title">Փոխել ֆոնը</string>
+    <string name="settings_background_random_interval_launch">Գործարկման ժամանակ</string>
+    <string name="settings_background_random_interval_daily">Ամեն օր</string>
+    <string name="settings_background_random_interval_3days">Յուրաքանչյուր 3 օրը</string>
+    <string name="settings_background_random_interval_desc_launch">Ընտրում է տարբեր ֆոն ամեն անգամ, երբ Morphe-ը բացվում է</string>
+    <string name="settings_background_random_interval_desc_daily">Փոխվում է տեղական օրացույցի օրը մեկ անգամ</string>
+    <string name="settings_background_random_interval_desc_3days">Փոխվում է տեղական օրացույցի յուրաքանչյուր երեք օրը</string>
     <string name="settings_toggle_parallax_label">Պարալաքս էֆեկտ</string>
     <string name="settings_toggle_parallax_desc">Ֆոնը շարժվում է մկնիկի հետ</string>
     <!-- Settings - Advanced -->
@@ -1061,10 +1195,16 @@
     <string name="settings_cache_confirm_avatars_message">Սա կջնջի հեռակարավարվող ավատարների բոլոր քեշավորված պատկերները</string>
     <string name="settings_cache_confirm_app_icons_title">Մաքրե՞լ հավելվածի սիմվոլի քեշը։</string>
     <string name="settings_cache_confirm_app_icons_message">Սա ջնջում է բոլոր հավելվածների սիկոնները, ներառյալ Play Store-ից ներբեռնվածները: Դրանք կվերականգնվեն, երբ հավելվածները նորից ցուցադրվեն</string>
+    <string name="settings_cache_category_downloaded_apks">Ներբեռնված APK-ներ</string>
+    <string name="settings_cache_category_translations">Թարգմանություններ</string>
+    <string name="settings_cache_confirm_downloaded_apks_title">Ջնջե՞լ ներբեռնված APK-ները։</string>
+    <string name="settings_cache_confirm_downloaded_apks_message">Սա կջնջի օգնական հավելվածների կողմից ներբեռնված բնօրինակ APK-ները: Պահպանված բնօրինակները և փոփոխված հավելվածները չեն տուժի</string>
+    <string name="settings_cache_confirm_translations_title">Մաքրե՞լ թարգմանությունները։</string>
+    <string name="settings_cache_confirm_translations_message">Սա ջնջում է քեշավորված փոփոխությունների մատյանի և թարմացման նկարագրության թարգմանությունները: Դրանք կբեռնվեն նորից, երբ անհրաժեշտ լինի</string>
     <string name="settings_cache_category_cleared">%1$s մաքրված է</string>
     <string name="settings_cache_category_clear_failed">Չհաջողվեց մաքրել %1$s</string>
     <string name="settings_cache_confirm_title">Մաքրե՞լ քեշը։</string>
-    <string name="settings_cache_confirm_message">Սա ջնջում է ներբեռնված փոփոխությունները, մատյանները, ժամանակավոր ֆայլերը, հավելվածների սիկոնները և ավատարները: Փոփոխությունները, սիկոնները և ավատարները կներբեռնվեն նորից ըստ անհրաժեշտության</string>
+    <string name="settings_cache_confirm_message">Սա ջնջում է ներբեռնված թարմացումները, ներբեռնված APK-ները, մատյանները, ժամանակավոր ֆայլերը, հավելվածի պատկերները, ավատարները և թարգմանությունները: Թարմացումները, պատկերները, ավատարները և թարգմանությունները կբեռնվեն նորից, երբ անհրաժեշտ լինի</string>
     <string name="settings_storage_open_app_data_button">Բացել հավելվածի տվյալները</string>
     <string name="settings_storage_open_logs_button">Բացել մատյանները</string>
     <string name="settings_section_about">Մասին</string>
@@ -1142,6 +1282,33 @@
     <string name="settings_access_token_account">Մուտք է կատարվել %1$s %2$s որպես օգտատեր</string>
     <string name="settings_access_token_rejected">%1$s-ը մերժել է այս թոկենը: Այն կարող է լինել ժամկետանց կամ չեղարկված</string>
     <string name="settings_access_token_unreachable">Չհաջողվեց կապ հաստատել %1$s-ի հետ այս թոկենը ստուգելու համար</string>
+    <!-- Settings - APK Download Helpers -->
+    <string name="settings_section_download_helpers">APK ներբեռնման օգնականներ</string>
+    <string name="settings_download_helpers_subtitle">Օգնող հավելվածները կարող են ձեր փոխարեն ներբեռնել բնօրինակ APK-ները</string>
+    <string name="settings_download_helpers_apps_title">Օգնող հավելվածներ</string>
+    <string name="settings_download_helpers_apps_desc">Օգնական հավելվածները գրանցվում են առաջին անգամ գործարկվելիս: Օգտագործվում են միայն վստահելի օգնականներ, և Morphe-ը ստուգում է յուրաքանչյուր ֆայլ նախքան փոփոխումը</string>
+    <string name="settings_download_helpers_trusted_count">Վստահված՝ %1$d %2$d-ից</string>
+    <string name="settings_download_helpers_rescan">Վերասկանավորել</string>
+    <string name="settings_download_helpers_add">Ավելացնել օգնական…</string>
+    <string name="settings_download_helpers_add_title">Ընտրեք օգնական հավելվածը</string>
+    <string name="settings_download_helpers_add_no_answer">Ընտրված ֆայլը չի արձագանքել որպես ներբեռնման օգնական</string>
+    <string name="settings_download_helpers_add_invalid">Ընտրված ֆայլը վերադարձրել է անվավեր օգնականի մետատվյալներ</string>
+    <string name="settings_download_helpers_add_not_saved">Չհաջողվեց պահպանել օգնականը օգնականների թղթապանակում</string>
+    <string name="settings_download_helpers_empty_title">Օգնական հավելվածներ դեռ չկան</string>
+    <string name="settings_download_helpers_empty_desc">Գործարկեք օգնական հավելվածը մեկ անգամ այն այստեղ գրանցելու համար, կամ ավելացրեք այն ձեռքով: Morphe-ը կհարցնի՝ վստահե՞լ այն, նախքան օգտագործելը</string>
+    <string name="settings_download_helpers_untrust">Չվստահել</string>
+    <string name="settings_download_helpers_tag_trusted">Վստահելի</string>
+    <string name="settings_download_helpers_tag_not_trusted">Անվստահելի</string>
+    <string name="settings_download_helpers_tag_missing">Բացակայում է</string>
+    <string name="settings_download_helpers_tag_updated">Թարմացված է %1$s-ից</string>
+    <string name="settings_download_helpers_untrusted_desc">Չի օգտագործվի մինչև վստահելի դառնալը</string>
+    <string name="settings_download_helpers_missing_desc">Օգնական ֆայլը չի գտնվել: Գործարկեք այն նորից նոր տեղից կամ հեռացրեք այն</string>
+    <string name="settings_download_helpers_open_right_away">Բացել օգնականն անմիջապես</string>
+    <string name="settings_download_helpers_open_right_away_desc">Բաց է թողնում ներբեռնման մենյուն և անմիջապես բացում վստահելի օգնականը, երբ վստահելի է միայն մեկը</string>
+    <string name="settings_download_helpers_batch">Ավտոմատ ներբեռնിക്കുക APK-ները խմբով</string>
+    <string name="settings_download_helpers_batch_desc">Ներբեռնում է բացակայող APK-ները հերթի հավելվածների համար՝ օգտագործելով առաջին վստահելի օգնականը</string>
+    <string name="settings_download_helpers_docs">Ստեղծո՞ւմ եք օգնական:</string>
+    <string name="settings_download_helpers_docs_desc">Փաստաթղթեր Morphe-ի հետ համատեղելի JAR-ի կամ գործարկվող օգնականի ստեղծման համար</string>
     <!-- App Info Dialog -->
     <string name="about_component">Աշխատասեղան</string>
     <string name="about_version_patcher">Պատչեր v%1$s</string>
@@ -1298,7 +1465,7 @@
     <string name="handoff_unmount">Անջատել</string>
     <string name="handoff_another_phone">Այլ սարք</string>
     <string name="handoff_fail_other_key_title">%1$s-ը %2$s-ի վրա օգտագործում է այլ բանալի</string>
-    <string name="handoff_fail_other_key_desc">Տեղադրված հավելվածը ստորագրված է այլ բանալիով: Փոխարինեք այն կամ ստորագրեք նույն keystore-ով</string>
+    <string name="handoff_fail_other_key_desc">Տեղադրված հավելվածը ստորագրված է այլ բանալիով: Փոխարինեք այն կամ ստորագրեք նույն keystore-ով: Եթե Morphe Manager-ը փոփոխել է այն, արտահանեք բանալին այնտեղ՝ Կարգավորումներ $&#13;ightarrow$ Պահուստային պատճեն $&#13;ightarrow$ Ստորագրման բանալի, ընտրեք այն ստորագրման կարգավորումներում այստեղ և կրկին փոփոխեք</string>
     <string name="handoff_fail_version_title">Ստանդարտ %1$s տարբերակների անհամապատասխանություն</string>
     <string name="handoff_fail_version_desc">Root mount-ի համար պահանջվում է նույն տարբերակը, ինչ այս APK-ն: Նախ թարմացրեք ստանդարտ հավելվածը Google Play-ից</string>
     <string name="handoff_fail_no_stock_title">Ստանդարտ %1$s-ը տեղադրված չէ</string>
@@ -1312,7 +1479,7 @@
     <string name="handoff_copy_error">Պատճենման սխալ</string>
     <string name="handoff_signing_settings">Ստորագրման կարգավորումներ</string>
     <string name="handoff_other_key_title">%1$s-ի վրա %2$s-ն օգտագործում է այլ բանալի</string>
-    <string name="handoff_other_key_desc">Android-ը չի կարող թարմացնել այլ բանալիով ստորագրված հավելվածը: Փոխարինեք գոյություն ունեցող հավելվածը կամ ստորագրեք նույն keystore-ով</string>
+    <string name="handoff_other_key_desc">Android-ը չի կարող թարմացնել այլ բանալիով ստորագրված հավելվածը: Փոխարինեք առկա հավելվածը կամ ստորագրեք նույն keystore-ով: Եթե Morphe Manager-ը փոփոխել է այն, արտահանեք բանալին այնտեղ՝ Կարգավորումներ $&#13;ightarrow$ Պահուստային պատճեն $&#13;ightarrow$ Ստորագրման բանալի, ընտրեք այն ստորագրման կարգավորումներում այստեղ և կրկին փոփոխեք</string>
     <string name="handoff_replace_and_install">Փոխարինել և տեղադրել</string>
     <string name="handoff_wipe_title">Նախ հեռացրեք %1$s-ը %2$s-ից</string>
     <string name="handoff_wipe_desc">Հեռացումը մնայուն կերպով ջնջում է հավելվածի բոլոր տվյալները: Փոփոխված հավելվածը կսկսի զրոյից</string>
@@ -1397,4 +1564,64 @@
     <string name="handoff_toast_deleted">Ջնջվել է %1$s-ը</string>
     <string name="handoff_toast_links_restored">Հղումների լռելյայն մշակումը վերականգնվել է</string>
     <string name="handoff_toast_pick_one">Ընտրեք առնվազն մեկ սարք</string>
+    <!-- APK Download Helpers -->
+    <string name="download_helper_get_with">Ներբեռնել %1$s-ի միջոցով</string>
+    <string name="download_helper_get_with_desc">Ներբեռնում է բնօրինակ APK-ն և ավտոմատ կերպով բեռնում այն</string>
+    <string name="download_helper_busy_desc">Մեկ այլ ներբեռնում ընթացքի մեջ է</string>
+    <string name="download_helper_open_in_browser">Բացել բրաուզերում</string>
+    <string name="download_helper_open_in_browser_desc">Բացել ներբեռնման էջը ձեր բրաուզերում</string>
+    <string name="download_helper_untrusted_note">%1$s-ը գտնվել է, բայց դեռ վստահված չէ, ուստի այն այստեղ առաջարկված չէ</string>
+    <string name="download_helper_review">Վերանայել %1$s-ը</string>
+    <string name="download_helper_trust_title">Վստահե՞լ այս օգնականին։</string>
+    <string name="download_helper_trust_subtitle">Այս համակարգչում գտնվել է APK ներբեռնման նոր օգնական</string>
+    <string name="download_helper_version">տարբերակ %1$s</string>
+    <!-- Version and self-reported author of a download helper -->
+    <string name="download_helper_version_by">v%1$s · հեղինակը՝ %2$s</string>
+    <!-- Field label before the file path of the download helper -->
+    <string name="download_helper_trust_runs">Ֆայլ</string>
+    <string name="download_helper_trust_sends">Կիսվել է օգնականի հետ</string>
+    <string name="download_helper_trust_sends_app">Ընտրված հավելվածը և տարբերակը</string>
+    <string name="download_helper_trust_sends_folder">Ժամանակավոր ներբեռնման թղթապանակ</string>
+    <string name="download_helper_trust_never_sends">Երբեք չի կիսվել</string>
+    <string name="download_helper_trust_never_sends_keys">Ստորագրման բանալիներ և գաղտնաբառեր</string>
+    <string name="download_helper_trust_never_sends_settings">Հավելվածի կարգավորումներ և փոփոխված հավելվածներ</string>
+    <string name="download_helper_trust_warning">Օգնող հավելվածները աշխատում են անմիջապես ձեր համակարգչում, ուստի վստահեք միայն ծանոթ ձեզ հավելվածներին: Morphe-ը դեռևս ստուգում է յուրաքանչյուր վերադարձված ֆայլի փաթեթն ու տարբերակը նախքան փոփոխությունների կատարումը</string>
+    <string name="download_helper_run_file_title">Գործարկե՞լ այս ֆայլը:</string>
+    <string name="download_helper_run_file_subtitle">Morphe-ն մեկ անգամ գործարկում է այս ֆայլը՝ դրա օգնող մետատվյալները կարդալու համար</string>
+    <string name="download_helper_run_file_warning">Սա գործարկում է ֆայլը նախքան ձեր կողմից վստահվելը՝ ձեր համակարգչին լիարժեք հասանելիությամբ: Գործարկեք միայն ծանոթ ձեզ ֆայլերը: Morphe-ը հետագայում կհարցնի՝ արդյոք վստահել այն</string>
+    <string name="download_helper_run_file_confirm">Գործարկել</string>
+    <string name="download_helper_not_now">Հիմա ոչ</string>
+    <string name="download_helper_getting_with">Ներբեռնում %1$s-ի միջոցով</string>
+    <string name="download_helper_failed_title">%1$s-ի ներբեռնումը ձախացավ</string>
+    <string name="download_helper_cancelled_title">Չեղյալ է %1$s-ին</string>
+    <string name="download_helper_wrong_file_title">APK-ն չի համապատասխանում %1$s %2$s-ին</string>
+    <!-- Field label above target ABI and device form factor, e.g. arm64-v8a · Phone -->
+    <string name="download_helper_for_label">Թիրախ</string>
+    <string name="download_helper_step_started">Սկսվել է %1$s</string>
+    <string name="download_helper_step_downloading">Ներբեռնում %1$s-ի միջոցով</string>
+    <string name="download_helper_step_downloaded">Ներբեռնված է</string>
+    <string name="download_helper_step_checking">APK-ի ստուգում</string>
+    <string name="download_helper_step_cancelled">Չեղյալ է</string>
+    <string name="download_helper_keep_using">Դուք կարող եք շարունակել օգտագործել Morphe-ը, մինչդեռ APK-ն ներբեռնվում է</string>
+    <string name="download_helper_said">Հաղորդագրություն %1$s-ից</string>
+    <string name="download_helper_failed_no_reason">Օգնող հավելվածը փակվել է առանց արդյունք վերադարձնելու</string>
+    <string name="download_helper_could_not_start">Չհաջողվեց միացնել օգնող հավելվածը: Ստուգեք՝ արդյոք ֆայլը դեռ գոյություն ունի և կարող է աշխատել այս համակարգչի վրա</string>
+    <string name="download_helper_no_file">Օգնող հավելվածը չի վերադարձրել ոչ մի վավեր .apk, .apkm, .xapk կամ .apks ֆայլ</string>
+    <string name="download_helper_split_not_allowed">Օգնող հավելվածը վերադարձրել է split APK արխիվ, սակայն պահանջվում է ամբողջական APK</string>
+    <string name="download_helper_cancelled_body">Ներբեռնումը չեղիացվել է օգնող հավելվածում նախքան դրա ավարտը</string>
+    <string name="download_helper_checked_file">Ստուգումը ձախողվեց</string>
+    <string name="download_helper_wrong_file_body">Օգնող հավելվածը վերադարձրել է %1$s-ը %2$s-ի փոխարեն: Ֆայլը հեռացվել է</string>
+    <string name="download_helper_not_saved_title">Չհաջողվեց պահպանել %1$s %2$s</string>
+    <string name="download_helper_not_saved_body">Չհաջողվեց պահպանել ներբեռնված APK-ն: Ստուգեք՝ արդյոք սկավառակի վրա կա բավարար ազատ տեղ</string>
+    <string name="download_helper_unreadable_file">Չհաջողվեց կարդալ օգնող հավելվածի կողմից վերադարձված APK-ն: Ֆայլը ջնջվել է</string>
+    <string name="download_helper_try_version">Փորձել %1$s</string>
+    <!-- Label before the badge naming which download helper provided the APK -->
+    <string name="download_helper_downloaded_by">Ներբեռնվել է</string>
+    <string name="download_helper_other_version">Հայցված է %1$s · այս տարբերակը նույնպես աջակցվում է</string>
+    <!-- Content translation -->
+    <string name="automatic">Ավտոմատ</string>
+    <string name="content_translate">Թարգմանել</string>
+    <string name="content_show_original">Բնօրինակ</string>
+    <string name="content_translation_failed">Թարգմանությունը ձախողվեց՝ %1$s</string>
+    <string name="content_translation_no_network">Ինտերնետ կապ չկա</string>
 </resources>

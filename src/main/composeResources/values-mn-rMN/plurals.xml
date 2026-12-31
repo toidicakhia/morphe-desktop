@@ -4,9 +4,13 @@
         <item quantity="one">%1$d патчийн эх сурвалж ачаалагдаж чадсангүй. Амжилттай ачаалагдсаныг ашиглаж байна</item>
         <item quantity="other">%1$d патчийн эх сурвалж ачаалагдаж чадсангүй. Амжилттай ачаалагдсаныг ашиглаж байна</item>
     </plurals>
-    <plurals name="home_banner_update_available">
-        <item quantity="one">%1$d патч хийсэн апп-д шинэчлэлт байна</item>
-        <item quantity="other">%1$d патч хийсэн апп-д шинэчлэлт байна</item>
+    <plurals name="home_inspector_device_patched_count">
+        <item quantity="one">%1$d зассан апп суурилуулагдсан байна</item>
+        <item quantity="other">%1$d зассан апп суурилуулагдсан байна</item>
+    </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d хаагдсан патчийн эх сурвалжийг идэвхгүй болголоо. Sources хэсгээс хянаж, устгана уу</item>
+        <item quantity="other">%1$d хаагдсан патчийн эх сурвалжнуудыг идэвхгүй болголоо. Sources хэсгээс хянаж, устгана уу</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">%1$d мөрийг %2$s рүү хадгаллаа</item>
@@ -15,6 +19,10 @@
     <plurals name="count_sources">
         <item quantity="one">%1$d эх сурвалж</item>
         <item quantity="other">%1$d эх сурвалж</item>
+    </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d эх сурвалж нэмэгдлээ</item>
+        <item quantity="other">%1$d эх сурвалж нэмэгдлээ</item>
     </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d сан</item>
@@ -55,6 +63,18 @@
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d өөрчлөлт</item>
         <item quantity="other">%1$d өөрчлөлт</item>
+    </plurals>
+    <plurals name="home_seconds_ago">
+        <item quantity="one">%1$d сек. өмнө</item>
+        <item quantity="other">%1$d сек. өмнө</item>
+    </plurals>
+    <plurals name="home_minutes_ago">
+        <item quantity="one">%1$d мин. өмнө</item>
+        <item quantity="other">%1$d мин. өмнө</item>
+    </plurals>
+    <plurals name="home_hours_ago">
+        <item quantity="one">%1$d цагийн өмнө</item>
+        <item quantity="other">%1$d цагийн өмнө</item>
     </plurals>
     <plurals name="changelog_days_ago">
         <item quantity="one">%1$d хоногийн өмнө</item>
@@ -133,5 +153,49 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s коммит</item>
         <item quantity="other">+%1$s коммит</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">%1$d нууцлах апп-ыг харуулах</item>
+        <item quantity="other">%1$d нууцлах апп-уудыг харуулах</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d апп нууцлагдсан</item>
+        <item quantity="other">%1$d апп нууцлагдсан</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d апп-ыг ил гаргасан</item>
+        <item quantity="other">%1$d апп-ыг ил гаргасан</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d нууцлах апп апп-ын жагсаалтад буцна</item>
+        <item quantity="other">Бүх %1$d нууцлах апп апп-ын жагсаалтад буцна</item>
+    </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d аппликейшн патчлагдсан</item>
+        <item quantity="other">%1$d аппликейшн патчлагдсан</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">%1$d аппликейшн патчлах үйлдэл амжилтгүй боллоо</item>
+        <item quantity="other">%1$d аппликейшн патчлах үйлдэл амжилтгүй боллоо</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d аппликейшн суурилуулагдсан</item>
+        <item quantity="other">%1$d аппликейшн суурилуулагдсан</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">%1$d аппликейшн суурилуулах үйлдэл амжилтгүй боллоо</item>
+        <item quantity="other">%1$d аппликейшн суурилуулах үйлдэл амжилтгүй боллоо</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%2$d аппликейшнээс %1$d-ыг суурилуулсан</item>
+        <item quantity="other">%2$d аппликейшнээс %1$d нь суурилагдлаа</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s %3$d төхөөрөмжийн %2$d-р дээр суурилагдлаа</item>
+        <item quantity="other">%1$s %3$d төхөөрөмжийн %2$d-р дээр суурилагдлаа</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s %3$d төхөөрөмжийн %2$d-р дээр холбогдлоо</item>
+        <item quantity="other">%1$s %3$d төхөөрөмжийн %2$d-р дээр холбогдлоо</item>
     </plurals>
 </resources>

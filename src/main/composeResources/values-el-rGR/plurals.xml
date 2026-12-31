@@ -4,9 +4,13 @@
         <item quantity="one">%1$d πηγή τροποποιήσεων απέτυχε να φορτώσει. Θα χρησιμοποιηθούν αυτές που φορτώθηκαν με επιτυχία</item>
         <item quantity="other">%1$d πηγές τροποποιήσεων απέτυχαν να φορτώσουν. Θα χρησιμοποιηθούν αυτές που φορτώθηκαν με επιτυχία</item>
     </plurals>
-    <plurals name="home_banner_update_available">
-        <item quantity="one">%1$d τροποποιημένη εφαρμογή έχει διαθέσιμη ενημέρωση</item>
-        <item quantity="other">%1$d τροποποιημένες εφαρμογές έχουν διαθέσιμες ενημερώσεις</item>
+    <plurals name="home_inspector_device_patched_count">
+        <item quantity="one">%1$d τροποποιημένη εφαρμογή εγκαταστάθηκε</item>
+        <item quantity="other">%1$d τροποποιημένες εφαρμογές εγκαταστάθηκαν</item>
+    </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d αποκλεισμένη πηγή διορθώματος απενεργοποιήθηκε. Ελέγξτε και αφαιρέστε την από τις Πηγές</item>
+        <item quantity="other">%1$d αποκλεισμένες πηγές διορθώματος απενεργοποιήθηκαν. Ελέγξτε και αφαιρέστε τις από τις Πηγές</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Αποθηκεύτηκε %1$d γραμμή στο %2$s</item>
@@ -15,6 +19,10 @@
     <plurals name="count_sources">
         <item quantity="one">%1$d πηγή</item>
         <item quantity="other">%1$d πηγές</item>
+    </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d πηγή προστέθηκε</item>
+        <item quantity="other">%1$d πηγές προστέθηκαν</item>
     </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d βιβλιοθήκη</item>
@@ -55,6 +63,18 @@
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d αλλαγή</item>
         <item quantity="other">%1$d αλλαγές</item>
+    </plurals>
+    <plurals name="home_seconds_ago">
+        <item quantity="one">πριν από %1$d δευτ</item>
+        <item quantity="other">πριν από %1$d δευτ</item>
+    </plurals>
+    <plurals name="home_minutes_ago">
+        <item quantity="one">πριν από %1$d λεπ</item>
+        <item quantity="other">πριν από %1$d λεπ</item>
+    </plurals>
+    <plurals name="home_hours_ago">
+        <item quantity="one">πριν από %1$d ώρα</item>
+        <item quantity="other">πριν από %1$d ώρες</item>
     </plurals>
     <plurals name="changelog_days_ago">
         <item quantity="one">πριν από %1$d ημέρα</item>
@@ -133,5 +153,49 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s commit</item>
         <item quantity="other">+%1$s commits</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Εμφάνιση %1$d κρυμμένης εφαρμογής</item>
+        <item quantity="other">Εμφάνιση %1$d κρυμμένων εφαρμογών</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">Αποκρύπτεται %1$d εφαρμογή</item>
+        <item quantity="other">Αποκρύπτονται %1$d εφαρμογές</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d εφαρμογή αποκρύφθηκε</item>
+        <item quantity="other">%1$d εφαρμογές αποκρύφθηκαν</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d κρυμμένη εφαρμογή θα επιστρέψει στη λίστα εφαρμογών σας</item>
+        <item quantity="other">Όλες οι %1$d κρυμμένες εφαρμογές θα επιστρέψουν στη λίστα εφαρμογών σας</item>
+    </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d εφαρμογή τροποποιήθηκε</item>
+        <item quantity="other">%1$d εφαρμογές τροποποιήθηκαν</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Η τροποποίηση απέτυχε για %1$d εφαρμογή</item>
+        <item quantity="other">Η τροποποίηση απέτυχε για %1$d εφαρμογές</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d εφαρμογή εγκαταστάθηκε</item>
+        <item quantity="other">%1$d εφαρμογές εγκαταστάθηκαν</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Αποτυχία εγκατάστασης %1$d εφαρμογής</item>
+        <item quantity="other">Αποτυχία εγκατάστασης %1$d εφαρμογών</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%1$d από τις %2$d εφαρμογές εγκαταστάθηκε</item>
+        <item quantity="other">%1$d από τις %2$d εφαρμογές εγκαταστάθηκαν</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s εγκαταστάθηκε σε %2$d από τη %3$d συσκευή</item>
+        <item quantity="other">%1$s εγκαταστάθηκε σε %2$d από τις %3$d συσκευές</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s τοποθετήθηκε σε %2$d από τη %3$d συσκευή</item>
+        <item quantity="other">%1$s τοποθετήθηκε σε %2$d από τις %3$d συσκευές</item>
     </plurals>
 </resources>

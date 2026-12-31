@@ -5,10 +5,12 @@
 
 package app.morphe.gui.ui.screens.home.components
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
@@ -39,17 +41,17 @@ internal fun MoreAppsCard(
     modifier: Modifier = Modifier,
     fill: MorpheFill? = LocalCardFills.current.globalFill,
 ) {
-    (val title, val subtitle, val isMonochrome) = appCardColors()
-
     AppCard(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth().heightIn(min = 74.dp),
         cornerRadius = MorpheTheme.shapes.mediumDp,
         fill = fill,
         onClick = onClick,
     ) {
+        (val title, val subtitle, val isMonochrome) = appCardColors()
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .heightIn(min = 74.dp)
                 .padding(horizontal = 12.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -60,12 +62,15 @@ internal fun MoreAppsCard(
                 vectorIcon = MorpheIcons.Add,
             )
             Spacer(Modifier.width(10.dp))
-            Column(modifier = Modifier.weight(1f)) {
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
                 Text(
                     text = stringResource(Res.string.home_more_apps_title),
-                    style = MorpheTheme.typography.titleMedium.copy(
+                    style = MorpheTheme.typography.titleSmall.copy(
                         color = title,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.SemiBold,
                     ),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

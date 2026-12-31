@@ -5,10 +5,15 @@
         <item quantity="few">Učitavanje %1$d izvora patcha nije uspjelo. Koriste se oni koji su uspješno učitani.</item>
         <item quantity="other">Učitavanje %1$d izvora patcha nije uspjelo. Koriste se oni koji su uspješno učitani.</item>
     </plurals>
-    <plurals name="home_banner_update_available">
-        <item quantity="one">%1$d patchana  aplikacija ima dostupno ažuriranje</item>
-        <item quantity="few">%1$d patchanih aplikacija imaju dostupno ažuriranja</item>
-        <item quantity="other">%1$d patchanih aplikacija imaju dostupno ažuriranja</item>
+    <plurals name="home_inspector_device_patched_count">
+        <item quantity="one">%1$d zakrpljena aplikacija instalirana</item>
+        <item quantity="few">%1$d zakrpljene aplikacije instalirane</item>
+        <item quantity="other">%1$d zakrpljenih aplikacija instalirano</item>
+    </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d blokiran izvor zakrpa je onemogućen. Pregledajte ga i uklonite u Izvorima</item>
+        <item quantity="few">%1$d blokirana izvora zakrpa su onemogućena. Pregledajte ih i uklonite u Izvorima</item>
+        <item quantity="other">%1$d blokiranih izvora zakrpa je onemogućeno. Pregledajte ih i uklonite u Izvorima</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Spremljen %1$d redak u %2$s</item>
@@ -19,6 +24,11 @@
         <item quantity="one">%1$d izvor</item>
         <item quantity="few">%1$d izvora</item>
         <item quantity="other">%1$d izvora</item>
+    </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d izvor dodan</item>
+        <item quantity="few">%1$d izvora dodano</item>
+        <item quantity="other">%1$d izvora dodano</item>
     </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d knjižnica</item>
@@ -69,6 +79,21 @@
         <item quantity="one">%1$d promjena</item>
         <item quantity="few">%1$d promjene</item>
         <item quantity="other">%1$d promjena</item>
+    </plurals>
+    <plurals name="home_seconds_ago">
+        <item quantity="one">prije %1$d sek</item>
+        <item quantity="few">prije %1$d sek</item>
+        <item quantity="other">prije %1$d sek</item>
+    </plurals>
+    <plurals name="home_minutes_ago">
+        <item quantity="one">prije %1$d min</item>
+        <item quantity="few">prije %1$d min</item>
+        <item quantity="other">prije %1$d min</item>
+    </plurals>
+    <plurals name="home_hours_ago">
+        <item quantity="one">prije %1$d h</item>
+        <item quantity="few">prije %1$d h</item>
+        <item quantity="other">prije %1$d h</item>
     </plurals>
     <plurals name="changelog_days_ago">
         <item quantity="one">prije %1$d dana</item>
@@ -166,5 +191,60 @@
         <item quantity="one">+%1$s commit</item>
         <item quantity="few">+%1$s commita</item>
         <item quantity="other">+%1$s commitova</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Prikaži %1$d skrivenu aplikaciju</item>
+        <item quantity="few">Prikaži %1$d skrivene aplikacije</item>
+        <item quantity="other">Prikaži %1$d skrivenih aplikacija</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d aplikacija je skrivena</item>
+        <item quantity="few">%1$d skrivene aplikacije</item>
+        <item quantity="other">%1$d skrivenih aplikacija</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d aplikacija je otkrivena</item>
+        <item quantity="few">%1$d aplikacija je ponovno prikazano</item>
+        <item quantity="other">%1$d aplikacija je ponovno prikazano</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d skrivena aplikacija će se vratiti na popis aplikacija</item>
+        <item quantity="few">Sve %1$d skrivene aplikacije će se vratiti na popis aplikacija</item>
+        <item quantity="other">Sve %1$d skrivene aplikacije će se vratiti na popis aplikacija</item>
+    </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d aplikacija je zakrpljena</item>
+        <item quantity="few">%1$d aplikacije su zakrpljene</item>
+        <item quantity="other">%1$d aplikacija je zakrpljeno</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Zakrpljanje nije uspjelo za %1$d aplikaciju</item>
+        <item quantity="few">Zakrpljanje nije uspjelo za %1$d aplikacije</item>
+        <item quantity="other">Zakrpljanje nije uspjelo za %1$d aplikacija</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d aplikacija je instalirana</item>
+        <item quantity="few">%1$d aplikacija je instalirano</item>
+        <item quantity="other">%1$d aplikacija je instalirano</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Nije uspjelo instaliranje %1$d aplikacije</item>
+        <item quantity="few">Nije uspjelo instaliranje %1$d aplikacija</item>
+        <item quantity="other">Nije uspjelo instaliranje %1$d aplikacija</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">Instalirana je %1$d od %2$d aplikacija</item>
+        <item quantity="few">%1$d od %2$d aplikacija instalirano</item>
+        <item quantity="other">%1$d od %2$d aplikacija instalirano</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s instalirano na %2$d od %3$d uređaja</item>
+        <item quantity="few">%1$s instalirano na %2$d od %3$d uređaja</item>
+        <item quantity="other">%1$s instalirano na %2$d od %3$d uređaja</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s montirano na %2$d od %3$d uređaja</item>
+        <item quantity="few">%1$s montirano na %2$d od %3$d uređaja</item>
+        <item quantity="other">%1$s montirano na %2$d od %3$d uređaja</item>
     </plurals>
 </resources>

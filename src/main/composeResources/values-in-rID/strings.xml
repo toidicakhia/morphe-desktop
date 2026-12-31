@@ -15,6 +15,9 @@
     <string name="close">Tutup</string>
     <string name="trust">Kepercayaan</string>
     <string name="delete">Hapus</string>
+    <string name="hide">Sembunyikan</string>
+    <string name="hidden">Disembunyikan</string>
+    <string name="unhide">Tampilkan</string>
     <string name="disabled_while_patching">Dinonaktifkan saat menambal</string>
     <string name="drop_apk_here">Letakkan APK(s) di sini</string>
     <string name="release_to_drop">Lepaskan untuk menaruh</string>
@@ -68,6 +71,7 @@
     <string name="app_info_arch_label">Arsitektur</string>
     <string name="app_info_min_sdk_label">SDK Minimum</string>
     <string name="app_info_extensions_label">.apk  ·  .apkm  ·  .xapk  ·  .apks</string>
+    <string name="form_factor_phone">Ponsel</string>
     <string name="form_factor_tv">TV</string>
     <string name="form_factor_automotive">Otomotif</string>
     <string name="patches_search_hint">Cari tambalan…</string>
@@ -193,19 +197,20 @@
     <string name="home_dialog_uninstall_title">Copot %1$s?</string>
     <string name="home_dialog_uninstall_message">Ini akan menghapus %1$s dari perangkat yang terhubung. APK hasil tambalan di disk dan riwayat Anda tetap disimpan kecuali Anda memilih sebaliknya di bawah</string>
     <string name="home_dialog_uninstall_also_forget">Juga hapus dari aplikasi Anda</string>
+    <string name="home_dialog_hide_title">Sembunyikan %1$s?</string>
+    <string name="home_dialog_hide_message">%1$s akan disembunyikan dari daftar aplikasi. Anda dapat mengembalikannya kapan saja dari tab Tersembunyi atau menemukannya melalui pencarian</string>
+    <string name="home_dialog_unhide_all_title">Tampilkan semua aplikasi?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Kelola sumber</string>
     <string name="home_header_multi_source_hint">Tambalan dari setiap sumber yang diaktifkan digabungkan. Kelola melalui tombol sumber di atas</string>
     <!-- Home Screen - SupportedAppListRow -->
     <string name="home_app_row_latest_experimental">Eksperimental Terbaru</string>
     <string name="home_app_row_any">Semua</string>
-    <string name="home_app_row_na">N/A</string>
     <string name="home_app_row_not_on_device">Tidak di perangkat ini</string>
     <string name="home_app_row_on_device">Di perangkat</string>
     <string name="home_app_row_on_device_with_version">Di perangkat · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">Di perangkat · tidak ditandatangani Morphe</string>
     <string name="home_app_row_on_device_with_version_not_signed">Di perangkat · v%1$s · tidak ditandatangani Morphe</string>
-    <string name="home_app_row_patched_as">Ditambal sebagai %1$s</string>
     <string name="home_app_row_update_available_badge">Pembaruan tersedia</string>
     <string name="home_app_row_modified_badge">Dimodifikasi</string>
     <string name="home_app_row_apk_missing_badge">APK hilang</string>
@@ -225,8 +230,73 @@
     <string name="home_sort_recently_patched">Baru saja ditambal</string>
     <string name="home_sort_recently_patched_desc">Yang paling baru ditambal dulu</string>
     <!-- Home Screen - YourAppsPane -->
-    <string name="home_filter_all_apps">Semua aplikasi</string>
-    <string name="home_filter_your_apps">Aplikasi Anda</string>
+    <string name="home_filter_all">Semua</string>
+    <string name="home_filter_updates">Pembaruan</string>
+    <string name="home_filter_on_device">Di perangkat</string>
+    <string name="home_filter_hidden">Disembunyikan</string>
+    <string name="home_all_apps_hidden_title">Semua aplikasi disembunyikan</string>
+    <string name="home_all_apps_hidden_subtitle">Anda telah menyembunyikan setiap aplikasi di katalog</string>
+    <string name="home_no_hidden_apps">Tidak ada aplikasi tersembunyi</string>
+    <string name="home_group_by_source">Berdasarkan sumber</string>
+    <string name="home_group_other">Lainnya</string>
+    <string name="home_card_recommended_version">Direkomendasikan · %1$s</string>
+    <string name="home_card_any_version">Versi apa pun</string>
+    <string name="home_card_patched_version">Ditambal · %1$s</string>
+    <string name="home_card_update_to_version">Pembaruan tersedia · %1$s</string>
+    <string name="home_inspector_staged_apk">APK Bertahap</string>
+    <string name="home_inspector_last_patched">Terakhir ditambal</string>
+    <string name="home_inspector_open_folder">Buka folder output</string>
+    <string name="home_inspector_full_options">Opsi lengkap…</string>
+    <string name="home_inspector_download_apk">Unduh APK yang kompatibel</string>
+    <string name="home_inspector_stable_hint">Direkomendasikan untuk stabilitas terbaik</string>
+    <string name="home_inspector_experimental_hint">Mungkin berisi perubahan yang belum diuji</string>
+    <string name="home_inspector_all_stable_versions">Semua versi stabil yang didukung</string>
+    <string name="home_inspector_all_experimental_versions">Semua versi eksperimental yang didukung</string>
+    <string name="home_inspector_mini_drop_hint">Sudah mengunduh APK? Letakkan di sini atau klik untuk mencari</string>
+    <string name="home_inspector_updates_title">Pembaruan tersedia (%1$d)</string>
+    <string name="home_inspector_idle_hint">Pilih aplikasi apa pun untuk memeriksa versi, sumber &amp; tautan unduhan</string>
+    <!-- Home Screen - Time-of-day greetings -->
+    <string name="home_greeting_1">Aplikasi apa yang ingin Anda tambal?</string>
+    <string name="home_greeting_2">Siap untuk membuat aplikasi legendaris lagi?</string>
+    <string name="home_greeting_3">Bersiaplah, waktunya menambal</string>
+    <string name="home_greeting_4">Hari lain, mahakarya tanpa iklan lainnya</string>
+    <string name="home_greeting_5">Mau nonton iklan? Aku pun tidak</string>
+    <string name="home_greeting_6">Ayo buat aplikasimu berjalan dengan semestinya</string>
+    <string name="home_greeting_7">Prediksi cuaca hari ini: 100% kemungkinan tanpa iklan</string>
+    <string name="home_greeting_8">Siap mengubah yang biasa saja menjadi luar biasa?</string>
+    <string name="home_greeting_9">Menyelamatkan aplikasi dari diri mereka sendiri sejak hari ini</string>
+    <string name="home_greeting_10">Ditenagai oleh kafein dan patch yang bagus</string>
+    <string name="home_greeting_morning_1">Bangkit dan tambal</string>
+    <string name="home_greeting_morning_2">Selamat pagi! Aplikasi tidak akan menambal dirinya sendiri</string>
+    <string name="home_greeting_afternoon_1">Mengantuk di siang hari? Tambal sesuatu lah</string>
+    <string name="home_greeting_afternoon_2">Menambal setelah makan siang terasa berbeda</string>
+    <string name="home_greeting_afternoon_3">Shift sore: edisi menambal</string>
+    <string name="home_greeting_evening_1">Selamat malam! Menambal di malam hari terasa berbeda</string>
+    <string name="home_greeting_evening_2">Mau bersantai? Tambal dulu aplikasinya</string>
+    <string name="home_greeting_evening_3">Mau pulang? Tambal dulu aplikasinya</string>
+    <string name="home_greeting_late_night_1">Masih terjaga? Aplikasi yang perlu ditambal juga demikian</string>
+    <string name="home_greeting_late_night_2">Sesi penambalan larut malam? Salut!</string>
+    <string name="home_greeting_late_night_3">Mode burung hantu: aktif</string>
+    <string name="home_greeting_super_late_1">Jam-jam sibuk untuk menambal… kata orang sih</string>
+    <string name="home_greeting_super_late_2">Tidak bisa tidur? Tambal sesuatu lah</string>
+    <string name="home_greeting_super_late_3">Saat ini, mending tetap bangun dan tambal</string>
+    <string name="home_greeting_super_late_4">Anda dan server, keduanya terjaga</string>
+    <string name="home_greeting_super_late_5">Aktif di malam hari dan produktif</string>
+    <string name="home_greeting_halloween_1">Dijahili atau tambalan?</string>
+    <string name="home_greeting_halloween_2">Tidak ada hantu di dalam APK ini, kami sudah memeriksanya</string>
+    <string name="home_greeting_halloween_3">Musim seram, tambalan segar</string>
+    <string name="home_greeting_halloween_4">Sesuatu yang nakal datang sambil menambal</string>
+    <string name="home_greeting_winter_1">Selamat berlibur, ini dia tambalan terbaru</string>
+    <string name="home_greeting_winter_2">Biarkan salju, biarkan menambal</string>
+    <string name="home_greeting_winter_3">Tahun baru, tambalan baru</string>
+    <string name="home_greeting_winter_4">Menambal menembus salju</string>
+    <string name="home_greeting_new_year_1">Selamat Tahun Baru!</string>
+    <string name="home_greeting_new_year_2">Hitung mundur menuju tambalan terbaru</string>
+    <string name="home_greeting_new_year_3">Tahun baru, aplikasi tetap bebas iklan</string>
+    <string name="home_greeting_new_year_4">Bye versi lama, halo versi baru</string>
+    <string name="home_action_reinstall_to_device">Pasang ulang (ADB)</string>
+    <string name="home_drag_overlay_title">Lepaskan APK(s) di mana saja untuk menambal</string>
+    <string name="home_drag_overlay_subtitle">Lepaskan 1 berkas untuk menyiapkan &amp; memeriksa · Lepaskan 2+ berkas untuk membuka Batch Patcher</string>
     <string name="home_filter_pin_tooltip">Buka Beranda di tab ini</string>
     <string name="home_filter_pinned_tooltip">Beranda terbuka di tab ini</string>
     <string name="home_filter_pin_description">Buka Beranda di %1$s</string>
@@ -238,6 +308,9 @@
     <string name="home_action_update">Perbarui</string>
     <string name="home_action_repatch">Tambal ulang</string>
     <string name="home_action_uninstalling">Mencopot pemasangan...</string>
+    <string name="home_action_hide_app">Sembunyikan aplikasi</string>
+    <string name="home_action_unhide_app">Tampilkan kembali aplikasi</string>
+    <string name="home_action_unhide_all">Tampilkan kembali semua</string>
     <string name="home_detail_source_apk_label">APK sumber</string>
     <string name="home_detail_patch_bundle_label">Paket tambalan</string>
     <string name="home_detail_no_sources_enabled">Tidak ada sumber yang diaktifkan</string>
@@ -279,12 +352,13 @@
     <string name="home_detail_no_compatible_source">Tidak ada sumber kompatibel yang diaktifkan</string>
     <string name="home_detail_choose_source">Pilih sumber tambalan</string>
     <string name="home_advice_unsupported_by_patches">v%1$s tidak lagi didukung oleh tambalan terbaru</string>
-    <string name="home_date_today">hari ini</string>
     <string name="home_date_yesterday">kemarin</string>
+    <string name="home_date_seconds_ago">%1$ds yang lalu</string>
+    <string name="home_date_minutes_ago">%1$dm yang lalu</string>
+    <string name="home_date_hours_ago">%1$dj yang lalu</string>
     <string name="home_date_days_ago">%1$d hari lalu</string>
     <string name="home_your_apps_empty_title">Belum ada aplikasi yang ditambal</string>
     <string name="home_your_apps_empty_subtitle">Tambal aplikasi dan aplikasi itu akan muncul di sini</string>
-    <string name="home_your_apps_no_matches_subtitle">Tidak ada yang cocok dengan "%1$s"</string>
     <!-- Patches Screen -->
     <string name="patches_dialog_error_title">Kesalahan</string>
     <string name="patches_title_select_bundle_version">Pilih versi paket</string>
@@ -297,6 +371,7 @@
     <string name="patches_error_local_file_not_found">Berkas tambalan lokal tidak ditemukan: %1$s</string>
     <string name="patches_error_failed_to_load_releases">Gagal memuat rilis</string>
     <string name="patches_error_failed_to_download_patches">Gagal mengunduh tambalan</string>
+    <string name="patches_error_failed_to_delete_patches">Gagal menghapus %1$s</string>
     <string name="patches_error_failed_to_export_options">Gagal mengekspor opsi: %1$s</string>
     <!-- Patch Selection Screen -->
     <string name="patch_selection_error_title">Kesalahan memuat tambalan</string>
@@ -304,6 +379,7 @@
     <string name="patch_selection_cmd_preview">Pratinjau perintah</string>
     <string name="patch_selection_root_mode_description">Mode pemasang root</string>
     <string name="patch_selection_lock_unavailable">Tidak tersedia untuk root mount</string>
+    <string name="patch_selection_lock_required">Diperlukan</string>
     <string name="patch_selection_continue_on_error_tooltip">Lanjutkan menambal meskipun ada tambalan yang gagal</string>
     <string name="patch_selection_continue_on_error_description">Lanjutkan saat terjadi kesalahan</string>
     <string name="patch_selection_no_patches_found">Tambalan tidak ditemukan</string>
@@ -413,6 +489,32 @@
     <string name="patching_banner_native_libs_kept">Disimpan</string>
     <string name="patching_banner_native_libs_stripped">Dibuang</string>
     <string name="patching_error_failed_patches">Tambalan yang gagal: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Menyulap aplikasi Anda menjadi sesuatu yang luar biasa… 🏆</string>
+    <string name="patcher_message_2">Mengajari aplikasi lama trik baru… 🎩</string>
+    <string name="patcher_message_3">Memberikan penyetelan digital untuk aplikasimu… 🔧</string>
+    <string name="patcher_message_4">Menyeduh sihir digital… ☕</string>
+    <string name="patcher_message_5">Disarankan ngopi… ☕</string>
+    <string name="patcher_message_6">Lihatlah ke luar, indah sekali di sana… 🌤️</string>
+    <string name="patcher_message_7">Menyesuaikan angka 1 dan 0… 🤖</string>
+    <string name="patcher_message_8">Mengurai spaghetti digital… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Memperbaiki bug di aplikasi yang belum dipatch… 🪲</string>
+    <string name="patcher_message_10">Patch yang hebat layak dinantikan… ⏳</string>
+    <string name="patcher_message_11">Memoles piksel hingga bersinar… 💎</string>
+    <string name="patcher_message_12">Harap tetap duduk hingga kapten mematikan tanda "Sedang menambal" ... 💺✈️</string>
+    <string name="patcher_message_13">Memasak aplikasi tambalan Anda, segar dan mantap… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Berunding dengan baik dengan bytecode... 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Semua sistem nominal… lintasan patching stabil… 🚀</string>
+    <string name="patcher_message_16">Memeras tenaga ekstra, seperti jus dari lemon digital… 🍋</string>
+    <string name="patcher_message_17">Mendorong aplikasi untuk menerima jati dirinya yang baru dan lebih baik… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Mengubah superposisi aplikasi dari belum dipatch menjadi dipatch… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Aplikasi Anda demam, dan satu-satunya resepnya adalah lebih banyak tambalan… 🩺🔔</string>
+    <string name="patcher_message_20">Menghapus omong kosong. Mohon tunggu… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Tambal lainnya</string>
     <string name="patcher_report_title">Laporan penambalan</string>
@@ -512,6 +614,12 @@
     <string name="batch_home_multiselect_deselect_all">Batal pilih semua</string>
     <string name="batch_home_multiselect_patch">Tambal yang dipilih (%1$d)</string>
     <string name="batch_home_multiselect_add">Tambahkan ke antrean (%1$d)</string>
+    <string name="batch_helper_waiting">Menunggu pembantu unduhan</string>
+    <string name="batch_helper_downloading">Mengunduh dengan pembantu…</string>
+    <string name="batch_helper_downloading_percent">Mengunduh dengan pembantu · %1$s</string>
+    <string name="batch_helper_cancelled">Dibatalkan di pembantu</string>
+    <string name="batch_helper_failed">Pembantu gagal mengunduh APK</string>
+    <string name="batch_helper_wrong_file">Helper mengembalikan APK yang tidak terduga dan telah dibuang</string>
     <!-- Icon Studio -->
     <string name="icon_studio_title">Studio Ikon</string>
     <string name="icon_studio_shape_circle">Lingkaran</string>
@@ -592,7 +700,6 @@
     <string name="source_sheet_title">Sumber tambalan</string>
     <string name="source_sheet_reload_description">Muat ulang tambalan</string>
     <string name="source_sheet_builtin">Bawaan</string>
-    <string name="source_sheet_status_resolving">Menyelesaikan…</string>
     <string name="source_sheet_edit_description">Sunting</string>
     <string name="source_sheet_ignored_mpp_title">Pola .mpp yang diabaikan</string>
     <string name="source_sheet_ignored_mpp_hint">Hanya memengaruhi sumber folder, yang memuat otomatis .mpp terbaru dalam folder. Saat memilih build terbaru tersebut, berkas yang namanya cocok dengan pola di sini akan dilewati. Kata biasa cocok dengan berkas apa pun yang mengandung kata tersebut (misal: debug). Gunakan * untuk glob (misal: *-debug.mpp). *-sources.mpp dan *-javadoc.mpp selalu diabaikan</string>
@@ -603,27 +710,43 @@
     <string name="sources_page_summary">%1$d dari %2$d diaktifkan, %3$d tambalan di %4$d aplikasi</string>
     <string name="sources_page_priority_hint">Seret sumber untuk mengatur prioritas. Angka yang lebih rendah diprioritaskan jika dua sumber menyertakan tambalan yang sama</string>
     <string name="sources_page_reloading">Memuat ulang sumber…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Impor dari Manager</string>
+    <string name="sources_import_step_export">Di Morphe Manager, buka Pengaturan → Cadangan → Pengaturan Morphe dan ketuk Ekspor</string>
+    <string name="sources_import_step_save">Biarkan Sumber terpilih dan simpan filenya</string>
+    <string name="sources_import_step_choose">Pindahkan file ke komputer ini dan pilih di bawah</string>
+    <string name="sources_import_local_note">File .mpp lokal tidak diimpor. Tambahkan kembali dengan Tambah sumber</string>
+    <string name="sources_import_choose_file">Pilih file</string>
+    <string name="sources_import_error_invalid">Ini bukan file pengaturan yang diekspor dari Morphe Manager</string>
+    <string name="sources_import_error_empty">File ini tidak memiliki sumber untuk diimpor. Pilih Sumber saat Anda mengekspornya dari Manager</string>
+    <string name="sources_import_added_and_skipped">%1$d ditambahkan, %2$d dilewati</string>
+    <string name="sources_export">Ekspor untuk Manajer</string>
+    <string name="sources_export_local_note">File .mpp lokal tidak disertakan</string>
+    <string name="sources_export_success">Sumber telah diekspor. Di Manajer, impor file dengan Gabungkan dengan yang ada</string>
+    <string name="sources_export_failed">Tidak dapat mengekspor sumber</string>
     <string name="source_card_version">Versi</string>
     <string name="source_card_refresh_tooltip">Periksa lagi</string>
     <string name="source_card_refresh_description">Periksa %1$s lagi</string>
     <string name="source_card_pull_request">Pull request</string>
     <string name="source_card_pinned">Disematkan</string>
-    <string name="source_card_pinned_tip">Disematkan di Semua versi</string>
     <string name="source_card_cached">Tersimpan di cache</string>
     <string name="source_card_cached_tip">Tidak dapat menjangkau sumber ini. Menggunakan salinan yang diunduh</string>
     <string name="source_card_patches">Penambalan</string>
-    <string name="source_card_browse_patches_tip">Telusuri tambalan</string>
+    <string name="source_card_browse_patches_tip">Telusuri semua tambalan</string>
+    <string name="source_card_browse_versions_tip">Telusuri semua versi</string>
+    <string name="source_card_browse_apps_tip">Telusuri semua aplikasi</string>
     <string name="source_card_size">Ukuran</string>
     <string name="source_card_apps">Aplikasi</string>
     <string name="source_card_search_apps">Cari %1$d aplikasi</string>
     <string name="source_card_channel">Saluran</string>
-    <string name="source_card_updates">Pembaruan</string>
-    <string name="source_card_updates_manual">Manual (ganti file)</string>
-    <string name="source_card_loads_newest">.mpp terbaru di folder</string>
-    <string name="source_card_loads_pr">Build pull request terbaru</string>
-    <string name="source_card_loads_json">Dari manifes JSON</string>
+    <string name="source_card_updates_manual">Ganti file secara manual untuk memperbarui</string>
+    <string name="source_card_loads_newest">Menggunakan .mpp terbaru di folder ini</string>
+    <string name="source_card_loads_pr">Pembaruan otomatis dari build PR terbaru</string>
+    <string name="source_card_loads_json">Pembaruan dari manifes JSON</string>
+    <string name="source_card_loads_channel">Pembaruan otomatis dari saluran yang dipilih</string>
     <string name="source_card_disabled">Sumber ini dinonaktifkan. Aktifkan untuk memuat patch</string>
     <string name="source_card_disabled_tag">Tidak aktif</string>
+    <string name="source_card_blocked_tag">Diblokir</string>
     <string name="source_card_last_enabled">Setidaknya satu sumber harus tetap aktif</string>
     <string name="source_card_retry">Coba lagi</string>
     <string name="source_card_review_key">Tinjau kunci penandatanganan</string>
@@ -631,13 +754,12 @@
     <string name="source_card_signed">Ditandatangani</string>
     <string name="source_card_signed_tip">Ditandatangani oleh %1$s. Klik untuk menyalin kunci</string>
     <string name="source_card_all_versions">Semua versi</string>
+    <string name="source_card_open_repo">Buka repo</string>
     <string name="source_card_update_to">Perbarui ke %1$s</string>
     <string name="source_card_show_in_folder">Tampilkan di folder</string>
     <string name="source_card_more_description">Tindakan lainnya</string>
-    <string name="source_card_browse_patches">Telusuri tambalan</string>
     <string name="source_card_report_issue">Laporkan masalah</string>
     <string name="source_card_priority">Prioritas %1$d</string>
-    <string name="source_card_open_link">Buka %1$s di peramban</string>
     <string name="source_card_enable_description">Aktifkan %1$s</string>
     <string name="versions_search_hint">Cari versi</string>
     <string name="versions_in_use">Sedang digunakan</string>
@@ -662,7 +784,6 @@
     <string name="versions_universal_scope">Aplikasi apa pun</string>
     <string name="versions_new_app">Aplikasi baru</string>
     <string name="versions_search_apps_and_patches">Cari aplikasi dan tambalan</string>
-    <string name="versions_search_patches">Cari %1$d tambalan</string>
     <string name="versions_patch_removed">Dihapus</string>
     <string name="versions_patch_off">Nonaktif secara default</string>
     <string name="versions_patch_off_tip">Dinonaktifkan secara default kecuali diaktifkan secara manual</string>
@@ -671,6 +792,7 @@
     <string name="versions_version_new_tip">Tidak didukung dalam %1$s (sedang digunakan)</string>
     <string name="versions_version_dropped_tip">Didukung dalam %1$s (sedang digunakan), dihapus dalam rilis ini</string>
     <string name="versions_locked">Unduh rilis ini untuk melihat aplikasi dan tambalannya</string>
+    <string name="versions_locked_use">Unduh bundle ini untuk menggunakan versi ini</string>
     <string name="versions_reading">Membaca tambalan…</string>
     <string name="versions_whats_new">Apa yang baru</string>
     <string name="versions_column_released">Dirilis</string>
@@ -692,6 +814,8 @@
     <string name="sources_signing_key_trusted">Kunci tepercaya</string>
     <!-- Patch Source Dialogs -->
     <string name="patch_source_dialog_error_invalid_url">Masukkan URL GitHub, GitLab, Codeberg, atau .json yang valid</string>
+    <string name="patch_source_dialog_error_blocked">Sumber tambalan ini diblokir dan tidak dapat ditambahkan</string>
+    <string name="patch_source_dialog_error_blocked_with_reason">Sumber tambalan ini diblokir: %1$s</string>
     <string name="patch_source_dialog_edit_title">Sunting sumber</string>
     <string name="patch_source_dialog_picker_select_folder">Pilih folder (.mpp terbaru digunakan)</string>
     <string name="patch_source_dialog_field_placeholder">Tempel tautan, atau pemilik/repo</string>
@@ -714,6 +838,7 @@
     <string name="patch_source_dialog_priority_up">Pindah ke atas</string>
     <string name="patch_source_dialog_priority_down">Pindah ke bawah</string>
     <string name="patch_source_dialog_move_to">Pindah ke #%1$d, sebelum %2$s</string>
+    <string name="patch_source_dialog_move_after">Pindah ke #%1$d, setelah %2$s</string>
     <string name="patch_source_dialog_new_tag">Baru</string>
     <string name="patch_source_dialog_prerelease_warning">Versi pra-rilis mungkin tidak stabil atau dapat mengganggu proses penambalan</string>
     <string name="patch_source_dialog_no_mpp">Tidak ditemukan berkas .mpp</string>
@@ -776,6 +901,7 @@
     <string name="home_update_success">Pembaruan sumber selesai</string>
     <string name="home_update_success_subtitle">Sumber Anda sudah yang terbaru</string>
     <string name="home_sources_failed_title">Beberapa sumber tambalan tidak tersedia</string>
+    <string name="home_blocked_source_title">Sumber tambalan yang diblokir terdeteksi</string>
     <string name="home_multi_source_hint_title">Beberapa sumber tambalan diaktifkan</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">Lisensi Sumber Terbuka</string>
@@ -870,7 +996,7 @@
     <string name="settings_after_install_subtitle">Membutuhkan perangkat yang terhubung</string>
     <string name="settings_signing_subtitle">Keystore yang digunakan untuk menandatangani APK yang telah dipatch</string>
     <string name="settings_signing_keystore_title">Keystore</string>
-    <string name="settings_signing_same_key_note">Android hanya memperbarui aplikasi yang ditandatangani dengan kunci yang sama. Jika aplikasi yang terinstal menggunakan kunci yang berbeda, pilih keystore tersebut di sini</string>
+    <string name="settings_signing_same_key_note">Android hanya memperbarui aplikasi yang ditandatangani dengan kunci yang sama. Jika aplikasi yang terinstal menggunakan kunci yang berbeda, pilih keystore tersebut di sini. Morphe Manager mengekspor kuncinya di Pengaturan $\rightarrow$ Cadangan $\rightarrow$ Kunci penandatanganan</string>
     <string name="settings_strip_libs_subtitle">Hanya arsitektur yang dipilih yang dipertahankan dalam APK yang telah dipatch</string>
     <string name="settings_developer_subtitle">Untuk pengembang patch</string>
     <string name="settings_about_up_to_date">Terbaru</string>
@@ -899,7 +1025,7 @@
     <string name="settings_notifications_desc">Tampilkan notifikasi saat penambalan atau pemasangan selesai di latar belakang</string>
     <string name="settings_notifications_test">Kirim tes</string>
     <string name="settings_notifications_patching_title">Penambalan selesai</string>
-    <string name="settings_notifications_patching_desc">Beri tahu saat penambalan berhasil atau gagal</string>
+    <string name="settings_notifications_patching_desc">Beri tahu saat penambalan tunggal atau batch berhasil atau gagal</string>
     <string name="settings_notifications_install_title">Instalasi selesai atau gagal</string>
     <string name="settings_notifications_install_desc">Beri tahu saat instalasi selesai atau gagal pada perangkat</string>
     <string name="settings_notifications_sound_title">Putar suara</string>
@@ -919,6 +1045,8 @@
     <string name="settings_cache_desc_logs">Berkas log aplikasi dan dump logcat perangkat</string>
     <string name="settings_cache_desc_app_icons">Ikon dari APK, perangkat dan Play Store</string>
     <string name="settings_cache_desc_avatars">Avatar kontributor dan pendukung yang tersimpan di cache</string>
+    <string name="settings_cache_desc_translations">Terjemahan tersimpan untuk log perubahan dan deskripsi patch</string>
+    <string name="settings_cache_desc_downloaded_apks">APK asli yang diunduh oleh aplikasi helper</string>
     <string name="settings_preview_title">Pratinjau langsung</string>
     <string name="settings_preview_subtitle">Perubahan diterapkan secara instan</string>
     <string name="settings_preview_footnote">Pratinjau skala layar utama mengikuti tema, aksen, sudut, garis luar, animasi latar belakang dan kartu aplikasi</string>
@@ -955,6 +1083,12 @@
     <string name="notification_installed_title">%1$s terpasang</string>
     <string name="notification_installed_body">Terpasang pada %1$s</string>
     <string name="notification_install_failed_title">Gagal memasang %1$s</string>
+    <string name="notification_batch_patch_partial_title">Penambalan batch telah selesai</string>
+    <string name="notification_batch_patch_partial_body">%1$d ditambal, %2$d gagal</string>
+    <string name="notification_batch_install_partial_body">%1$d gagal pada %2$s</string>
+    <string name="notification_mounted_title">%1$s terpasang</string>
+    <string name="notification_mounted_body">Terpasang pada %1$s</string>
+    <string name="notification_mount_failed_title">Gagal memasang %1$s</string>
     <string name="notification_test_title">Pemberitahuan uji coba</string>
     <string name="notification_test_body">Pemberitahuan akan muncul di sini setelah penambalan atau pemasangan selesai di latar belakang</string>
     <!-- Settings - Appearance -->
@@ -962,6 +1096,8 @@
     <string name="settings_language_dialog_title">Bahasa aplikasi</string>
     <string name="settings_language_translate_title">Bantu terjemahkan Morphe</string>
     <string name="settings_language_search_no_results">Tidak ada hasil yang ditemukan</string>
+    <string name="settings_appearance_translation_language">Terjemahkan konten ke dalam</string>
+    <string name="settings_appearance_translation_language_automatic_description">Bahasa aplikasi, atau bahasa sistem saat aplikasi dalam bahasa Inggris</string>
     <string name="settings_section_theme">Tema</string>
     <string name="settings_appearance_theme_mode">Mode tema</string>
     <string name="settings_theme_light">Terang</string>
@@ -981,11 +1117,13 @@
     <string name="settings_accent_remove_color_description">Hapus warna tersimpan</string>
     <string name="settings_section_app_cards">Kartu aplikasi</string>
     <string name="settings_app_cards_color_all">Warna untuk setiap kartu</string>
-    <string name="settings_app_cards_color_all_desc">Kartu yang Anda sesuaikan secara individual tetap memiliki warnanya sendiri</string>
+    <string name="settings_app_cards_reset_overrides">Atur ulang pengabaian</string>
     <string name="settings_toggle_app_icons_label">Unduh ikon aplikasi yang hilang</string>
     <string name="settings_toggle_app_icons_desc">Mengambil ikon Play Store dari publicmetadata.co.uk untuk aplikasi yang tidak ditemukan secara lokal atau pada perangkat yang terhubung, disimpan dalam cache selama 30 hari. Mengirim nama paket aplikasi. Saat dimatikan, aplikasi menampilkan huruf awal mereka</string>
     <string name="settings_appearance_more_apps_card">Kartu aplikasi lainnya</string>
     <string name="settings_appearance_more_apps_card_description">Kartu di bawah aplikasi Anda yang mengarah ke tambalan komunitas</string>
+    <string name="settings_appearance_greeting_phrases">Frasa sapaan</string>
+    <string name="settings_appearance_greeting_phrases_subtitle">Menampilkan pesan sapaan</string>
     <string name="settings_section_effects">Efek</string>
     <string name="settings_appearance_background_animation">Animasi latar belakang</string>
     <string name="settings_appearance_background_animation_description">Diputar di belakang layar aplikasi</string>
@@ -999,8 +1137,22 @@
     <string name="settings_background_particles">Partikel</string>
     <string name="settings_background_lava">Lampu lava</string>
     <string name="settings_background_matrix">Matrix</string>
+    <string name="settings_background_halloween">Halloween</string>
+    <string name="settings_background_fireworks">Kembang api</string>
+    <string name="settings_background_random">Acak</string>
+    <string name="settings_background_random_active">Sedang memutar %1$s</string>
+    <string name="settings_background_random_interval_title">Ubah latar belakang</string>
+    <string name="settings_background_random_interval_launch">Saat diluncurkan</string>
+    <string name="settings_background_random_interval_daily">Harian</string>
+    <string name="settings_background_random_interval_3days">Setiap 3 hari</string>
+    <string name="settings_background_random_interval_desc_launch">Memilih latar belakang yang berbeda setiap kali Morphe dibuka</string>
+    <string name="settings_background_random_interval_desc_daily">Berubah sekali per hari kalender lokal</string>
+    <string name="settings_background_random_interval_desc_3days">Berubah setiap tiga hari kalender lokal</string>
     <string name="settings_toggle_parallax_label">Efek paralaks</string>
     <string name="settings_toggle_parallax_desc">Latar belakang bergeser mengikuti mouse</string>
+    <string name="settings_appearance_seasonal_themes">Tema musiman</string>
+    <string name="settings_appearance_seasonal_themes_description">Latar belakang meriah dan ucapan selamat selama libur</string>
+    <string name="settings_appearance_seasonal_background_notice">Latar belakang %1$s aktif hingga %2$s sementara tema musiman aktif</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">Mode ahli</string>
     <string name="settings_toggle_expert_mode_desc">Kontrol penuh atas pemilihan dan konfigurasi tambalan</string>
@@ -1061,10 +1213,16 @@
     <string name="settings_cache_confirm_avatars_message">Ini akan menghapus semua gambar avatar jarak jauh yang tersimpan dalam cache</string>
     <string name="settings_cache_confirm_app_icons_title">Hapus cache ikon aplikasi?</string>
     <string name="settings_cache_confirm_app_icons_message">Ini akan menghapus semua ikon aplikasi, termasuk yang diunduh dari Play Store. Ikon tersebut akan muncul kembali saat aplikasi ditampilkan lagi</string>
+    <string name="settings_cache_category_downloaded_apks">APK yang diunduh</string>
+    <string name="settings_cache_category_translations">Terjemahan</string>
+    <string name="settings_cache_confirm_downloaded_apks_title">Hapus APK yang diunduh?</string>
+    <string name="settings_cache_confirm_downloaded_apks_message">Ini akan menghapus APK asli yang diunduh oleh aplikasi helper. APK asli yang disimpan dan aplikasi yang telah dipatch tidak akan terpengaruh</string>
+    <string name="settings_cache_confirm_translations_title">Hapus terjemahan?</string>
+    <string name="settings_cache_confirm_translations_message">Ini menghapus terjemahan changelog dan deskripsi patch yang tersimpan di cache. Terjemahan tersebut akan diambil kembali saat dibutuhkan</string>
     <string name="settings_cache_category_cleared">%1$s dibersihkan</string>
     <string name="settings_cache_category_clear_failed">Gagal membersihkan %1$s</string>
     <string name="settings_cache_confirm_title">Hapus cache?</string>
-    <string name="settings_cache_confirm_message">Ini akan menghapus patch yang diunduh, log, file sementara, ikon aplikasi, dan avatar. Patch, ikon, dan avatar akan diunduh kembali saat dibutuhkan</string>
+    <string name="settings_cache_confirm_message">Ini menghapus patch yang diunduh, APK yang diunduh, log, file sementara, ikon aplikasi, avatar dan terjemahan. Patch, ikon, avatar dan terjemahan akan diunduh kembali saat dibutuhkan</string>
     <string name="settings_storage_open_app_data_button">Buka data aplikasi</string>
     <string name="settings_storage_open_logs_button">Buka log</string>
     <string name="settings_section_about">Tentang</string>
@@ -1142,6 +1300,33 @@
     <string name="settings_access_token_account">Masuk ke %1$s sebagai %2$s</string>
     <string name="settings_access_token_rejected">%1$s menolak token ini. Token mungkin sudah kedaluwarsa atau telah dicabut</string>
     <string name="settings_access_token_unreachable">Tidak dapat menjangkau %1$s untuk memeriksa token ini</string>
+    <!-- Settings - APK Download Helpers -->
+    <string name="settings_section_download_helpers">Pembantu unduhan APK</string>
+    <string name="settings_download_helpers_subtitle">Aplikasi pembantu dapat mengunduh APK asli untuk Anda</string>
+    <string name="settings_download_helpers_apps_title">Aplikasi pembantu</string>
+    <string name="settings_download_helpers_apps_desc">Aplikasi helper mendaftarkan diri mereka saat pertama kali dijalankan. Hanya helper terpercaya yang digunakan, dan Morphe memeriksa setiap file sebelum melakukan patching</string>
+    <string name="settings_download_helpers_trusted_count">Terpercaya: %1$d dari %2$d</string>
+    <string name="settings_download_helpers_rescan">Pindai ulang</string>
+    <string name="settings_download_helpers_add">Tambah pembantu…</string>
+    <string name="settings_download_helpers_add_title">Pilih aplikasi helper</string>
+    <string name="settings_download_helpers_add_no_answer">File yang dipilih tidak merespons sebagai pembantu unduhan</string>
+    <string name="settings_download_helpers_add_invalid">File yang dipilih mengembalikan metadata pembantu yang tidak valid</string>
+    <string name="settings_download_helpers_add_not_saved">Tidak dapat menyimpan pembantu ke folder pembantu</string>
+    <string name="settings_download_helpers_empty_title">Belum ada aplikasi pembantu</string>
+    <string name="settings_download_helpers_empty_desc">Jalankan aplikasi pembantu sekali untuk mendaftarkannya di sini, atau tambahkan secara manual. Morphe akan menanyakan apakah ingin mempercayainya sebelum menggunakannya</string>
+    <string name="settings_download_helpers_untrust">Hapus Kepercayaan</string>
+    <string name="settings_download_helpers_tag_trusted">Terpercaya</string>
+    <string name="settings_download_helpers_tag_not_trusted">Tidak terpercaya</string>
+    <string name="settings_download_helpers_tag_missing">Hilang</string>
+    <string name="settings_download_helpers_tag_updated">Diperbarui dari %1$s</string>
+    <string name="settings_download_helpers_untrusted_desc">Tidak digunakan sampai dipercaya</string>
+    <string name="settings_download_helpers_missing_desc">File pembantu tidak ditemukan. Jalankan lagi dari lokasi barunya, atau lupakan</string>
+    <string name="settings_download_helpers_open_right_away">Buka pembantu segera</string>
+    <string name="settings_download_helpers_open_right_away_desc">Melewati menu unduhan dan membuka pembantu terpercaya secara langsung ketika hanya ada satu yang dipercaya</string>
+    <string name="settings_download_helpers_batch">Unduh APK secara otomatis dalam jumlah banyak</string>
+    <string name="settings_download_helpers_batch_desc">Mengunduh APK yang hilang untuk aplikasi yang antre menggunakan pembantu terpercaya pertama</string>
+    <string name="settings_download_helpers_docs">Sedang membuat pembantu?</string>
+    <string name="settings_download_helpers_docs_desc">Dokumentasi untuk membuat JAR atau pembantu eksekusi yang kompatibel dengan Morphe</string>
     <!-- App Info Dialog -->
     <string name="about_component">Desktop</string>
     <string name="about_version_patcher">Patcher v%1$s</string>
@@ -1298,7 +1483,7 @@
     <string name="handoff_unmount">Lepas pemasangan</string>
     <string name="handoff_another_phone">Perangkat lain</string>
     <string name="handoff_fail_other_key_title">%1$s di %2$s menggunakan kunci yang berbeda</string>
-    <string name="handoff_fail_other_key_desc">Aplikasi yang terinstal ditandatangani dengan kunci yang berbeda. Ganti aplikasi tersebut, atau tandatangani dengan keystore yang sama</string>
+    <string name="handoff_fail_other_key_desc">Aplikasi yang terinstal ditandatangani dengan kunci yang berbeda. Ganti aplikasi tersebut, atau tandatangani dengan keystore yang sama. Jika Morphe Manager telah menambalnya, ekspor kuncinya di sana dalam Pengaturan $\rightarrow$ Cadangan $\rightarrow$ Kunci penandatanganan, pilih kunci tersebut di pengaturan penandatanganan di sini dan tambal kembali</string>
     <string name="handoff_fail_version_title">Ketidakcocokan versi %1$s stok</string>
     <string name="handoff_fail_version_desc">Root mount memerlukan versi yang sama dengan APK ini. Perbarui aplikasi stok dari Google Play terlebih dahulu</string>
     <string name="handoff_fail_no_stock_title">%1$s stok tidak terinstal</string>
@@ -1312,7 +1497,7 @@
     <string name="handoff_copy_error">Kesalahan penyalinan</string>
     <string name="handoff_signing_settings">Setelan penandatanganan</string>
     <string name="handoff_other_key_title">%2$s di %1$s menggunakan kunci yang berbeda</string>
-    <string name="handoff_other_key_desc">Android tidak dapat memperbarui aplikasi yang ditandatangani dengan kunci yang berbeda. Ganti aplikasi yang ada, atau tanda tangani dengan keystore yang sama</string>
+    <string name="handoff_other_key_desc">Android tidak dapat memperbarui aplikasi yang ditandatangani dengan kunci yang berbeda. Ganti aplikasi yang ada, atau tandatangani dengan keystore yang sama. Jika Morphe Manager telah menambalnya, ekspor kuncinya di sana dalam Pengaturan $\rightarrow$ Cadangan $\rightarrow$ Kunci penandatanganan, pilih kunci tersebut di pengaturan penandatanganan di sini dan tambal kembali</string>
     <string name="handoff_replace_and_install">Ganti dan pasang</string>
     <string name="handoff_wipe_title">Copot pemasangan %1$s dari %2$s terlebih dahulu</string>
     <string name="handoff_wipe_desc">Pencopotan pemasangan menghapus semua data aplikasi secara permanen. Aplikasi yang ditambal akan dimulai dari awal</string>
@@ -1397,4 +1582,64 @@
     <string name="handoff_toast_deleted">Menghapus %1$s</string>
     <string name="handoff_toast_links_restored">Penanganan tautan default dipulihkan</string>
     <string name="handoff_toast_pick_one">Pilih setidaknya satu perangkat</string>
+    <!-- APK Download Helpers -->
+    <string name="download_helper_get_with">Unduh dengan %1$s</string>
+    <string name="download_helper_get_with_desc">Mengunduh APK asli dan memuatnya secara otomatis</string>
+    <string name="download_helper_busy_desc">Unduhan lain sedang berlangsung</string>
+    <string name="download_helper_open_in_browser">Buka di peramban</string>
+    <string name="download_helper_open_in_browser_desc">Buka halaman unduhan di browser Anda</string>
+    <string name="download_helper_untrusted_note">%1$s ditemukan tetapi belum dipercaya, jadi tidak ditawarkan di sini</string>
+    <string name="download_helper_review">Tinjau %1$s</string>
+    <string name="download_helper_trust_title">Percayai aplikasi pembantu ini?</string>
+    <string name="download_helper_trust_subtitle">Pembantu unduhan APK baru ditemukan di komputer ini</string>
+    <string name="download_helper_version">v%1$s</string>
+    <!-- Version and self-reported author of a download helper -->
+    <string name="download_helper_version_by">v%1$s · oleh %2$s</string>
+    <!-- Field label before the file path of the download helper -->
+    <string name="download_helper_trust_runs">Berkas</string>
+    <string name="download_helper_trust_sends">Dibagikan dengan pembantu</string>
+    <string name="download_helper_trust_sends_app">Aplikasi dan versi yang terpilih</string>
+    <string name="download_helper_trust_sends_folder">Folder unduhan sementara</string>
+    <string name="download_helper_trust_never_sends">Tidak pernah dibagikan</string>
+    <string name="download_helper_trust_never_sends_keys">Kunci penandatanganan dan kata sandi</string>
+    <string name="download_helper_trust_never_sends_settings">Pengaturan aplikasi dan aplikasi yang dipatch</string>
+    <string name="download_helper_trust_warning">Aplikasi pembantu berjalan langsung di komputer Anda, jadi hanya percayai aplikasi yang Anda kenal. Morphe tetap memeriksa paket dan versi setiap berkas yang dikembalikan sebelum melakukan patching</string>
+    <string name="download_helper_run_file_title">Jalankan berkas ini?</string>
+    <string name="download_helper_run_file_subtitle">Morphe menjalankan berkas ini sekali untuk membaca metadata pembantunya</string>
+    <string name="download_helper_run_file_warning">Ini menjalankan berkas sebelum Anda mempercayainya, dengan akses penuh ke komputer Anda. Hanya jalankan berkas yang Anda kenal. Morphe akan menanyakan apakah ingin mempercayainya setelah itu</string>
+    <string name="download_helper_run_file_confirm">Jalankan</string>
+    <string name="download_helper_not_now">Tidak sekarang</string>
+    <string name="download_helper_getting_with">Mengunduh dengan %1$s</string>
+    <string name="download_helper_failed_title">%1$s gagal mengunduh</string>
+    <string name="download_helper_cancelled_title">Dibatalkan di %1$s</string>
+    <string name="download_helper_wrong_file_title">APK tidak sesuai dengan %1$s %2$s</string>
+    <!-- Field label above target ABI and device form factor, e.g. arm64-v8a · Phone -->
+    <string name="download_helper_for_label">Target</string>
+    <string name="download_helper_step_started">Dimulai %1$s</string>
+    <string name="download_helper_step_downloading">Mengunduh dengan %1$s</string>
+    <string name="download_helper_step_downloaded">Berhasil diunduh</string>
+    <string name="download_helper_step_checking">Memverifikasi APK</string>
+    <string name="download_helper_step_cancelled">Dibatalkan</string>
+    <string name="download_helper_keep_using">Anda dapat terus menggunakan Morphe sementara APK diunduh</string>
+    <string name="download_helper_said">Pesan dari %1$s</string>
+    <string name="download_helper_failed_no_reason">Aplikasi pembantu keluar tanpa memberikan hasil</string>
+    <string name="download_helper_could_not_start">Tidak dapat memulai aplikasi pembantu. Pastikan berkas masih ada dan dapat dijalankan di komputer ini</string>
+    <string name="download_helper_no_file">Aplikasi pembantu tidak mengembalikan satu pun berkas .apk, .apkm, .xapk, atau .apks yang valid</string>
+    <string name="download_helper_split_not_allowed">Aplikasi pembantu mengembalikan arsip APK split, tetapi diperlukan APK lengkap</string>
+    <string name="download_helper_cancelled_body">Unduhan dibatalkan di aplikasi pembantu sebelum selesai</string>
+    <string name="download_helper_checked_file">Verifikasi gagal</string>
+    <string name="download_helper_wrong_file_body">Aplikasi pembantu mengembalikan %1$s alih-alih %2$s. Berkas telah dibuang</string>
+    <string name="download_helper_not_saved_title">Tidak dapat menyimpan %1$s %2$s</string>
+    <string name="download_helper_not_saved_body">Tidak dapat menyimpan APK yang diunduh. Periksa apakah tersedia cukup ruang disk kosong</string>
+    <string name="download_helper_unreadable_file">Tidak dapat membaca APK yang dikembalikan oleh aplikasi pembantu. File tersebut dibuang</string>
+    <string name="download_helper_try_version">Coba %1$s</string>
+    <!-- Label before the badge naming which download helper provided the APK -->
+    <string name="download_helper_downloaded_by">Diunduh oleh</string>
+    <string name="download_helper_other_version">Diminta %1$s · versi ini juga didukung</string>
+    <!-- Content translation -->
+    <string name="automatic">Otomatis</string>
+    <string name="content_translate">Terjemahkan</string>
+    <string name="content_show_original">Asli</string>
+    <string name="content_translation_failed">Gagal menerjemahkan: %1$s</string>
+    <string name="content_translation_no_network">Tidak ada sambungan internet</string>
 </resources>

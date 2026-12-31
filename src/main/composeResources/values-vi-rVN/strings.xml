@@ -15,6 +15,9 @@
     <string name="close">Đóng</string>
     <string name="trust">Tin cậy</string>
     <string name="delete">Xoá</string>
+    <string name="hide">Ẩn</string>
+    <string name="hidden">Ẩn</string>
+    <string name="unhide">Hiện</string>
     <string name="disabled_while_patching">Vô hiệu hóa trong khi vá</string>
     <string name="drop_apk_here">Thả (các) APK vào đây</string>
     <string name="release_to_drop">Nhả chuột để thả tệp</string>
@@ -68,6 +71,7 @@
     <string name="app_info_arch_label">Kiến trúc</string>
     <string name="app_info_min_sdk_label">SDK tối thiểu</string>
     <string name="app_info_extensions_label">.apk  ·  .apkm  ·  .xapk  ·  .apks</string>
+    <string name="form_factor_phone">Điện thoại</string>
     <string name="form_factor_tv">TV</string>
     <string name="form_factor_automotive">Màn hình ô tô</string>
     <string name="patches_search_hint">Tìm bản vá…</string>
@@ -193,19 +197,20 @@
     <string name="home_dialog_uninstall_title">Gỡ cài đặt %1$s?</string>
     <string name="home_dialog_uninstall_message">Thao tác này xóa %1$s khỏi thiết bị đã kết nối. APK đã vá trên đĩa và lịch sử của bạn vẫn được giữ trừ khi bạn chọn khác bên dưới</string>
     <string name="home_dialog_uninstall_also_forget">Cũng xóa khỏi Ứng dụng của bạn</string>
+    <string name="home_dialog_hide_title">Ẩn %1$s?</string>
+    <string name="home_dialog_hide_message">%1$s sẽ bị ẩn khỏi danh sách ứng dụng. Bạn có thể khôi phục lại bất cứ lúc nào từ tab Ẩn hoặc tìm kiếm qua thanh tìm kiếm</string>
+    <string name="home_dialog_unhide_all_title">Hiện tất cả ứng dụng?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Quản lý nguồn</string>
     <string name="home_header_multi_source_hint">Các bản vá từ mọi nguồn đã bật được hợp nhất. Quản lý từ nút nguồn ở trên</string>
     <!-- Home Screen - SupportedAppListRow -->
     <string name="home_app_row_latest_experimental">Bản thử nghiệm mới nhất</string>
     <string name="home_app_row_any">Bất kỳ</string>
-    <string name="home_app_row_na">Không có</string>
     <string name="home_app_row_not_on_device">Không có trên thiết bị này</string>
     <string name="home_app_row_on_device">Có trên thiết bị</string>
     <string name="home_app_row_on_device_with_version">Có trên thiết bị · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">Có trên thiết bị · không được ký bởi Morphe</string>
     <string name="home_app_row_on_device_with_version_not_signed">Có trên thiết bị · v%1$s · không được ký bởi Morphe</string>
-    <string name="home_app_row_patched_as">Đã vá thành %1$s</string>
     <string name="home_app_row_update_available_badge">Đã có bản cập nhật</string>
     <string name="home_app_row_modified_badge">Đã sửa đổi</string>
     <string name="home_app_row_apk_missing_badge">Thiếu APK</string>
@@ -225,8 +230,73 @@
     <string name="home_sort_recently_patched">Vá gần đây</string>
     <string name="home_sort_recently_patched_desc">Ứng dụng được vá gần đây nhất trước</string>
     <!-- Home Screen - YourAppsPane -->
-    <string name="home_filter_all_apps">Tất cả ứng dụng</string>
-    <string name="home_filter_your_apps">Ứng dụng của bạn</string>
+    <string name="home_filter_all">Tất cả</string>
+    <string name="home_filter_updates">Cập nhật</string>
+    <string name="home_filter_on_device">Trên thiết bị</string>
+    <string name="home_filter_hidden">Đã ẩn</string>
+    <string name="home_all_apps_hidden_title">Tất cả ứng dụng đã bị ẩn</string>
+    <string name="home_all_apps_hidden_subtitle">Bạn đã ẩn mọi ứng dụng trong danh mục</string>
+    <string name="home_no_hidden_apps">Không có ứng dụng nào đang ẩn</string>
+    <string name="home_group_by_source">Theo nguồn</string>
+    <string name="home_group_other">Khác</string>
+    <string name="home_card_recommended_version">Được đề xuất · %1$s</string>
+    <string name="home_card_any_version">Phiên bản bất kỳ</string>
+    <string name="home_card_patched_version">Đã vá · %1$s</string>
+    <string name="home_card_update_to_version">Có bản cập nhật · %1$s</string>
+    <string name="home_inspector_staged_apk">APK tạm thời</string>
+    <string name="home_inspector_last_patched">Đã vá lần cuối</string>
+    <string name="home_inspector_open_folder">Mở thư mục đầu ra</string>
+    <string name="home_inspector_full_options">Tất cả tùy chọn…</string>
+    <string name="home_inspector_download_apk">Tải xuống APK tương thích</string>
+    <string name="home_inspector_stable_hint">Được đề xuất để có độ ổn định tốt nhất</string>
+    <string name="home_inspector_experimental_hint">Có thể chứa các thay đổi chưa được kiểm chứng</string>
+    <string name="home_inspector_all_stable_versions">Tất cả các phiên bản ổn định được hỗ trợ</string>
+    <string name="home_inspector_all_experimental_versions">Tất cả các phiên bản thử nghiệm được hỗ trợ</string>
+    <string name="home_inspector_mini_drop_hint">Đã tải xuống APK? Kéo thả vào đây hoặc nhấp để duyệt</string>
+    <string name="home_inspector_updates_title">Có bản cập nhật (%1$d)</string>
+    <string name="home_inspector_idle_hint">Chọn bất kỳ ứng dụng nào để kiểm tra phiên bản, nguồn &amp; liên kết tải xuống</string>
+    <!-- Home Screen - Time-of-day greetings -->
+    <string name="home_greeting_1">Bạn muốn thực hiện "độ" ứng dụng nào?</string>
+    <string name="home_greeting_2">Sẵn sàng để mang "Đế Vương năm ấy trở về nhà" chưa?</string>
+    <string name="home_greeting_3">Thắt cái dây vào đi ba, it's "Độ" time</string>
+    <string name="home_greeting_4">Ngày mới, kiệt tác mới - nói không với quảng cáo</string>
+    <string name="home_greeting_5">Bạn thích xem quảng cáo không? Tôi thì không</string>
+    <string name="home_greeting_6">"Độ" ứng dụng theo ý của bạn</string>
+    <string name="home_greeting_7">Dự báo hôm nay: 100% "độ" thành công</string>
+    <string name="home_greeting_8">Sẵng sàng đổi từ Zero thành Hero chưa?</string>
+    <string name="home_greeting_9">Cứu những ứng dụng khỏi chính chúng ngay từ hôm nay</string>
+    <string name="home_greeting_10">Hoạt động nhờ caffeine và bản vá xịn</string>
+    <string name="home_greeting_morning_1">Dậy đi, vá thôi</string>
+    <string name="home_greeting_morning_2">Chào ngày mới! Ứng dụng không tự vá được đâu đấy</string>
+    <string name="home_greeting_afternoon_1">Chiều nay hơi đuối? Thử vá một ứng dụng xem</string>
+    <string name="home_greeting_afternoon_2">Sau bữa trưa mà vá thì cuốn lắm</string>
+    <string name="home_greeting_afternoon_3">Nhiệm vụ ca chiều: vá ứng dụng</string>
+    <string name="home_greeting_evening_1">Trời tối rồi! Thử vá đi, khác bọt lắm đấy</string>
+    <string name="home_greeting_evening_2">Đang thư giãn đấy à? Hay là vá một ứng dụng đi</string>
+    <string name="home_greeting_evening_3">Sắp tan làm chưa? Về nhớ vá đấy</string>
+    <string name="home_greeting_late_night_1">Vẫn còn thức à? Các ứng dụng đang cần được vá cũng vậy đó</string>
+    <string name="home_greeting_late_night_2">Thức khuya để vá luôn? Respect</string>
+    <string name="home_greeting_late_night_3">Cú đêm đã vào vị trí</string>
+    <string name="home_greeting_super_late_1">Nghe giang hồ đồn đại, giờ này vá peak lắm</string>
+    <string name="home_greeting_super_late_2">Khó ngủ lắm hay sao? Thôi thì vá gì đấy giết thời gian cũng được</string>
+    <string name="home_greeting_super_late_3">Đến nước này rồi thì thức vá luôn, xem có gì mới hông~</string>
+    <string name="home_greeting_super_late_4">Đêm nay không chỉ mình bạn thức đâu ^^</string>
+    <string name="home_greeting_super_late_5">Cú đêm năng suất thật đấy</string>
+    <string name="home_greeting_halloween_1">Cho kẹo hay vá đây?</string>
+    <string name="home_greeting_halloween_2">Không có con ma nào trong các APK này, chúng tôi đã kiểm tra</string>
+    <string name="home_greeting_halloween_3">Mùa ma quái, bản vá mới</string>
+    <string name="home_greeting_halloween_4">Có điều ma quái đang tới cùng bản vá</string>
+    <string name="home_greeting_winter_1">Chúc mừng mùa lễ, bản vá mới</string>
+    <string name="home_greeting_winter_2">Tuyết cứ rơi, vá cứ tới</string>
+    <string name="home_greeting_winter_3">Năm mới, bản vá mới</string>
+    <string name="home_greeting_winter_4">Vá xuyên màn tuyết</string>
+    <string name="home_greeting_new_year_1">Chúc mừng năm mới!</string>
+    <string name="home_greeting_new_year_2">Đếm ngược tới bản vá mới</string>
+    <string name="home_greeting_new_year_3">Năm mới, ứng dụng vẫn không quảng cáo</string>
+    <string name="home_greeting_new_year_4">Bỏ phiên bản cũ, đón phiên bản mới</string>
+    <string name="home_action_reinstall_to_device">Cài đặt lại (ADB)</string>
+    <string name="home_drag_overlay_title">Kéo thả (các) APK vào bất kỳ đâu để vá</string>
+    <string name="home_drag_overlay_subtitle">Thả 1 tệp để chuẩn bị &amp; kiểm tra · Thả từ 2 tệp trở lên để mở Batch Patcher</string>
     <string name="home_filter_pin_tooltip">Mở Trang chủ trên tab này</string>
     <string name="home_filter_pinned_tooltip">Trang chủ mở trên tab này</string>
     <string name="home_filter_pin_description">Mở Trang chủ trên %1$s</string>
@@ -238,6 +308,9 @@
     <string name="home_action_update">Cập nhật</string>
     <string name="home_action_repatch">Vá lại</string>
     <string name="home_action_uninstalling">Đang gỡ cài đặt…</string>
+    <string name="home_action_hide_app">Ẩn ứng dụng</string>
+    <string name="home_action_unhide_app">Hiện ứng dụng</string>
+    <string name="home_action_unhide_all">Hiện tất cả</string>
     <string name="home_detail_source_apk_label">APK nguồn</string>
     <string name="home_detail_patch_bundle_label">Gói vá</string>
     <string name="home_detail_no_sources_enabled">Chưa bật nguồn nào</string>
@@ -279,12 +352,13 @@
     <string name="home_detail_no_compatible_source">Không có nguồn tương thích nào được kích hoạt</string>
     <string name="home_detail_choose_source">Chọn nguồn vá</string>
     <string name="home_advice_unsupported_by_patches">v%1$s không còn được hỗ trợ bởi các bản vá mới nhất</string>
-    <string name="home_date_today">hôm nay</string>
     <string name="home_date_yesterday">hôm qua</string>
+    <string name="home_date_seconds_ago">%1$d ngày trước</string>
+    <string name="home_date_minutes_ago">%1$d phút trước</string>
+    <string name="home_date_hours_ago">%1$d giờ trước</string>
     <string name="home_date_days_ago">%1$d ngày trước</string>
     <string name="home_your_apps_empty_title">Chưa có ứng dụng nào được vá</string>
     <string name="home_your_apps_empty_subtitle">Vá một ứng dụng và nó sẽ hiển thị ở đây</string>
-    <string name="home_your_apps_no_matches_subtitle">Không có gì khớp "%1$s"</string>
     <!-- Patches Screen -->
     <string name="patches_dialog_error_title">Lỗi</string>
     <string name="patches_title_select_bundle_version">Chọn phiên bản gói</string>
@@ -297,6 +371,7 @@
     <string name="patches_error_local_file_not_found">Không tìm thấy tệp bản vá cục bộ: %1$s</string>
     <string name="patches_error_failed_to_load_releases">Không thể tải các bản phát hành</string>
     <string name="patches_error_failed_to_download_patches">Không tải được bản vá</string>
+    <string name="patches_error_failed_to_delete_patches">Không thể xóa %1$s</string>
     <string name="patches_error_failed_to_export_options">Không thể xuất options: %1$s</string>
     <!-- Patch Selection Screen -->
     <string name="patch_selection_error_title">Lỗi khi tải các bản vá</string>
@@ -304,6 +379,7 @@
     <string name="patch_selection_cmd_preview">Xem trước lệnh</string>
     <string name="patch_selection_root_mode_description">Chế độ gắn kết root</string>
     <string name="patch_selection_lock_unavailable">Không khả dụng cho chế độ gắn kết root</string>
+    <string name="patch_selection_lock_required">Bắt buộc</string>
     <string name="patch_selection_continue_on_error_tooltip">Tiếp tục vá ngay cả khi một bản vá thất bại</string>
     <string name="patch_selection_continue_on_error_description">Tiếp tục khi gặp lỗi</string>
     <string name="patch_selection_no_patches_found">Không tìm thấy bản vá nào</string>
@@ -413,6 +489,32 @@
     <string name="patching_banner_native_libs_kept">Đã giữ</string>
     <string name="patching_banner_native_libs_stripped">Đã tách bỏ</string>
     <string name="patching_error_failed_patches">Các bản vá thất bại: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Biến ứng dụng của bạn trở nên xịn hơn… 🏆</string>
+    <string name="patcher_message_2">Dạy ứng dụng cũ chiêu mới… 🎩</string>
+    <string name="patcher_message_3">Đang tinh chỉnh ứng dụng của bạn… 🔧</string>
+    <string name="patcher_message_4">Đang pha chế phép màu kỹ thuật số… ☕</string>
+    <string name="patcher_message_5">Làm tách cà phê chill chill… ☕</string>
+    <string name="patcher_message_6">Nhìn ra ngoài trời đi, đẹp lắm… 🌤️</string>
+    <string name="patcher_message_7">Đang chỉnh lại mấy con số 1 và 0… 🤖</string>
+    <string name="patcher_message_8">Đoạn mã này rối phết… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Đang sửa lỗi trong ứng dụng chưa vá… 🪲</string>
+    <string name="patcher_message_10">Bản vá xịn chờ chút cũng đáng… ⏳</string>
+    <string name="patcher_message_11">Đánh bóng pixel cho đến khi chúng tỏa sáng… 💎</string>
+    <string name="patcher_message_12">Ngồi yên, đang vá, chưa hạ cánh đâu… 💺✈️</string>
+    <string name="patcher_message_13">Đang nấu ứng dụng đã vá, nóng hổi vừa thổi vừa ăn… 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Đang thương lượng với mã nguồn… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Mọi hệ thống hoạt động tốt… quỹ đạo vá ổn định… 🚀</string>
+    <string name="patcher_message_16">Vắt năng lượng, như vắt khô quả chanh kỹ thuật số… 🍋</string>
+    <string name="patcher_message_17">Đang thuyết phục ứng dụng chấp nhận phiên bản mới hơn, tốt hơn… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Đang chuyển trạng thái ứng dụng từ chưa vá sang đã vá… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Ứng dụng bị sốt rồi, phương pháp điều trị bây giờ là vá thêm thôi… 🩺🔔</string>
+    <string name="patcher_message_20">Đang dọn dẹp mớ hỗn độn. Chờ tí… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Vá ứng dụng khác</string>
     <string name="patcher_report_title">Báo cáo vá lỗi</string>
@@ -512,6 +614,12 @@
     <string name="batch_home_multiselect_deselect_all">Bỏ chọn tất cả</string>
     <string name="batch_home_multiselect_patch">Vá các mục đã chọn (%1$d)</string>
     <string name="batch_home_multiselect_add">Thêm vào hàng chờ (%1$d)</string>
+    <string name="batch_helper_waiting">Đang chờ trình hỗ trợ tải xuống</string>
+    <string name="batch_helper_downloading">Đang tải xuống bằng trình hỗ trợ…</string>
+    <string name="batch_helper_downloading_percent">Đang tải xuống bằng trình hỗ trợ · %1$s</string>
+    <string name="batch_helper_cancelled">Đã hủy trong trình hỗ trợ</string>
+    <string name="batch_helper_failed">Trình hỗ trợ tải xuống APK thất bại</string>
+    <string name="batch_helper_wrong_file">Helper đã trả về một APK không mong đợi và nó đã bị loại bỏ</string>
     <!-- Icon Studio -->
     <string name="icon_studio_title">Trình thiết kế biểu tượng</string>
     <string name="icon_studio_shape_circle">Hình tròn</string>
@@ -592,7 +700,6 @@
     <string name="source_sheet_title">Nguồn vá</string>
     <string name="source_sheet_reload_description">Tải lại các bản vá</string>
     <string name="source_sheet_builtin">Tích hợp sẵn</string>
-    <string name="source_sheet_status_resolving">Đang phân giải…</string>
     <string name="source_sheet_edit_description">Chỉnh sửa</string>
     <string name="source_sheet_ignored_mpp_title">Các mẫu .mpp bị bỏ qua</string>
     <string name="source_sheet_ignored_mpp_hint">Chỉ ảnh hưởng đến các nguồn thư mục, nơi tự động tải tệp .mpp mới nhất trong một thư mục. Khi chọn bản build mới nhất đó, các tệp có tên khớp với mẫu ở đây sẽ bị bỏ qua. Một từ đơn giản sẽ khớp với bất kỳ tệp nào chứa từ đó (ví dụ: debug). Sử dụng * cho glob (ví dụ: *-debug.mpp). *-sources.mpp và *-javadoc.mpp luôn bị bỏ qua</string>
@@ -603,27 +710,43 @@
     <string name="sources_page_summary">%1$d trên %2$d đã bật, %3$d bản vá trên %4$d ứng dụng</string>
     <string name="sources_page_priority_hint">Kéo các mã nguồn để thiết lập ưu tiên. Số nhỏ hơn sẽ được ưu tiên khi hai mã nguồn có cùng một bản vá</string>
     <string name="sources_page_reloading">Đang tải lại mã nguồn…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Nhập từ Manager</string>
+    <string name="sources_import_step_export">Trong Morphe Manager, hãy mở Cài đặt → Sao lưu → Cài đặt Morphe và nhấn Xuất</string>
+    <string name="sources_import_step_save">Giữ tùy chọn Nguồn được chọn và lưu tệp</string>
+    <string name="sources_import_step_choose">Di chuyển tệp sang máy tính này và chọn tệp đó bên dưới</string>
+    <string name="sources_import_local_note">Các tệp .mpp cục bộ không được nhập. Hãy thêm lại chúng bằng Thêm nguồn</string>
+    <string name="sources_import_choose_file">Chọn tệp</string>
+    <string name="sources_import_error_invalid">Đây không phải là tệp cài đặt được xuất từ Morphe Manager</string>
+    <string name="sources_import_error_empty">Tệp này không có nguồn nào để nhập. Hãy chọn Nguồn khi bạn xuất tệp từ Manager</string>
+    <string name="sources_import_added_and_skipped">%1$d đã được thêm, %2$d đã bị bỏ qua</string>
+    <string name="sources_export">Xuất cho Quản lý</string>
+    <string name="sources_export_local_note">Các tệp .mpp cục bộ không được bao gồm</string>
+    <string name="sources_export_success">Nguồn đã được xuất. Trong Quản lý, hãy nhập tệp bằng tùy chọn Hợp nhất với dữ liệu hiện có</string>
+    <string name="sources_export_failed">Không thể xuất các nguồn</string>
     <string name="source_card_version">Phiên bản</string>
     <string name="source_card_refresh_tooltip">Kiểm tra lại</string>
     <string name="source_card_refresh_description">Kiểm tra lại %1$s</string>
     <string name="source_card_pull_request">Pull request</string>
     <string name="source_card_pinned">Đã ghim</string>
-    <string name="source_card_pinned_tip">Đã ghim trong Tất cả phiên bản</string>
     <string name="source_card_cached">Đã lưu bộ nhớ đệm</string>
     <string name="source_card_cached_tip">Không thể kết nối với mã nguồn này. Đang sử dụng bản sao đã tải xuống</string>
     <string name="source_card_patches">Bản vá</string>
-    <string name="source_card_browse_patches_tip">Xem các bản vá</string>
+    <string name="source_card_browse_patches_tip">Xem tất cả bản vá</string>
+    <string name="source_card_browse_versions_tip">Xem tất cả phiên bản</string>
+    <string name="source_card_browse_apps_tip">Xem tất cả ứng dụng</string>
     <string name="source_card_size">Kích thước</string>
     <string name="source_card_apps">Ứng dụng</string>
     <string name="source_card_search_apps">Tìm kiếm %1$d ứng dụng</string>
     <string name="source_card_channel">Kênh</string>
-    <string name="source_card_updates">Cập nhật</string>
-    <string name="source_card_updates_manual">Thủ công (thay thế tệp)</string>
-    <string name="source_card_loads_newest">Tệp .mpp mới nhất trong thư mục</string>
-    <string name="source_card_loads_pr">Bản build pull request mới nhất</string>
-    <string name="source_card_loads_json">Từ manifest JSON</string>
+    <string name="source_card_updates_manual">Thay thế tệp thủ công để cập nhật</string>
+    <string name="source_card_loads_newest">Sử dụng tệp .mpp mới nhất trong thư mục này</string>
+    <string name="source_card_loads_pr">Tự động cập nhật từ bản build PR mới nhất</string>
+    <string name="source_card_loads_json">Cập nhật từ manifest JSON</string>
+    <string name="source_card_loads_channel">Tự động cập nhật từ kênh đã chọn</string>
     <string name="source_card_disabled">Nguồn này đã bị vô hiệu hóa. Hãy bật nó để tải các bản vá</string>
     <string name="source_card_disabled_tag">Đang tắt</string>
+    <string name="source_card_blocked_tag">Bị chặn</string>
     <string name="source_card_last_enabled">Phải có ít nhất một nguồn được bật</string>
     <string name="source_card_retry">Thử lại</string>
     <string name="source_card_review_key">Xem lại khóa ký</string>
@@ -631,13 +754,12 @@
     <string name="source_card_signed">Đã ký</string>
     <string name="source_card_signed_tip">Được ký bởi %1$s. Nhấp để sao chép khóa</string>
     <string name="source_card_all_versions">Tất cả phiên bản</string>
+    <string name="source_card_open_repo">Mở repo</string>
     <string name="source_card_update_to">Cập nhật lên %1$s</string>
     <string name="source_card_show_in_folder">Hiển thị trong thư mục</string>
     <string name="source_card_more_description">Thêm tác vụ</string>
-    <string name="source_card_browse_patches">Duyệt các bản vá</string>
     <string name="source_card_report_issue">Báo cáo sự cố</string>
     <string name="source_card_priority">Độ ưu tiên %1$d</string>
-    <string name="source_card_open_link">Mở %1$s trong trình duyệt</string>
     <string name="source_card_enable_description">Bật %1$s</string>
     <string name="versions_search_hint">Tìm kiếm phiên bản</string>
     <string name="versions_in_use">Đang sử dụng</string>
@@ -662,7 +784,6 @@
     <string name="versions_universal_scope">Phổ quát</string>
     <string name="versions_new_app">Ứng dụng mới</string>
     <string name="versions_search_apps_and_patches">Tìm kiếm ứng dụng và bản vá</string>
-    <string name="versions_search_patches">Tìm kiếm %1$d bản vá</string>
     <string name="versions_patch_removed">Đã xóa</string>
     <string name="versions_patch_off">Tắt theo mặc định</string>
     <string name="versions_patch_off_tip">Được tắt theo mặc định trừ khi được bật thủ công</string>
@@ -671,6 +792,7 @@
     <string name="versions_version_new_tip">Không được hỗ trợ trong %1$s (đang sử dụng)</string>
     <string name="versions_version_dropped_tip">Được hỗ trợ trong %1$s (đang dùng), đã bị xóa trong bản phát hành này</string>
     <string name="versions_locked">Tải xuống bản phát hành này để xem các ứng dụng và bản vá của nó</string>
+    <string name="versions_locked_use">Tải gói này để sử dụng phiên bản này</string>
     <string name="versions_reading">Đang đọc các bản vá…</string>
     <string name="versions_whats_new">Có gì mới</string>
     <string name="versions_column_released">Đã phát hành</string>
@@ -692,6 +814,8 @@
     <string name="sources_signing_key_trusted">Khóa đáng tin cậy</string>
     <!-- Patch Source Dialogs -->
     <string name="patch_source_dialog_error_invalid_url">Nhập URL GitHub, GitLab, Codeberg hoặc .json hợp lệ</string>
+    <string name="patch_source_dialog_error_blocked">Không thể thêm nguồn vá này vì nó bị chặn</string>
+    <string name="patch_source_dialog_error_blocked_with_reason">Nguồn vá này bị chặn: %1$s</string>
     <string name="patch_source_dialog_edit_title">Chỉnh sửa nguồn</string>
     <string name="patch_source_dialog_picker_select_folder">Chọn thư mục (tệp .mpp mới nhất sẽ được dùng)</string>
     <string name="patch_source_dialog_field_placeholder">Dán một liên kết, hoặc chủ sở hữu/kho lưu trữ</string>
@@ -714,6 +838,7 @@
     <string name="patch_source_dialog_priority_up">Lên trên</string>
     <string name="patch_source_dialog_priority_down">Xuống dưới</string>
     <string name="patch_source_dialog_move_to">Di chuyển đến #%1$d, trước %2$s</string>
+    <string name="patch_source_dialog_move_after">Di chuyển đến #%1$d, sau %2$s</string>
     <string name="patch_source_dialog_new_tag">Mới</string>
     <string name="patch_source_dialog_prerelease_warning">Các bản build Pre-release có thể không ổn định hoặc làm hỏng quá trình vá lỗi</string>
     <string name="patch_source_dialog_no_mpp">Không tìm thấy .mpp</string>
@@ -776,6 +901,7 @@
     <string name="home_update_success">Cập nhật mã nguồn hoàn tất</string>
     <string name="home_update_success_subtitle">Đã cập nhật tất cả nguồn lên mới nhất</string>
     <string name="home_sources_failed_title">Một số nguồn vá không khả dụng</string>
+    <string name="home_blocked_source_title">Phát hiện nguồn vá bị chặn</string>
     <string name="home_multi_source_hint_title">Đã bật nhiều nguồn vá</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">Giấy phép Mã nguồn Mở</string>
@@ -870,7 +996,7 @@
     <string name="settings_after_install_subtitle">Cần một thiết bị đã kết nối</string>
     <string name="settings_signing_subtitle">Kho khóa dùng để ký các APK đã vá</string>
     <string name="settings_signing_keystore_title">Kho khoá</string>
-    <string name="settings_signing_same_key_note">Android chỉ cập nhật ứng dụng được ký bằng cùng một khóa. Nếu ứng dụng đã cài đặt sử dụng khóa khác, hãy chọn kho khóa đó tại đây</string>
+    <string name="settings_signing_same_key_note">Android chỉ cập nhật ứng dụng được ký bằng cùng một khóa. Nếu ứng dụng đã cài đặt sử dụng một khóa khác, hãy chọn keystore đó tại đây. Morphe Manager xuất khóa của nó trong Cài đặt → Sao lưu → Khóa ký</string>
     <string name="settings_strip_libs_subtitle">Chỉ các kiến trúc được chọn mới được giữ lại trong APK đã vá</string>
     <string name="settings_developer_subtitle">Dành cho các nhà phát triển bản vá</string>
     <string name="settings_about_up_to_date">Đã cập nhật</string>
@@ -899,7 +1025,7 @@
     <string name="settings_notifications_desc">Hiển thị thông báo khi quá trình vá hoặc cài đặt hoàn tất trong nền</string>
     <string name="settings_notifications_test">Gửi thử nghiệm</string>
     <string name="settings_notifications_patching_title">Vá hoàn tất</string>
-    <string name="settings_notifications_patching_desc">Thông báo khi vá thành công hoặc thất bại</string>
+    <string name="settings_notifications_patching_desc">Thông báo khi vá đơn lẻ hoặc vá hàng loạt thành công hoặc thất bại</string>
     <string name="settings_notifications_install_title">Cài đặt hoàn tất hoặc thất bại</string>
     <string name="settings_notifications_install_desc">Thông báo khi cài đặt hoàn tất hoặc thất bại trên thiết bị</string>
     <string name="settings_notifications_sound_title">Phát âm thanh</string>
@@ -919,6 +1045,8 @@
     <string name="settings_cache_desc_logs">Các tệp nhật ký ứng dụng và bản sao logcat của thiết bị</string>
     <string name="settings_cache_desc_app_icons">Các biểu tượng từ APK, thiết bị và Play Store</string>
     <string name="settings_cache_desc_avatars">Ảnh đại diện của người đóng góp và người ủng hộ được lưu trong bộ nhớ đệm</string>
+    <string name="settings_cache_desc_translations">Bản dịch lưu trong bộ nhớ đệm của nhật ký thay đổi và mô tả bản vá</string>
+    <string name="settings_cache_desc_downloaded_apks">Các APK gốc được tải xuống bởi các ứng dụng helper</string>
     <string name="settings_preview_title">Xem trước trực tiếp</string>
     <string name="settings_preview_subtitle">Các thay đổi được áp dụng ngay lập tức</string>
     <string name="settings_preview_footnote">Xem trước thu nhỏ của màn hình chính theo chủ đề, màu nhấn, góc, đường viền, hoạt ảnh nền và thẻ ứng dụng</string>
@@ -955,6 +1083,12 @@
     <string name="notification_installed_title">%1$s đã được cài đặt</string>
     <string name="notification_installed_body">Đã cài đặt trên %1$s</string>
     <string name="notification_install_failed_title">Không thể cài đặt %1$s</string>
+    <string name="notification_batch_patch_partial_title">Đã hoàn tất vá hàng loạt</string>
+    <string name="notification_batch_patch_partial_body">%1$d đã vá, %2$d thất bại</string>
+    <string name="notification_batch_install_partial_body">%1$d thất bại trên %2$s</string>
+    <string name="notification_mounted_title">%1$s đã được gắn kết</string>
+    <string name="notification_mounted_body">Đã gắn kết trên %1$s</string>
+    <string name="notification_mount_failed_title">Không thể gắn kết %1$s</string>
     <string name="notification_test_title">Thông báo thử nghiệm</string>
     <string name="notification_test_body">Thông báo sẽ xuất hiện ở đây khi quá trình vá hoặc cài đặt hoàn tất trong nền</string>
     <!-- Settings - Appearance -->
@@ -962,6 +1096,8 @@
     <string name="settings_language_dialog_title">Ngôn ngữ</string>
     <string name="settings_language_translate_title">Hãy giúp dịch Morphe</string>
     <string name="settings_language_search_no_results">Không tìm thấy kết quả nào</string>
+    <string name="settings_appearance_translation_language">Dịch nội dung sang</string>
+    <string name="settings_appearance_translation_language_automatic_description">Ngôn ngữ ứng dụng, hoặc ngôn ngữ hệ thống khi ứng dụng đang ở tiếng Anh</string>
     <string name="settings_section_theme">Chủ đề</string>
     <string name="settings_appearance_theme_mode">Chế độ chủ đề</string>
     <string name="settings_theme_light">Sáng</string>
@@ -981,11 +1117,13 @@
     <string name="settings_accent_remove_color_description">Xóa màu đã lưu</string>
     <string name="settings_section_app_cards">Thẻ ứng dụng</string>
     <string name="settings_app_cards_color_all">Màu cho mọi thẻ</string>
-    <string name="settings_app_cards_color_all_desc">Các thẻ bạn đã tùy chỉnh riêng vẫn giữ màu của chúng</string>
+    <string name="settings_app_cards_reset_overrides">Đặt lại các ghi đè</string>
     <string name="settings_toggle_app_icons_label">Tải xuống các biểu tượng ứng dụng còn thiếu</string>
     <string name="settings_toggle_app_icons_desc">Lấy biểu tượng Play Store từ publicmetadata.co.uk cho các ứng dụng không tìm thấy cục bộ hoặc trên thiết bị đã kết nối, được lưu trong bộ nhớ đệm 30 ngày. Gửi tên gói ứng dụng. Khi tắt, các ứng dụng sẽ hiển thị hình ảnh ban đầu của chúng</string>
     <string name="settings_appearance_more_apps_card">Thẻ Thêm ứng dụng</string>
     <string name="settings_appearance_more_apps_card_description">Một thẻ nằm dưới các ứng dụng của bạn dẫn đến các bản vá cộng đồng</string>
+    <string name="settings_appearance_greeting_phrases">Thông điệp</string>
+    <string name="settings_appearance_greeting_phrases_subtitle">Hiển thị một lời chào</string>
     <string name="settings_section_effects">Hiệu ứng</string>
     <string name="settings_appearance_background_animation">Hiệu ứng nền</string>
     <string name="settings_appearance_background_animation_description">Phát phía sau màn hình ứng dụng</string>
@@ -999,8 +1137,22 @@
     <string name="settings_background_particles">Hạt</string>
     <string name="settings_background_lava">Đèn lava</string>
     <string name="settings_background_matrix">Ma trận</string>
+    <string name="settings_background_halloween">Halloween</string>
+    <string name="settings_background_fireworks">Pháo hoa</string>
+    <string name="settings_background_random">Ngẫu nhiên</string>
+    <string name="settings_background_random_active">Đang phát %1$s</string>
+    <string name="settings_background_random_interval_title">Thay đổi nền</string>
+    <string name="settings_background_random_interval_launch">Khi khởi chạy</string>
+    <string name="settings_background_random_interval_daily">Hàng ngày</string>
+    <string name="settings_background_random_interval_3days">Mỗi 3 ngày</string>
+    <string name="settings_background_random_interval_desc_launch">Chọn một nền khác mỗi khi Morphe mở</string>
+    <string name="settings_background_random_interval_desc_daily">Thay đổi một lần mỗi ngày theo lịch địa phương</string>
+    <string name="settings_background_random_interval_desc_3days">Thay đổi mỗi ba ngày theo lịch địa phương</string>
     <string name="settings_toggle_parallax_label">Hiệu ứng thị sai</string>
     <string name="settings_toggle_parallax_desc">Nền dịch chuyển theo chuột</string>
+    <string name="settings_appearance_seasonal_themes">Chủ đề theo mùa</string>
+    <string name="settings_appearance_seasonal_themes_description">Hình nền và lời chào lễ hội vào các dịp lễ</string>
+    <string name="settings_appearance_seasonal_background_notice">Hình nền %1$s sẽ bật đến %2$s khi chủ đề theo mùa đang bật</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">Chế độ chuyên gia</string>
     <string name="settings_toggle_expert_mode_desc">Toàn quyền kiểm soát việc chọn và cấu hình bản vá</string>
@@ -1061,10 +1213,16 @@
     <string name="settings_cache_confirm_avatars_message">Thao tác này sẽ xóa tất cả các hình ảnh đại diện từ xa được lưu trong bộ nhớ đệm</string>
     <string name="settings_cache_confirm_app_icons_title">Xóa bộ nhớ đệm biểu tượng ứng dụng?</string>
     <string name="settings_cache_confirm_app_icons_message">Thao tác này sẽ xóa tất cả các biểu tượng ứng dụng, bao gồm cả những biểu tượng được tải xuống từ Play Store. Chúng sẽ xuất hiện trở lại khi các ứng dụng được hiển thị lại</string>
+    <string name="settings_cache_category_downloaded_apks">Các tệp APK đã tải xuống</string>
+    <string name="settings_cache_category_translations">Dịch thuật</string>
+    <string name="settings_cache_confirm_downloaded_apks_title">Xóa các tệp APK đã tải xuống?</string>
+    <string name="settings_cache_confirm_downloaded_apks_message">Thao tác này sẽ xóa các APK gốc được tải xuống bởi các ứng dụng helper. Các bản gốc được giữ lại và các ứng dụng đã vá không bị ảnh hưởng</string>
+    <string name="settings_cache_confirm_translations_title">Xóa các bản dịch?</string>
+    <string name="settings_cache_confirm_translations_message">Thao tác này sẽ xóa các bản dịch nhật ký thay đổi và mô tả bản vá được lưu trong bộ nhớ đệm. Chúng sẽ được tải lại khi cần thiết</string>
     <string name="settings_cache_category_cleared">Đã xóa %1$s</string>
     <string name="settings_cache_category_clear_failed">Không thể xóa %1$s</string>
     <string name="settings_cache_confirm_title">Xóa bộ nhớ đệm?</string>
-    <string name="settings_cache_confirm_message">Thao tác này sẽ xóa các bản vá đã tải xuống, nhật ký, tệp tạm thời, biểu tượng ứng dụng và ảnh đại diện. Các bản vá, biểu tượng và ảnh đại diện sẽ được tải lại khi cần thiết</string>
+    <string name="settings_cache_confirm_message">Thao tác này sẽ xóa các bản vá đã tải xuống, APK đã tải xuống, nhật ký, tệp tạm thời, biểu tượng ứng dụng, ảnh đại diện và các bản dịch. Các bản vá, biểu tượng, ảnh đại diện và bản dịch sẽ được tải lại khi cần thiết</string>
     <string name="settings_storage_open_app_data_button">Mở dữ liệu ứng dụng</string>
     <string name="settings_storage_open_logs_button">Mở nhật ký</string>
     <string name="settings_section_about">Giới thiệu</string>
@@ -1142,6 +1300,33 @@
     <string name="settings_access_token_account">Đã đăng nhập vào %1$s với tư cách %2$s</string>
     <string name="settings_access_token_rejected">%1$s đã từ chối token này. Nó có thể đã hết hạn hoặc bị thu hồi</string>
     <string name="settings_access_token_unreachable">Không thể kết nối với %1$s để kiểm tra token này</string>
+    <!-- Settings - APK Download Helpers -->
+    <string name="settings_section_download_helpers">Trình hỗ trợ tải APK</string>
+    <string name="settings_download_helpers_subtitle">Các ứng dụng hỗ trợ có thể tải APK gốc cho bạn</string>
+    <string name="settings_download_helpers_apps_title">Ứng dụng hỗ trợ</string>
+    <string name="settings_download_helpers_apps_desc">Các ứng dụng helper sẽ tự đăng ký trong lần đầu chạy. Chỉ những helper đáng tin cậy mới được sử dụng và Morphe kiểm tra mọi tệp trước khi vá</string>
+    <string name="settings_download_helpers_trusted_count">Đã tin cậy: %1$d/%2$d</string>
+    <string name="settings_download_helpers_rescan">Quét lại</string>
+    <string name="settings_download_helpers_add">Thêm ứng dụng hỗ trợ…</string>
+    <string name="settings_download_helpers_add_title">Chọn ứng dụng helper</string>
+    <string name="settings_download_helpers_add_no_answer">Tệp được chọn không phản hồi như một trình hỗ trợ tải xuống</string>
+    <string name="settings_download_helpers_add_invalid">Tệp được chọn trả về siêu dữ liệu trình hỗ trợ không hợp lệ</string>
+    <string name="settings_download_helpers_add_not_saved">Không thể lưu trình hỗ trợ vào thư mục trình hỗ trợ</string>
+    <string name="settings_download_helpers_empty_title">Chưa có ứng dụng hỗ trợ nào</string>
+    <string name="settings_download_helpers_empty_desc">Chạy một ứng dụng hỗ trợ một lần để đăng ký tại đây, hoặc thêm thủ công. Morphe sẽ hỏi liệu có tin cậy ứng dụng đó trước khi sử dụng hay không</string>
+    <string name="settings_download_helpers_untrust">Hủy tin tưởng</string>
+    <string name="settings_download_helpers_tag_trusted">Đáng tin cậy</string>
+    <string name="settings_download_helpers_tag_not_trusted">Không đáng tin cậy</string>
+    <string name="settings_download_helpers_tag_missing">Chưa có</string>
+    <string name="settings_download_helpers_tag_updated">Đã cập nhật từ %1$s</string>
+    <string name="settings_download_helpers_untrusted_desc">Không được sử dụng cho đến khi được tin cậy</string>
+    <string name="settings_download_helpers_missing_desc">Không tìm thấy tệp hỗ trợ. Hãy chạy lại nó từ vị trí mới, hoặc xóa bỏ</string>
+    <string name="settings_download_helpers_open_right_away">Mở trình hỗ trợ ngay lập tức</string>
+    <string name="settings_download_helpers_open_right_away_desc">Bỏ qua menu tải xuống và mở trực tiếp trình hỗ trợ được tin cậy khi chỉ có một trình hỗ trợ được tin cậy</string>
+    <string name="settings_download_helpers_batch">Tự động tải xuống hàng loạt các tệp APK</string>
+    <string name="settings_download_helpers_batch_desc">Tải xuống các tệp APK còn thiếu cho các ứng dụng trong hàng đợi bằng trình hỗ trợ được tin cậy đầu tiên</string>
+    <string name="settings_download_helpers_docs">Bạn đang xây dựng một helper?</string>
+    <string name="settings_download_helpers_docs_desc">Tài liệu hướng dẫn xây dựng JAR hoặc helper thực thi tương thích với Morphe</string>
     <!-- App Info Dialog -->
     <string name="about_component">Máy tính để bàn</string>
     <string name="about_version_patcher">Trình vá v%1$s</string>
@@ -1298,7 +1483,7 @@
     <string name="handoff_unmount">Gỡ gắn kết</string>
     <string name="handoff_another_phone">Thiết bị khác</string>
     <string name="handoff_fail_other_key_title">%1$s trên %2$s sử dụng khóa khác</string>
-    <string name="handoff_fail_other_key_desc">Ứng dụng được cài đặt được ký bằng một khóa khác. Hãy thay thế nó, hoặc ký bằng cùng một keystore</string>
+    <string name="handoff_fail_other_key_desc">Ứng dụng đã cài đặt được ký bằng một khóa khác. Thay thế ứng dụng đó hoặc ký bằng cùng một keystore. Nếu Morphe Manager đã vá ứng dụng, hãy xuất khóa tại đó trong Cài đặt → Sao lưu → Khóa ký, chọn khóa đó trong cài đặt ký tại đây và vá lại</string>
     <string name="handoff_fail_version_title">Sai lệch phiên bản %1$s gốc</string>
     <string name="handoff_fail_version_desc">Gắn kết Root yêu cầu cùng phiên bản với APK này. Hãy cập nhật ứng dụng gốc từ Google Play trước</string>
     <string name="handoff_fail_no_stock_title">%1$s gốc chưa được cài đặt</string>
@@ -1312,7 +1497,7 @@
     <string name="handoff_copy_error">Chép lỗi</string>
     <string name="handoff_signing_settings">Cài đặt ký tên</string>
     <string name="handoff_other_key_title">%2$s trên %1$s sử dụng một khóa khác</string>
-    <string name="handoff_other_key_desc">Android không thể cập nhật ứng dụng được ký bằng khóa khác. Hãy thay thế ứng dụng hiện có, hoặc ký bằng cùng một keystore</string>
+    <string name="handoff_other_key_desc">Android không thể cập nhật ứng dụng được ký bằng một khóa khác. Thay thế ứng dụng hiện có hoặc ký bằng cùng một keystore. Nếu Morphe Manager đã vá ứng dụng, hãy xuất khóa tại đó trong Cài đặt → Sao lưu → Khóa ký, chọn khóa đó trong cài đặt ký tại đây và vá lại</string>
     <string name="handoff_replace_and_install">Thay thế và cài đặt</string>
     <string name="handoff_wipe_title">Hãy gỡ cài đặt %1$s từ %2$s trước</string>
     <string name="handoff_wipe_desc">Gỡ cài đặt sẽ xóa vĩnh viễn tất cả dữ liệu ứng dụng. Ứng dụng đã vá sẽ bắt đầu mới hoàn toàn</string>
@@ -1397,4 +1582,64 @@
     <string name="handoff_toast_deleted">Đã xóa %1$s</string>
     <string name="handoff_toast_links_restored">Đã khôi phục xử lý liên kết mặc định</string>
     <string name="handoff_toast_pick_one">Hãy chọn ít nhất một thiết bị</string>
+    <!-- APK Download Helpers -->
+    <string name="download_helper_get_with">Tải xuống bằng %1$s</string>
+    <string name="download_helper_get_with_desc">Tải xuống APK gốc và tự động tải nó lên</string>
+    <string name="download_helper_busy_desc">Một lượt tải xuống khác đang được tiến hành</string>
+    <string name="download_helper_open_in_browser">Mở trong trình duyệt</string>
+    <string name="download_helper_open_in_browser_desc">Mở trang tải xuống trong trình duyệt của bạn</string>
+    <string name="download_helper_untrusted_note">%1$s đã được tìm thấy nhưng chưa được tin cậy, vì vậy nó không được cung cấp ở đây</string>
+    <string name="download_helper_review">Xem lại %1$s</string>
+    <string name="download_helper_trust_title">Tin cậy trình hỗ trợ này?</string>
+    <string name="download_helper_trust_subtitle">Một helper tải xuống APK mới đã được tìm thấy trên máy tính này</string>
+    <string name="download_helper_version">v%1$s</string>
+    <!-- Version and self-reported author of a download helper -->
+    <string name="download_helper_version_by">v%1$s · bởi %2$s</string>
+    <!-- Field label before the file path of the download helper -->
+    <string name="download_helper_trust_runs">Tập tin</string>
+    <string name="download_helper_trust_sends">Đã chia sẻ với helper</string>
+    <string name="download_helper_trust_sends_app">Ứng dụng và phiên bản đã chọn</string>
+    <string name="download_helper_trust_sends_folder">Thư mục tải xuống tạm thời</string>
+    <string name="download_helper_trust_never_sends">Không bao giờ chia sẻ</string>
+    <string name="download_helper_trust_never_sends_keys">Khóa ký và mật khẩu</string>
+    <string name="download_helper_trust_never_sends_settings">Cài đặt ứng dụng và ứng dụng đã vá</string>
+    <string name="download_helper_trust_warning">Các ứng dụng trợ giúp chạy trực tiếp trên máy tính của bạn, vì vậy chỉ tin cậy những ứng dụng bạn biết. Morphe vẫn kiểm tra gói và phiên bản của mọi tệp được trả về trước khi vá</string>
+    <string name="download_helper_run_file_title">Chạy tệp này?</string>
+    <string name="download_helper_run_file_subtitle">Morphe chạy tệp này một lần để đọc siêu dữ liệu trợ giúp của nó</string>
+    <string name="download_helper_run_file_warning">Thao tác này sẽ chạy tệp trước khi bạn tin cậy nó, với toàn quyền truy cập vào máy tính của bạn. Chỉ chạy những tệp bạn biết. Morphe sẽ hỏi bạn có tin cậy nó hay không sau đó</string>
+    <string name="download_helper_run_file_confirm">Chạy</string>
+    <string name="download_helper_not_now">Từ từ</string>
+    <string name="download_helper_getting_with">Đang tải xuống bằng %1$s</string>
+    <string name="download_helper_failed_title">%1$s tải xuống thất bại</string>
+    <string name="download_helper_cancelled_title">Đã hủy trong %1$s</string>
+    <string name="download_helper_wrong_file_title">APK không khớp với %1$s %2$s</string>
+    <!-- Field label above target ABI and device form factor, e.g. arm64-v8a · Phone -->
+    <string name="download_helper_for_label">Mục tiêu</string>
+    <string name="download_helper_step_started">Đã bắt đầu %1$s</string>
+    <string name="download_helper_step_downloading">Đang tải xuống bằng %1$s</string>
+    <string name="download_helper_step_downloaded">Đã tải về</string>
+    <string name="download_helper_step_checking">Đang xác minh APK</string>
+    <string name="download_helper_step_cancelled">Đã hủy</string>
+    <string name="download_helper_keep_using">Bạn có thể tiếp tục sử dụng Morphe trong khi APK đang được tải xuống</string>
+    <string name="download_helper_said">Tin nhắn từ %1$s</string>
+    <string name="download_helper_failed_no_reason">Ứng dụng hỗ trợ đã thoát mà không trả về kết quả</string>
+    <string name="download_helper_could_not_start">Không thể khởi động ứng dụng hỗ trợ. Hãy kiểm tra xem tệp còn tồn tại và có thể chạy trên máy tính này không</string>
+    <string name="download_helper_no_file">Ứng dụng hỗ trợ không trả về bất kỳ tệp .apk, .apkm, .xapk hoặc .apks hợp lệ nào</string>
+    <string name="download_helper_split_not_allowed">Ứng dụng hỗ trợ đã trả về một kho lưu trữ APK chia nhỏ, nhưng yêu cầu một APK đầy đủ</string>
+    <string name="download_helper_cancelled_body">Quá trình tải xuống đã bị hủy trong ứng dụng hỗ trợ trước khi hoàn tất</string>
+    <string name="download_helper_checked_file">Xác minh thất bại</string>
+    <string name="download_helper_wrong_file_body">Ứng dụng hỗ trợ đã trả về %1$s thay vì %2$s. Tệp đã bị loại bỏ</string>
+    <string name="download_helper_not_saved_title">Không thể lưu %1$s %2$s</string>
+    <string name="download_helper_not_saved_body">Không thể lưu APK đã tải xuống. Hãy kiểm tra xem có đủ dung lượng đĩa trống không</string>
+    <string name="download_helper_unreadable_file">Không thể đọc APK được trả về từ ứng dụng hỗ trợ. Tệp đã bị hủy bỏ</string>
+    <string name="download_helper_try_version">Thử %1$s</string>
+    <!-- Label before the badge naming which download helper provided the APK -->
+    <string name="download_helper_downloaded_by">Được tải bởi</string>
+    <string name="download_helper_other_version">Đã yêu cầu %1$s · phiên bản này cũng được hỗ trợ</string>
+    <!-- Content translation -->
+    <string name="automatic">Tự động</string>
+    <string name="content_translate">Dịch</string>
+    <string name="content_show_original">Gốc</string>
+    <string name="content_translation_failed">Dịch thất bại: %1$s</string>
+    <string name="content_translation_no_network">Không có kết nối mạng</string>
 </resources>

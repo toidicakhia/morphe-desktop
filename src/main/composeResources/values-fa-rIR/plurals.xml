@@ -4,9 +4,13 @@
         <item quantity="one">%1$d منبع پچ بارگذاری نشد. از منابعی که با موفقیت بارگذاری شدند استفاده می‌شود</item>
         <item quantity="other">%1$d منبع پچ بارگذاری نشد. از منابعی که با موفقیت بارگذاری شدند استفاده می‌شود</item>
     </plurals>
-    <plurals name="home_banner_update_available">
-        <item quantity="one">%1$d برنامهٔ پچ‌شده به‌روزرسانی دارد</item>
-        <item quantity="other">%1$d برنامهٔ پچ‌شده به‌روزرسانی دارد</item>
+    <plurals name="home_inspector_device_patched_count">
+        <item quantity="one">%1$d برنامه اصلاح‌شده نصب شده است</item>
+        <item quantity="other">%1$d برنامه اصلاح‌شده نصب شده است</item>
+    </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d منبع وصله مسدود شده غیرفعال شد. آن را در بخش Sources بررسی و حذف کنید</item>
+        <item quantity="other">%1$d منبع وصله مسدود شده غیرفعال شدند. آن‌ها را در بخش Sources بررسی و حذف کنید</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">%1$d خط در %2$s ذخیره شد</item>
@@ -15,6 +19,10 @@
     <plurals name="count_sources">
         <item quantity="one">%1$d منبع</item>
         <item quantity="other">%1$d منبع</item>
+    </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d منبع اضافه شد</item>
+        <item quantity="other">%1$d منبع اضافه شد</item>
     </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d کتابخانه</item>
@@ -55,6 +63,18 @@
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d تغییر</item>
         <item quantity="other">%1$d تغییر</item>
+    </plurals>
+    <plurals name="home_seconds_ago">
+        <item quantity="one">%1$d ثانیه پیش</item>
+        <item quantity="other">%1$d ثانیه پیش</item>
+    </plurals>
+    <plurals name="home_minutes_ago">
+        <item quantity="one">%1$d دقیقه پیش</item>
+        <item quantity="other">%1$d دقیقه پیش</item>
+    </plurals>
+    <plurals name="home_hours_ago">
+        <item quantity="one">%1$d ساعت پیش</item>
+        <item quantity="other">%1$d ساعت پیش</item>
     </plurals>
     <plurals name="changelog_days_ago">
         <item quantity="one">%1$d روز پیش</item>
@@ -133,5 +153,49 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s کامیت</item>
         <item quantity="other">+%1$s کامیت</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">نمایش %1$d برنامهٔ پنهان</item>
+        <item quantity="other">نمایش %1$d برنامهٔ پنهان</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d برنامه پنهان شد</item>
+        <item quantity="other">%1$d برنامه پنهان شد</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d برنامه از حالت پنهان خارج شد</item>
+        <item quantity="other">%1$d برنامه از حالت پنهان خارج شد</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d برنامهٔ پنهان به لیست برنامه‌های شما باز می‌گردد</item>
+        <item quantity="other">تمام %1$d برنامه پنهان شده به لیست برنامه‌های شما باز می‌گردند</item>
+    </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d برنامه پچ شد</item>
+        <item quantity="other">%1$d برنامه پچ شدند</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">پچ کردن برای %1$d برنامه ناموفق بود</item>
+        <item quantity="other">پچ کردن برای %1$d برنامه ناموفق بود</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d برنامه نصب شد</item>
+        <item quantity="other">%1$d برنامه نصب شد</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">نصب %1$d برنامه ناموفق بود</item>
+        <item quantity="other">نصب %1$d برنامه ناموفق بود</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%1$d از %2$d برنامه نصب شد</item>
+        <item quantity="other">%1$d از %2$d برنامه نصب شد</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s روی %2$d از %3$d دستگاه نصب شد</item>
+        <item quantity="other">%1$s روی %2$d از %3$d دستگاه نصب شد</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s روی %2$d از %3$d دستگاه متصل شد</item>
+        <item quantity="other">%1$s روی %2$d از %3$d دستگاه متصل شد</item>
     </plurals>
 </resources>

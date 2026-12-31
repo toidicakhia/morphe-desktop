@@ -52,11 +52,9 @@ import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import app.morphe.gui.data.model.MotionPreference
 import app.morphe.gui.data.repository.LanguageRepository
-import app.morphe.gui.ui.components.AppCard
+import app.morphe.gui.data.translation.AUTOMATIC_TRANSLATION
+import app.morphe.gui.ui.components.GlobalCardFillSelector
 import app.morphe.gui.ui.components.LocalCardFills
-import app.morphe.gui.ui.components.MorpheButton
-import app.morphe.gui.ui.components.MorpheButtonSize
-import app.morphe.gui.ui.components.MorpheButtonVariant
 import app.morphe.gui.ui.components.MorpheColorPickerCard
 import app.morphe.gui.ui.components.MorpheDropdownItem
 import app.morphe.gui.ui.components.MorpheSegment
@@ -70,11 +68,13 @@ import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.THEME_PRESET_COLORS
 import app.morphe.gui.ui.theme.ThemePreference
 import app.morphe.gui.ui.theme.ThemeStyle
+import app.morphe.gui.ui.theme.backgroundOver
 import app.morphe.gui.ui.theme.backgrounds.BackgroundType
+import app.morphe.gui.ui.theme.backgrounds.RandomBackgroundInterval
 import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.util.SystemMotion
+import app.morphe.gui.util.currentLocale
 import app.morphe.morphe_desktop.generated.resources.*
-import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 
@@ -89,6 +89,7 @@ private val PickerOffset = 46.dp
 internal fun AppearanceSettings(
     settings: SettingsStateHolder,
     onOpenLanguage: () -> Unit,
+    onOpenTranslationLanguage: () -> Unit,
     languageRepository: LanguageRepository = koinInject(),
 ) {
     (val current, val style) = settings.themeState
@@ -100,6 +101,16 @@ internal fun AppearanceSettings(
     } else {
         displayName
     }
+    val automaticLabel = stringResource(Res.string.automatic)
+    val automaticDescription = stringResource(Res.string.settings_appearance_translation_language_automatic_description)
+    (val translationCode = code, val translationDisplayName = displayName, val translationFlag = flag) =
+        remember(settings.translationLanguage, settings.language, automaticLabel) {
+            languageRepository.getTranslationLanguageByCode(
+                code = settings.translationLanguage,
+                appLanguageCode = settings.language,
+                automaticLabel = automaticLabel,
+            )
+        }
 
     SettingsSection(id = SettingsSectionId.LANGUAGE) {
         SettingsGroup {
@@ -113,6 +124,38 @@ internal fun AppearanceSettings(
                 trailing = {
                     Text(
                         text = languageName,
+                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                    Icon(
+                        imageVector = MorpheIcons.KeyboardArrowRight,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(18.dp).autoMirrored(),
+                    )
+                },
+            )
+            actionItem(
+                key = "translation_language",
+                title = stringResource(Res.string.settings_appearance_translation_language),
+                description = automaticDescription,
+                keywords = listOf("translate", "translation", "changelog", "patches", translationDisplayName),
+                onClick = onOpenTranslationLanguage,
+                leading = {
+                    if (translationCode == AUTOMATIC_TRANSLATION) {
+                        Icon(
+                            imageVector = MorpheIcons.Language,
+                            contentDescription = null,
+                            tint = MorpheTheme.colors.primary,
+                            modifier = Modifier.size(18.dp),
+                        )
+                    } else {
+                        Text(text = translationFlag, fontSize = 18.sp)
+                    }
+                },
+                trailing = {
+                    Text(
+                        text = translationDisplayName,
                         style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
                         color = MaterialTheme.colorScheme.onSurface,
                     )
@@ -199,16 +242,55 @@ internal fun AppearanceSettings(
                 defaultChecked = true,
                 onCheckedChange = settings::setOutlines,
             )
+            val resolvedRandom = settings.resolvedRandomBackground
+            val shownBackground = settings.seasonalEvent.backgroundOver(settings.backgroundType, settings.seasonalThemes)
+            val activeSeasonalOverride = settings.seasonalEvent?.takeIf { shownBackground != settings.backgroundType }
             dropdownItem(
                 key = "background",
                 title = stringResource(Res.string.settings_appearance_background_animation),
-                description = stringResource(Res.string.settings_appearance_background_animation_description),
+                description = if (settings.backgroundType == BackgroundType.RANDOM && resolvedRandom != null) {
+                    stringResource(Res.string.settings_background_random_active, resolvedRandom.label())
+                } else {
+                    stringResource(Res.string.settings_appearance_background_animation_description)
+                },
                 changed = settings.backgroundType != BackgroundType.CIRCLES,
                 onReset = { settings.setBackgroundType(BackgroundType.CIRCLES) },
                 selectedLabel = settings.backgroundType.label(),
                 selectedIcon = settings.backgroundType.icon,
                 maxHeight = 340.dp,
-                items = BackgroundType.entries.map { type ->
+                detail = activeSeasonalOverride?.let { event ->
+                    {
+                        val noticeShape = MorpheTheme.shapes.small
+                        val primary = MorpheTheme.colors.primary
+                        Row(
+                            modifier = Modifier
+                                .padding(top = 8.dp)
+                                .clip(noticeShape)
+                                .background(primary.copy(alpha = 0.10f))
+                                .outlineBorder(primary.copy(alpha = 0.28f), noticeShape)
+                                .padding(horizontal = 10.dp, vertical = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Icon(
+                                imageVector = MorpheIcons.Celebration,
+                                contentDescription = null,
+                                tint = primary,
+                                modifier = Modifier.size(14.dp),
+                            )
+                            Text(
+                                text = stringResource(
+                                    Res.string.settings_appearance_seasonal_background_notice,
+                                    event.background.label(),
+                                    event.formatEndDate(locale = currentLocale()),
+                                ),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                        }
+                    }
+                },
+                items = BackgroundType.PICKABLE.map { type ->
                     MorpheDropdownItem(
                         label = type.label(),
                         icon = type.icon,
@@ -216,6 +298,22 @@ internal fun AppearanceSettings(
                         onClick = { settings.setBackgroundType(type) },
                     )
                 },
+            )
+            choiceItem(
+                key = "background_random_interval",
+                visible = settings.backgroundType == BackgroundType.RANDOM,
+                child = true,
+                title = stringResource(Res.string.settings_background_random_interval_title),
+                description = when (settings.randomBackgroundInterval) {
+                    RandomBackgroundInterval.ON_LAUNCH -> stringResource(Res.string.settings_background_random_interval_desc_launch)
+                    RandomBackgroundInterval.DAILY -> stringResource(Res.string.settings_background_random_interval_desc_daily)
+                    RandomBackgroundInterval.EVERY_3_DAYS -> stringResource(Res.string.settings_background_random_interval_desc_3days)
+                },
+                keywords = listOf("random", "rotate", "rotation", "interval", "shuffle"),
+                segments = RandomBackgroundInterval.entries.map { MorpheSegment(it, it.label()) },
+                selected = settings.randomBackgroundInterval,
+                default = RandomBackgroundInterval.DEFAULT,
+                onSelect = settings::setRandomBackgroundInterval,
             )
             toggleItem(
                 key = "parallax",
@@ -227,6 +325,15 @@ internal fun AppearanceSettings(
                 checked = settings.enableParallax,
                 defaultChecked = true,
                 onCheckedChange = settings::setEnableParallax,
+            )
+            toggleItem(
+                key = "seasonal_themes",
+                title = stringResource(Res.string.settings_appearance_seasonal_themes),
+                description = stringResource(Res.string.settings_appearance_seasonal_themes_description),
+                keywords = listOf("holiday", "festive", "christmas", "snow", "halloween", "new year", "fireworks"),
+                checked = settings.seasonalThemes,
+                defaultChecked = true,
+                onCheckedChange = settings::setSeasonalThemes,
             )
         }
     }
@@ -260,36 +367,24 @@ internal fun AppearanceSettings(
         }
     }
 
-    (val globalFill, val fills, val requestEditGlobal, val onClearAll) = LocalCardFills.current
+    (val globalFill, val fills, val onGlobalChange, val onClearAll) = LocalCardFills.current
     SettingsSection(id = SettingsSectionId.APP_CARDS) {
         SettingsGroup {
-            actionItem(
+            blockItem(
                 key = "card_fill",
                 visible = style != ThemeStyle.MONOCHROME,
                 title = stringResource(Res.string.settings_app_cards_color_all),
-                description = if (fills.isNotEmpty()) {
-                    pluralStringResource(Res.plurals.settings_app_cards_override_count, fills.size, fills.size)
-                } else {
-                    stringResource(Res.string.settings_app_cards_color_all_desc)
-                },
-                keywords = listOf("card", "fill", "gradient", "color"),
-                changed = globalFill != null || fills.isNotEmpty(),
-                onReset = onClearAll,
-                trailing = {
-                    AppCard(
-                        modifier = Modifier.width(72.dp).height(MorpheTheme.dimens.chipHeight),
-                        cornerRadius = MorpheTheme.shapes.smallDp,
-                        fill = globalFill,
-                        interactive = false,
-                    ) {}
-                    MorpheButton(
-                        label = stringResource(Res.string.customize),
-                        variant = MorpheButtonVariant.OUTLINED,
-                        size = MorpheButtonSize.COMPACT,
-                        onClick = requestEditGlobal,
-                    )
-                },
-            )
+                keywords = listOf("card", "fill", "gradient", "solid", "accent", "color", "preview"),
+                changed = globalFill != null,
+                onReset = { onGlobalChange(null) },
+            ) {
+                GlobalCardFillSelector(
+                    globalFill = globalFill,
+                    overrideCount = fills.size,
+                    onGlobalChange = onGlobalChange,
+                    onClearOverrides = onClearAll,
+                )
+            }
             toggleItem(
                 key = "more_apps",
                 title = stringResource(Res.string.settings_appearance_more_apps_card),
@@ -298,6 +393,15 @@ internal fun AppearanceSettings(
                 checked = settings.showMoreAppsCard,
                 defaultChecked = true,
                 onCheckedChange = settings::setShowMoreAppsCard,
+            )
+            toggleItem(
+                key = "greeting_phrases",
+                title = stringResource(Res.string.settings_appearance_greeting_phrases),
+                description = stringResource(Res.string.settings_appearance_greeting_phrases_subtitle),
+                keywords = listOf("greeting", "message", "welcome", "home"),
+                checked = settings.showGreetingPhrases,
+                defaultChecked = true,
+                onCheckedChange = settings::setShowGreetingPhrases,
             )
         }
     }
@@ -535,5 +639,15 @@ internal fun BackgroundType.label(): String = when (this) {
     BackgroundType.PARTICLES -> stringResource(Res.string.settings_background_particles)
     BackgroundType.LAVA -> stringResource(Res.string.settings_background_lava)
     BackgroundType.MATRIX -> stringResource(Res.string.settings_background_matrix)
+    BackgroundType.HALLOWEEN -> stringResource(Res.string.settings_background_halloween)
+    BackgroundType.FIREWORKS -> stringResource(Res.string.settings_background_fireworks)
     BackgroundType.NONE -> stringResource(Res.string.none)
+    BackgroundType.RANDOM -> stringResource(Res.string.settings_background_random)
+}
+
+@Composable
+private fun RandomBackgroundInterval.label(): String = when (this) {
+    RandomBackgroundInterval.ON_LAUNCH -> stringResource(Res.string.settings_background_random_interval_launch)
+    RandomBackgroundInterval.DAILY -> stringResource(Res.string.settings_background_random_interval_daily)
+    RandomBackgroundInterval.EVERY_3_DAYS -> stringResource(Res.string.settings_background_random_interval_3days)
 }

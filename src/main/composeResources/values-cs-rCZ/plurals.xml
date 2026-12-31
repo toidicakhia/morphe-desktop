@@ -6,11 +6,17 @@
         <item quantity="many">%1$d zdrojů záplat se nepodařilo načíst. Používám ty, které se načetly úspěšně</item>
         <item quantity="other">%1$d zdrojů záplat se nepodařilo načíst. Používám ty, které se načetly úspěšně</item>
     </plurals>
-    <plurals name="home_banner_update_available">
-        <item quantity="one">%1$d záplatovaná aplikace má k dispozici aktualizaci</item>
-        <item quantity="few">%1$d záplatované aplikace mají k dispozici aktualizace</item>
-        <item quantity="many">%1$d záplatovaných aplikací má k dispozici aktualizace</item>
-        <item quantity="other">%1$d záplatovaných aplikací má k dispozici aktualizace</item>
+    <plurals name="home_inspector_device_patched_count">
+        <item quantity="one">Instalována %1$d upravená aplikace</item>
+        <item quantity="few">Instalováno %1$d upravených aplikací</item>
+        <item quantity="many">Instalováno %1$d upravených aplikací</item>
+        <item quantity="other">Instalováno %1$d upravených aplikací</item>
+    </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d zablokovaný zdroj záplat byl deaktivován. Zkontrolujte jej a odstraňte v sekci Zdroje</item>
+        <item quantity="few">%1$d zablokovaných zdrojů záplat bylo deaktivováno. Zkontrolujte je a odstraňte v sekci Zdroje</item>
+        <item quantity="many">%1$d zablokovaných zdrojů záplat bylo deaktivováno. Zkontrolujte je a odstraňte v sekci Zdroje</item>
+        <item quantity="other">%1$d zablokovaných zdrojů záplat bylo deaktivováno. Zkontrolujte je a odstraňte v sekci Zdroje</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">Uložen %1$d řádek do %2$s</item>
@@ -23,6 +29,12 @@
         <item quantity="few">%1$d zdroje</item>
         <item quantity="many">%1$d zdrojů</item>
         <item quantity="other">%1$d zdrojů</item>
+    </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">Přidán %1$d zdroj</item>
+        <item quantity="few">Přidáno %1$d zdrojů</item>
+        <item quantity="many">Přidáno %1$d zdrojů</item>
+        <item quantity="other">Přidáno %1$d zdrojů</item>
     </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d knihovna</item>
@@ -83,6 +95,24 @@
         <item quantity="few">%1$d změny</item>
         <item quantity="many">%1$d změn</item>
         <item quantity="other">%1$d změny</item>
+    </plurals>
+    <plurals name="home_seconds_ago">
+        <item quantity="one">před %1$d sekundou</item>
+        <item quantity="few">před %1$d sekundami</item>
+        <item quantity="many">před %1$d sekundami</item>
+        <item quantity="other">před %1$d sekundami</item>
+    </plurals>
+    <plurals name="home_minutes_ago">
+        <item quantity="one">před %1$d minutou</item>
+        <item quantity="few">před %1$d minutami</item>
+        <item quantity="many">před %1$d minutami</item>
+        <item quantity="other">před %1$d minutami</item>
+    </plurals>
+    <plurals name="home_hours_ago">
+        <item quantity="one">před %1$d hodinou</item>
+        <item quantity="few">před %1$d hodinami</item>
+        <item quantity="many">před %1$d hodinami</item>
+        <item quantity="other">před %1$d hodinami</item>
     </plurals>
     <plurals name="changelog_days_ago">
         <item quantity="one">před %1$d dnem</item>
@@ -199,5 +229,71 @@
         <item quantity="few">+%1$s commitů</item>
         <item quantity="many">+%1$s commitů</item>
         <item quantity="other">+%1$s commitů</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Zobrazit %1$d skrytý aplikaci</item>
+        <item quantity="few">Zobrazit %1$d skrytých aplikací</item>
+        <item quantity="many">Zobrazit %1$d skrytých aplikací</item>
+        <item quantity="other">Zobrazit %1$d skrytých aplikací</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d aplikace byla skryta</item>
+        <item quantity="few">%1$d aplikací bylo skryto</item>
+        <item quantity="many">%1$d aplikací bylo skryto</item>
+        <item quantity="other">%1$d aplikací skryto</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d aplikace zobrazeno</item>
+        <item quantity="few">%1$d aplikací zobrazeno</item>
+        <item quantity="many">%1$d aplikací zobrazeno</item>
+        <item quantity="other">%1$d aplikací zobrazeno</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d skrytá aplikace se vrátí do seznamu aplikací</item>
+        <item quantity="few">Všech %1$d skrytých aplikací se vrátí do seznamu aplikací</item>
+        <item quantity="many">Všech %1$d skrytých aplikací se vrátí do seznamu aplikací</item>
+        <item quantity="other">Všech %1$d skrytých aplikací se vrátí do seznamu aplikací</item>
+    </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d aplikace opravena</item>
+        <item quantity="few">%1$d aplikace opraveny</item>
+        <item quantity="many">%1$d aplikací opraveno</item>
+        <item quantity="other">%1$d aplikací opraveno</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Oprava se nezdařila pro %1$d aplikaci</item>
+        <item quantity="few">Oprava se nezdařila pro %1$d aplikace</item>
+        <item quantity="many">Patchování %1$d aplik se nezdařilo</item>
+        <item quantity="other">Patchování %1$d aplik se nezdařilo</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d aplikace byla instalována</item>
+        <item quantity="few">%1$d aplik bylo instalováno</item>
+        <item quantity="many">%1$d aplik bylo instalováno</item>
+        <item quantity="other">%1$d aplik bylo instalováno</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">Nepodařilo se instalovat %1$d aplikaci</item>
+        <item quantity="few">Nepodařilo se instalovat %1$d aplik</item>
+        <item quantity="many">Nepodařilo se instalovat %1$d aplik</item>
+        <item quantity="other">Nepodařilo se nainstalovat %1$d aplikací</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">Nainstalována %1$d z %2$d aplikací</item>
+        <item quantity="few">Nainstalováno %1$d z %2$d aplikací</item>
+        <item quantity="many">Nainstalováno %1$d z %2$d aplikací</item>
+        <item quantity="other">Nainstalováno %1$d z %2$d aplikací</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s nainstalováno na %2$d z %3$d zařízení</item>
+        <item quantity="few">%1$s nainstalováno na %2$d z %3$d zařízení</item>
+        <item quantity="many">%1$s nainstalováno na %2$d z %3$d zařízení</item>
+        <item quantity="other">%1$s nainstalováno na %2$d z %3$d zařízení</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s připojeno k %2$d z %3$d zařízení</item>
+        <item quantity="few">%1$s připojeno k %2$d z %3$d zařízení</item>
+        <item quantity="many">%1$s připojeno k %2$d z %3$d zařízení</item>
+        <item quantity="other">%1$s připojeno k %2$d z %3$d zařízení</item>
     </plurals>
 </resources>

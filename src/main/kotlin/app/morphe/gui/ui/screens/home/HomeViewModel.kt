@@ -47,6 +47,7 @@ import app.morphe.gui.data.repository.ChangelogRepository
 import app.morphe.gui.data.repository.ConfigRepository
 import app.morphe.gui.data.repository.PatchSourceManager
 import app.morphe.gui.data.repository.UpdateCheckRepository
+import app.morphe.gui.helpers.ApkDownloadCoordinator
 import app.morphe.gui.ui.components.SourceUpdateBannerState
 import app.morphe.gui.ui.components.SourceUpdateStatus
 import app.morphe.gui.ui.screens.home.components.AppListFilter
@@ -55,6 +56,7 @@ import app.morphe.gui.ui.screens.patches.architecturesToKeep
 import app.morphe.gui.ui.screens.patches.computeStripLibsStatus
 import app.morphe.gui.util.AppNotifier
 import app.morphe.gui.util.ChangelogParser
+import app.morphe.gui.util.ChangelogSubject
 import app.morphe.gui.util.ChecksumStatus
 import app.morphe.gui.util.DeviceMonitor
 import app.morphe.gui.util.EnabledSourcesLoader
@@ -66,6 +68,7 @@ import app.morphe.gui.util.getUserMessage
 import app.morphe.gui.util.humanizePatchLoadError
 import app.morphe.gui.util.logIfFailed
 import app.morphe.gui.util.patchSourceHeaders
+import app.morphe.gui.util.withFailuresOf
 import app.morphe.morphe_desktop.generated.resources.*
 import app.morphe.patcher.patch.FormFactor
 import java.io.File
@@ -100,6 +103,7 @@ class HomeViewModel(
     private val engineConfigRepository: EngineConfigRepository = EngineConfigRepository.shared,
     private val keystoreService: KeystoreService = KeystoreService.shared,
     private val batchPatchCoordinator: BatchPatchCoordinator,
+    private val apkDownloads: ApkDownloadCoordinator,
 ) : ViewModel() {
 
     private var patchRepository: PatchRepository = patchSourceManager.getActiveRepositorySync()
@@ -181,30 +185,32 @@ class HomeViewModel(
             cachedSourcesResult?.resolved?.filter { it.patchFile != null }
         }
         val allSources = patchSourceManager.allSources.value
-        val sourcesSnapshot = if (!resolvedSources.isNullOrEmpty()) {
-            resolvedSources.map { (val source, val patchFile, val resolvedVersion) ->
-                val resolvedName = PatchSourceNaming.resolveSourceName(
-                    file = patchFile,
-                    candidateName = source.name,
-                    sources = allSources
-                )
-                PatchedAppRecord.PatchedSourceSnapshot(
-                    sourceId = source.id,
-                    sourceName = resolvedName,
-                    version = resolvedVersion
-                        ?: patchFile?.name?.let { ApkOutputNaming.extractPatchesVersion(it) }
-                        ?: "unknown",
-                )
-            }
-        } else {
-            patchFiles.map { f ->
-                val resolvedName = PatchSourceNaming.resolveSourceName(file = f, sources = allSources)
-                val matchingSource = allSources.firstOrNull { it.name.equals(resolvedName, ignoreCase = true) }
-                PatchedAppRecord.PatchedSourceSnapshot(
-                    sourceId = matchingSource?.id ?: resolvedName,
-                    sourceName = resolvedName,
-                    version = ApkOutputNaming.extractPatchesVersion(f.name) ?: "unknown",
-                )
+        val sourcesSnapshot = withContext(Dispatchers.IO) {
+            if (!resolvedSources.isNullOrEmpty()) {
+                resolvedSources.map { (val source, val patchFile, val resolvedVersion) ->
+                    val resolvedName = PatchSourceNaming.resolveSourceName(
+                        file = patchFile,
+                        candidateName = source.name,
+                        sources = allSources
+                    )
+                    PatchedAppRecord.PatchedSourceSnapshot(
+                        sourceId = source.id,
+                        sourceName = resolvedName,
+                        version = resolvedVersion
+                            ?: patchFile?.name?.let { ApkOutputNaming.extractPatchesVersion(it) }
+                            ?: "unknown",
+                    )
+                }
+            } else {
+                patchFiles.map { f ->
+                    val resolvedName = PatchSourceNaming.resolveSourceName(file = f, sources = allSources)
+                    val matchingSource = allSources.firstOrNull { it.name.equals(resolvedName, ignoreCase = true) }
+                    PatchedAppRecord.PatchedSourceSnapshot(
+                        sourceId = matchingSource?.id ?: resolvedName,
+                        sourceName = resolvedName,
+                        version = ApkOutputNaming.extractPatchesVersion(f.name) ?: "unknown",
+                    )
+                }
             }
         }
 
@@ -260,7 +266,7 @@ class HomeViewModel(
         )
     }
 
-    /** Creates a [PatchEngine.Config] for simple repatching from a prior [PatchedAppRecord]. */
+    /** Builds a simple-mode repatch [PatchEngine.Config] using the source's default patches rather than the record's prior selection. */
     suspend fun createSimpleRepatchConfig(
         record: PatchedAppRecord,
         apkPath: String,
@@ -274,58 +280,52 @@ class HomeViewModel(
         val outputBaseDir = engineConfigData.resolvedDefaultOutputDirectory()
             ?: OriginalApkStore.shared.outputBaseFor(inputFile)
 
-        val isDifferentSource = chosenSourceName != null &&
-            record.sourcesSnapshot.none { it.sourceName.equals(chosenSourceName, ignoreCase = true) }
-
         val allSources = patchSourceManager.allSources.value
-        val sourcesSnapshot = patchFiles.map { f ->
-            val resolvedName = PatchSourceNaming.resolveSourceName(
-                file = f,
-                candidateName = chosenSourceName,
-                sources = allSources
-            )
-            val matchingSrc = allSources.firstOrNull { it.name.equals(resolvedName, ignoreCase = true) }
-            val matching = record.sourcesSnapshot.firstOrNull {
-                PatchSourceNaming.sanitize(it.sourceName, allSources).equals(resolvedName, ignoreCase = true)
-            }
-            PatchedAppRecord.PatchedSourceSnapshot(
-                sourceId = matching?.sourceId ?: matchingSrc?.id ?: resolvedName,
-                sourceName = resolvedName,
-                version = ApkOutputNaming.extractPatchesVersion(f.name) ?: matching?.version ?: "unknown",
-            )
-        }.ifEmpty {
-            record.sourcesSnapshot.map {
-                it.copy(sourceName = PatchSourceNaming.sanitize(it.sourceName, allSources))
-            }
-        }
-
-        val enabledPatches = if (!isDifferentSource && record.patchSelectionByBundle.isNotEmpty()) {
-            record.patchSelectionByBundle.values.flatten().toSet()
-        } else {
-            val allSources = patchSourceManager.allSources.value
-            val targetSourceId = chosenSourceName?.let { name ->
-                allSources.firstOrNull { it.name.equals(name, ignoreCase = true) }?.id
-            }
-            val patchesBySource = cachedSourcesResult?.patchesBySource
-            val candidateSources = when {
-                patchesBySource == null -> listOf(cachedPatches)
-                targetSourceId != null ->
-                    listOfNotNull(patchesBySource[targetSourceId]).ifEmpty { patchesBySource.values }
-                else -> patchesBySource.values
-            }
-            val buildPatches = withContext(Dispatchers.IO) {
-                candidateSources.forBuildIn(record.packageName, inputFile).flatten()
-            }
-            val compatibleWithVersion = buildPatches.filter { patch ->
-                patch.isCompatibleWith(record.packageName, record.apkVersion) && patch.isEnabled
-            }
-            val resolvedPatches = compatibleWithVersion.ifEmpty {
-                buildPatches.filter { patch ->
-                    (patch.isUniversal || patch.isCompatibleWith(record.packageName)) && patch.isEnabled
+        val sourcesSnapshot = withContext(Dispatchers.IO) {
+            patchFiles.map { f ->
+                val resolvedName = PatchSourceNaming.resolveSourceName(
+                    file = f,
+                    candidateName = chosenSourceName,
+                    sources = allSources
+                )
+                val matchingSrc = allSources.firstOrNull { it.name.equals(resolvedName, ignoreCase = true) }
+                val matching = record.sourcesSnapshot.firstOrNull {
+                    PatchSourceNaming.sanitize(it.sourceName, allSources).equals(resolvedName, ignoreCase = true)
+                }
+                PatchedAppRecord.PatchedSourceSnapshot(
+                    sourceId = matching?.sourceId ?: matchingSrc?.id ?: resolvedName,
+                    sourceName = resolvedName,
+                    version = ApkOutputNaming.extractPatchesVersion(f.name) ?: matching?.version ?: "unknown",
+                )
+            }.ifEmpty {
+                record.sourcesSnapshot.map {
+                    it.copy(sourceName = PatchSourceNaming.sanitize(it.sourceName, allSources))
                 }
             }
-            resolvedPatches.map { it.name }.toSet()
         }
+
+        val targetSourceId = chosenSourceName?.let { name ->
+            allSources.firstOrNull { it.name.equals(name, ignoreCase = true) }?.id
+        }
+        val patchesBySource = cachedSourcesResult?.patchesBySource
+        val candidateSources = when {
+            patchesBySource == null -> listOf(cachedPatches)
+            targetSourceId != null ->
+                listOfNotNull(patchesBySource[targetSourceId]).ifEmpty { patchesBySource.values }
+            else -> patchesBySource.values
+        }
+        val buildPatches = withContext(Dispatchers.IO) {
+            candidateSources.forBuildIn(record.packageName, inputFile).flatten()
+        }
+        val compatibleWithVersion = buildPatches.filter { patch ->
+            patch.isCompatibleWith(record.packageName, record.apkVersion) && patch.isEnabled
+        }
+        val resolvedPatches = compatibleWithVersion.ifEmpty {
+            buildPatches.filter { patch ->
+                (patch.isUniversal || patch.isCompatibleWith(record.packageName)) && patch.isEnabled
+            }
+        }
+        val defaultPatches = resolvedPatches.map { it.name }.toSet()
 
         return PatchEngine.Config(
             inputApk = inputFile,
@@ -333,9 +333,8 @@ class HomeViewModel(
             outputNameFormat = engineConfigData.outputNameFormat(),
             namingPatchesFile = primaryPatchFile,
             patchFiles = patchFiles,
-            enabledPatches = enabledPatches,
+            enabledPatches = defaultPatches,
             disabledPatches = emptySet(),
-            flatPatchOptions = if (isDifferentSource) emptyMap() else record.patchOptionValues,
             exclusiveMode = false,
             forceCompatibility = true,
             architecturesToKeep = computeStripLibsStatus(apkArchitectures, engineConfigData.keepArchitectures)
@@ -388,15 +387,12 @@ class HomeViewModel(
         }
     }
 
-    /** Dismisses the failed sources banner for the current failure set. */
-    fun dismissSourcesFailedBanner() {
-        sourcesFailedBannerDismissed = true
-        _uiState.value = _uiState.value.copy(showSourcesFailedBanner = false)
-    }
-
-    /** Dismisses the source update progress/completion banner. */
+    /** Dismisses the source update progress, completion, or partial-failure banner. */
     fun dismissSourceUpdateBanner() {
         sourceUpdateDismissJob?.cancel()
+        if (_uiState.value.sourceUpdateBanner.status == SourceUpdateStatus.PartialFailure) {
+            sourcesFailedBannerDismissed = true
+        }
         _uiState.update {
             it.copy(sourceUpdateBanner = it.sourceUpdateBanner.copy(visible = false))
         }
@@ -468,9 +464,55 @@ class HomeViewModel(
     }
 
     fun pinAppListFilter(filter: AppListFilter) {
-        if (_uiState.value.pinnedAppListFilter == filter) return
+        if (filter == AppListFilter.HIDDEN || _uiState.value.pinnedAppListFilter == filter) return
         _uiState.value = _uiState.value.copy(pinnedAppListFilter = filter)
         viewModelScope.launch { configRepository.setHomeAppListFilter(filter.name) }
+    }
+
+    /** Hides [packageNames] globally from the home apps catalog. */
+    fun hidePackages(packageNames: Collection<String>) {
+        val clean = packageNames.filter { it.isNotBlank() }.toSet()
+        if (clean.isEmpty()) return
+        _uiState.update { it.copy(hiddenPackages = it.hiddenPackages + clean) }
+        viewModelScope.launch { configRepository.hidePackages(clean) }
+    }
+
+    /** Restores [packageNames] to the home apps catalog. */
+    fun unhidePackages(packageNames: Collection<String>) {
+        val clean = packageNames.filter { it.isNotBlank() }.toSet()
+        if (clean.isEmpty()) return
+        _uiState.update { state ->
+            val updated = state.hiddenPackages - clean
+            val catalogPackages = buildSet {
+                state.supportedApps.forEach { add(it.packageName) }
+                state.patchedRecords.forEach { add(it.packageName) }
+            }
+            val anyCatalogHidden = updated.any { it in catalogPackages }
+            val nextFilter = if (state.appListFilter == AppListFilter.HIDDEN && !anyCatalogHidden) {
+                AppListFilter.ALL
+            } else {
+                state.appListFilter
+            }
+            state.copy(hiddenPackages = updated, appListFilter = nextFilter)
+        }
+        viewModelScope.launch { configRepository.unhidePackages(clean) }
+    }
+
+    /** Restores all globally hidden apps to the home apps catalog. */
+    fun unhideAllPackages() {
+        if (_uiState.value.hiddenPackages.isEmpty()) return
+        _uiState.update { state ->
+            val nextFilter = if (state.appListFilter == AppListFilter.HIDDEN) AppListFilter.ALL else state.appListFilter
+            state.copy(hiddenPackages = emptySet(), appListFilter = nextFilter)
+        }
+        viewModelScope.launch { configRepository.unhideAllPackages() }
+    }
+
+    /** Toggles grouping the home apps grid by primary patch source and persists the preference. */
+    fun setGroupBySource(enabled: Boolean) {
+        if (_uiState.value.groupBySource == enabled) return
+        _uiState.value = _uiState.value.copy(groupBySource = enabled)
+        viewModelScope.launch { configRepository.setHomeGroupBySource(enabled) }
     }
 
     /** Remembers the preferred patch source for a package in Simple mode. */
@@ -512,7 +554,8 @@ class HomeViewModel(
         loadJob?.cancel()
         sourceUpdateDismissJob?.cancel()
         loadJob = viewModelScope.launch {
-            _uiState.update { it.copy(isLoadingPatches = true, patchLoadError = null, showSourcesFailedBanner = false) }
+            // Replaces the last load's sources, or their cards would show as reloading until the new ones are known.
+            _uiState.update { it.copy(isLoadingPatches = true, reloadingSourceIds = forceSourceIds, patchLoadError = null) }
 
             try {
                 val enabled = patchSourceManager.getEnabledRepositories()
@@ -552,11 +595,25 @@ class HomeViewModel(
                     )
                 }
                 val snapshotKeys = resolveKeys.mapValues { it.value.toString() }
-                // Nothing is shown yet, so show what the sources loaded last time while they refresh.
-                if (!forceRefresh && cachedSourcesResult == null) {
-                    withContext(Dispatchers.IO) { SourceSnapshots.read(enabled, snapshotKeys) }
-                        ?.let { showSnapshot(it) }
-                }
+                withContext(Dispatchers.IO) { SourceSnapshots.read(enabled, snapshotKeys) }
+                    .takeIf { it.unionPatches.isNotEmpty() }
+                    ?.let {
+                        val refreshed = if (forceRefresh) resolveKeys.keys else forceSourceIds
+                        // Failed sources have no snapshot; preserve their prior errors unless refreshed or reconfigured.
+                        val unchanged = enabled.filter { [source, _] ->
+                            source.id !in refreshed && source.id !in it.patchesBySource &&
+                                lastResolveKeys[source.id] == resolveKeys[source.id]
+                        }
+                        val shown = it.withFailuresOf(cachedSourcesResult, unchanged)
+                        showSnapshot(
+                            shown,
+                            reloadingIds = buildSet {
+                                addAll(resolveKeys.keys)
+                                removeAll(shown.resolved.map { (val source) -> source.id }.toSet())
+                                addAll(refreshed)
+                            },
+                        )
+                    }
                 val result = EnabledSourcesLoader.loadAll(
                     enabled = enabled,
                     prefsBySource = prefs,
@@ -682,19 +739,14 @@ class HomeViewModel(
                         patchesChannel = firstResolved?.channel,
                         patchSourceName = sourceName,
                         patchLoadError = null,
-                        showSourcesFailedBanner = failedSourceIds.isNotEmpty() && !sourcesFailedBannerDismissed,
-                        failedSourcesCount = failedSourceIds.size,
                         failedSourceIds = failedSourceIds,
-                        sourceUpdateBanner = if (showSuccessBanner) {
-                            SourceUpdateBannerState(
-                                visible = true,
-                                status = SourceUpdateStatus.Success,
-                                completed = enabled.size,
-                                total = enabled.size,
-                            )
-                        } else {
-                            state.sourceUpdateBanner.copy(visible = false)
-                        },
+                        sourceUpdateBanner = resolvedSourceUpdateBanner(
+                            current = state.sourceUpdateBanner,
+                            totalSources = enabled.size,
+                            failedCount = failedSourceIds.size,
+                            isOffline = isOffline,
+                            failureDismissed = sourcesFailedBannerDismissed,
+                        ),
                     )
                 }
                 if (showSuccessBanner) {
@@ -707,6 +759,7 @@ class HomeViewModel(
                     }
                 }
                 refreshDeviceInfo() // Refresh device layer after records load
+                refreshUpdateBadges()
                 reanalyzeSelectedApk()
                 eagerlyResolveLatestApps() // Update info against latest patch versions
             } catch (e: CancellationException) {
@@ -726,20 +779,20 @@ class HomeViewModel(
         }
     }
 
-    /** Shows a [SourceSnapshots] load, keeping the update banner up while the sources refresh. */
-    private suspend fun showSnapshot(snapshot: EnabledSourcesLoader.Result) {
+    /** Displays a cached [SourceSnapshots] result immediately while [reloadingIds] refresh in the background. */
+    private suspend fun showSnapshot(snapshot: EnabledSourcesLoader.Result, reloadingIds: Set<String>) {
         val first = snapshot.resolved.firstOrNull()
         cachedPatches = snapshot.unionPatches
         cachedPatchesFile = first?.patchFile
         cachedAllPatchFiles = snapshot.resolved.mapNotNull { it.patchFile }
         cachedSourcesResult = snapshot
-        patchSourceManager.updateLatestSnapshot(snapshot)
         (val supportedApps, val patchedStates, val patchedRecords, val updateInfoByPackage) = buildCatalog(snapshot.unionPatches)
         val sourceName = sourceLabel(snapshot)
         Logger.info("Showing ${supportedApps.size} supported apps from the last load while sources refresh")
         _uiState.update {
             it.copy(
                 isLoadingPatches = false,
+                reloadingSourceIds = reloadingIds,
                 supportedApps = supportedApps,
                 patchedStates = patchedStates,
                 patchedRecords = patchedRecords,
@@ -750,12 +803,13 @@ class HomeViewModel(
             )
         }
         refreshDeviceInfo()
+        refreshUpdateBadges()
     }
 
-    /** Supported apps of [patches] with each one's patched state and update info. */
+    /** Builds the app catalog and initial patched/update state without fetching changelogs. */
     private suspend fun buildCatalog(patches: List<PatchMetadata>): AppCatalogData = withContext(Dispatchers.IO) {
         val apps = SupportedAppCatalog.extractSupportedAppsFromMetadata(patches)
-        val states = computePatchedStates(apps)
+        val states = computePatchedStates(apps, readChangelogs = false)
         val records = sortedPatchedRecords()
         val updates = buildUpdateInfoMap(apps)
         AppCatalogData(apps, states, records, updates)
@@ -799,13 +853,11 @@ class HomeViewModel(
             try {
                 val enabled = patchSourceManager.getEnabledRepositories()
                 val result = EnabledSourcesLoader.loadAll(enabled, emptyMap(), engineConfigRepository.loadConfig().excludedMppPatterns)
-                val [apps, updateInfo] = withContext(Dispatchers.IO) {
-                    val a = SupportedAppCatalog.extractSupportedAppsFromMetadata(result.unionPatches)
-                    val u = buildUpdateInfoMap(a)
-                    a to u
+                val apps = withContext(Dispatchers.IO) {
+                    SupportedAppCatalog.extractSupportedAppsFromMetadata(result.unionPatches)
                 }
                 latestResolvedApps = apps
-                _uiState.value = _uiState.value.copy(updateInfoByPackage = updateInfo)
+                _uiState.value = _uiState.value.copy(updateInfoByPackage = buildUpdateInfoMap(apps))
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -898,19 +950,27 @@ class HomeViewModel(
     /** Refreshes patched state and device status from cache without reloading patches. */
     private fun refreshPatchedState() {
         viewModelScope.launch {
-            val [states, records, updates] = withContext(Dispatchers.IO) {
-                val st = computePatchedStates(_uiState.value.supportedApps)
-                val rec = sortedPatchedRecords()
-                val up = buildUpdateInfoMap(latestResolvedApps ?: _uiState.value.supportedApps)
-                Triple(st, rec, up)
-            }
-            _uiState.value = _uiState.value.copy(
-                patchedStates = states,
-                patchedRecords = records,
-                updateInfoByPackage = updates,
-            )
+            showPatchedState(readChangelogs = false)
             refreshDeviceInfo()
+            refreshUpdateBadges()
         }
+    }
+
+    private var updateBadgesJob: Job? = null
+
+    /** Recomputes update badges (fetching changelogs if needed) asynchronously so app display isn't blocked. */
+    private fun refreshUpdateBadges() {
+        updateBadgesJob?.cancel()
+        updateBadgesJob = viewModelScope.launch { showPatchedState(readChangelogs = true) }
+    }
+
+    private suspend fun showPatchedState(readChangelogs: Boolean) {
+        val states = withContext(Dispatchers.IO) { computePatchedStates(_uiState.value.supportedApps, readChangelogs) }
+        _uiState.value = _uiState.value.copy(
+            patchedStates = states,
+            patchedRecords = sortedPatchedRecords(),
+            updateInfoByPackage = buildUpdateInfoMap(latestResolvedApps ?: _uiState.value.supportedApps),
+        )
     }
 
     /** Returns patched records sorted with the most recent first. */
@@ -933,8 +993,10 @@ class HomeViewModel(
             }
             ?: emptyMap()
 
+    /** Computes patched states for [apps]; when [readChangelogs] is false, reuses previously cached source updates. */
     private suspend fun computePatchedStates(
         apps: List<SupportedApp>,
+        readChangelogs: Boolean,
     ): Map<String, PatchedAppState> = try {
         val records = patchedAppStore.getAll().associateBy { it.packageName }
         patchedRecordsByPackage = records
@@ -944,8 +1006,11 @@ class HomeViewModel(
         val states = apps.associate { app ->
             val record = records[app.packageName]
             val output = record?.let { File(it.outputApkPath) }
-            val changedSources =
-                if (record == null) emptySet() else relevantUpdatedSources(record, app, latestBySource)
+            val changedSources = when {
+                record == null -> emptySet()
+                readChangelogs -> relevantUpdatedSources(record, app, apps, latestBySource)
+                else -> relevantSourceUpdates[app.packageName].orEmpty()
+            }
             if (changedSources.isNotEmpty()) relevant[app.packageName] = changedSources
             val sourceUpdate = changedSources.isNotEmpty()
             app.packageName to when {
@@ -958,7 +1023,7 @@ class HomeViewModel(
                 else -> PatchedAppState.PATCHED
             }
         }
-        relevantSourceUpdates = relevant
+        if (readChangelogs) relevantSourceUpdates = relevant
         states
     } catch (e: CancellationException) {
         throw e
@@ -1039,12 +1104,12 @@ class HomeViewModel(
             .orEmpty()
     }
 
-    fun isBundleCached(sourceName: String, tag: String): Boolean {
+    suspend fun isBundleCached(sourceName: String, tag: String): Boolean {
         val repo = patchSourceManager.getEnabledRepositories()
             .firstOrNull { [source, _] -> source.name == sourceName }
             ?.second
             ?: return true
-        return PatchCache.findCachedByVersion(repo.repoPath, tag) != null
+        return withContext(Dispatchers.IO) { PatchCache.findCachedByVersion(repo.repoPath, tag) } != null
     }
 
     private val bundleSupportCache = mutableMapOf<String, List<SupportedApp>>()
@@ -1066,7 +1131,9 @@ class HomeViewModel(
             when (val choice = overrides[source.name]) {
                 is BundleChoice.Version -> {
                     if (choice.tag != resolved?.resolvedVersion) isCurrent = false
-                    val cached = repo?.let { PatchCache.findCachedByVersion(it.repoPath, choice.tag) }
+                    val cached = repo?.let {
+                        withContext(Dispatchers.IO) { PatchCache.findCachedByVersion(it.repoPath, choice.tag) }
+                    }
                     when {
                         cached != null ->
                             inputs += MultiSourceLoader.SourceInput(source.id, source.name, cached)
@@ -1100,7 +1167,8 @@ class HomeViewModel(
 
         val key = inputs.map { it.patchFile.absolutePath }.sorted().joinToString("|")
         val apps = bundleSupportCache.getOrPut(key) {
-            SupportedAppCatalog.extractSupportedApps(MultiSourceLoader.load(inputs).allPatches)
+            val patches = MultiSourceLoader.load(inputs).allPatches
+            withContext(Dispatchers.Default) { SupportedAppCatalog.extractSupportedApps(patches) }
         }
         return BundleSupport(
             app = apps.firstOrNull { it.packageName == packageName },
@@ -1209,28 +1277,62 @@ class HomeViewModel(
     private suspend fun relevantUpdatedSources(
         record: PatchedAppRecord,
         app: SupportedApp,
+        apps: List<SupportedApp>,
         latestBySource: Map<String, String?>,
     ): Set<String> {
-        val resolvedByName = cachedSourcesResult?.resolved?.associateBy { it.source.name }.orEmpty()
-        val names = appNameCandidates(app)
+        val allSources = patchSourceManager.allSources.value
+        val resolvedList = cachedSourcesResult?.resolved.orEmpty()
+        val resolvedById = resolvedList.associateBy { it.source.id }
+        val resolvedByName = resolvedList.associateBy { it.source.name }
+        val patchesBySource = cachedSourcesResult?.patchesBySource.orEmpty()
+        val displayNameByPackage = apps.associate { (val packageName, val displayName) -> packageName to displayName }
+        val baseNames = appNameCandidates(app) + listOfNotNull(record.displayName.takeIf { it.isNotBlank() })
         return buildSet {
-            for ((val sourceName, val version) in record.sourcesSnapshot) {
-                val latest = latestBySource[sourceName] ?: continue
+            for ((val sourceId, val sourceName, val version) in record.sourcesSnapshot) {
+                val sel = record.patchSelectionByBundle[sourceName]
+                if (sel != null && sel.isEmpty()) continue
+
+                val matchingSrc = allSources.firstOrNull { it.id == sourceId }
+                val cleanName = matchingSrc?.name ?: PatchSourceNaming.sanitize(sourceName, allSources)
+                val latest = latestBySource[cleanName] ?: latestBySource[sourceName] ?: continue
                 if (!isNewerVersion(latest, version)) continue
 
-                val resolved = resolvedByName[sourceName]
-                if (resolved == null) { add(sourceName); continue }
-                val prerelease = resolved.channel == PatchResolver.Channel.PRERELEASE
-                val entries = changelogRepository.entriesFor(resolved.source, prerelease)
-                if (entries == null) { add(sourceName); continue }
-                if (names.isEmpty()) { add(sourceName); continue }
+                val resolved = resolvedById[sourceId] ?: resolvedByName[cleanName] ?: resolvedByName[sourceName]
+                if (resolved == null) { add(cleanName); continue }
 
-                if (ChangelogParser.hasChangesFor(entries, version, names)) {
-                    add(sourceName)
+                val sourcePackages = patchesBySource[resolved.source.id]
+                    .orEmpty()
+                    .flatMap { p -> p.compatiblePackages.map { it.name } }
+                    .toSet()
+                if (sourcePackages.singleOrNull() == app.packageName) {
+                    add(cleanName)
+                    continue
+                }
+
+                val prerelease = resolved.channel == PatchResolver.Channel.PRERELEASE
+                val entries = changelogRepository.entriesSince(resolved.source, prerelease, version)
+                if (entries == null) { add(cleanName); continue }
+                if (baseNames.isEmpty()) { add(cleanName); continue }
+
+                val otherAppNames = sourcePackages
+                    .filter { it != app.packageName }
+                    .mapTo(mutableSetOf()) { pkg -> displayNameByPackage[pkg] ?: SupportedApp.getDisplayName(pkg) }
+                val patchNames = record.patchSelectionByBundle[cleanName]
+                    ?: record.patchSelectionByBundle[sourceName]
+                    ?: emptySet()
+                val subject = ChangelogSubject(
+                    appNames = baseNames,
+                    patchNames = patchNames,
+                    packageName = app.packageName,
+                    otherAppNames = otherAppNames,
+                )
+
+                if (ChangelogParser.hasChangesFor(entries, version, subject)) {
+                    add(cleanName)
                 } else {
                     Logger.debug(
-                        "Changelog: '$sourceName' $version -> $latest lists no scoped " +
-                            "changes for ${app.displayName} (tried ${names.joinToString(", ")}), no badge"
+                        "Changelog: '$cleanName' $version -> $latest lists no matching " +
+                            "changes for ${app.displayName} (tried ${baseNames.joinToString(", ")}), no badge"
                     )
                 }
             }
@@ -1259,17 +1361,19 @@ class HomeViewModel(
                 .getOrNull() ?: return@launch
             val ourSignatureIds = morpheSignatureIds()
             // Key by original package, querying by installed package to handle renames.
-            val info = records.associate { record ->
-                val devicePkg = record.installedPackageName
-                val outputExists = File(record.outputApkPath).exists()
-                record.packageName to if (devicePkg !in installed) {
-                    DeviceAppInfo(installed = false, installedVersion = null, installPending = outputExists)
-                } else {
-                    val [version, sigId] = adbManager.getInstalledPackageInfo(device.id, devicePkg) ?: (null to null)
-                    val signed = if (sigId == null || ourSignatureIds.isEmpty()) null else sigId in ourSignatureIds
-                    // Mark pending if the device version is older than the patched APK.
-                    val pending = outputExists && version != null && isNewerVersion(record.apkVersion, version)
-                    DeviceAppInfo(installed = true, installedVersion = version, signedByMorphe = signed, installPending = pending)
+            val info = withContext(Dispatchers.IO) {
+                records.associate { record ->
+                    val devicePkg = record.installedPackageName
+                    val outputExists = File(record.outputApkPath).exists()
+                    record.packageName to if (devicePkg !in installed) {
+                        DeviceAppInfo(installed = false, installedVersion = null, installPending = outputExists)
+                    } else {
+                        val [version, sigId] = adbManager.getInstalledPackageInfo(device.id, devicePkg) ?: (null to null)
+                        val signed = if (sigId == null || ourSignatureIds.isEmpty()) null else sigId in ourSignatureIds
+                        // Mark pending if the device version is older than the patched APK.
+                        val pending = outputExists && version != null && isNewerVersion(record.apkVersion, version)
+                        DeviceAppInfo(installed = true, installedVersion = version, signedByMorphe = signed, installPending = pending)
+                    }
                 }
             }
             _uiState.value = _uiState.value.copy(deviceAppInfo = info)
@@ -1397,12 +1501,14 @@ class HomeViewModel(
     }
 
     fun enqueueOutdatedApps() {
-        (val patchedStates, val patchedRecords, val updateInfoByPackage) = _uiState.value
+        (val patchedStates, val patchedRecords, val updateInfoByPackage, val hiddenPackages) = _uiState.value
         val outdatedPackages = patchedRecords
             .map { it.packageName }
             .filter { pkg ->
-                patchedStates[pkg] == PatchedAppState.PATCHED_WITH_UPDATES ||
-                    updateInfoByPackage[pkg]?.appOutdated == true
+                pkg !in hiddenPackages && (
+                    patchedStates[pkg] == PatchedAppState.PATCHED_WITH_UPDATES ||
+                        updateInfoByPackage[pkg]?.appOutdated == true
+                    )
             }
             .distinct()
         if (outdatedPackages.isEmpty()) return
@@ -1629,26 +1735,40 @@ class HomeViewModel(
     // private fun verifyChecksum(
     //     file: File, packageName: String, version: String,
     //     architectures: List<String>, recommendedVersion: String?
-    // ): app.morphe.gui.util.ChecksumStatus { ... }
+    // ): ChecksumStatus { ... }
 
     // Kotlin runs property initializers and init blocks in declaration order, and these
     // coroutines can run synchronously up to their first suspension, so this block must
     // stay below every property they touch.
     init {
         viewModelScope.launch {
-            (val dismissedUpdateVersion, val multiSourceHintDismissed, val homeAppListFilter, val homeAppSortMode, val preferredPatchSourceByPackage) = configRepository.loadConfig()
+            apkDownloads.delivered.collect { delivered ->
+                selectPage(HomePage.APPS)
+                onFileSelected(delivered.file)
+            }
+        }
+        viewModelScope.launch {
+            (
+                val multiSourceHintDismissed,
+                val homeAppListFilter,
+                val dismissedUpdateVersion,
+                val homeGroupBySource,
+                val hiddenPackages,
+                val homeAppSortMode,
+                val preferredPatchSourceByPackage,
+            ) = configRepository.loadConfig()
             val info = updateCheckRepository.getUpdateInfo()
             val multiSourceShouldShow = !multiSourceHintDismissed &&
                     patchSourceManager.getEnabledSourcesSync().size > 1
-            val pinnedFilter = runCatching {
-                AppListFilter.valueOf(homeAppListFilter)
-            }.getOrDefault(AppListFilter.ALL)
+            val pinnedFilter = AppListFilter.fromPreference(homeAppListFilter)
             _uiState.value = _uiState.value.copy(
                 updateInfo = info,
                 dismissedUpdateVersion = dismissedUpdateVersion,
                 showMultiSourceHint = multiSourceShouldShow,
                 appListFilter = pinnedFilter,
                 pinnedAppListFilter = pinnedFilter,
+                groupBySource = homeGroupBySource,
+                hiddenPackages = hiddenPackages,
                 sortMode = HomeAppSortMode.fromPreference(homeAppSortMode),
                 preferredPatchSourceByPackage = preferredPatchSourceByPackage,
             )
@@ -1672,10 +1792,15 @@ class HomeViewModel(
                 .collect { refreshDeviceInfo() }
         }
 
-        // Load patches on startup and whenever mode changes.
+        loadPatchesAndSupportedApps()
+
+        // Only reload on mode switch when a source is pinned (Simple mode ignores version pins).
         viewModelScope.launch {
-            patchSourceManager.activeMode.collect {
-                loadPatchesAndSupportedApps()
+            patchSourceManager.activeMode.drop(1).collect {
+                val prefs = configRepository.getSourceVersionPrefs()
+                if (patchSourceManager.getEnabledSourcesSync().any { prefs[it.id]?.mode == FollowMode.PINNED }) {
+                    loadPatchesAndSupportedApps()
+                }
             }
         }
 
@@ -1693,6 +1818,10 @@ class HomeViewModel(
                 val carriedSelectedPage = _uiState.value.selectedPage
                 val carriedAppListFilter = _uiState.value.appListFilter
                 val carriedPinnedAppListFilter = _uiState.value.pinnedAppListFilter
+                val carriedGroupBySource = _uiState.value.groupBySource
+                val carriedHiddenPackages = _uiState.value.hiddenPackages
+                val carriedSortMode = _uiState.value.sortMode
+                val carriedPreferredPatchSources = _uiState.value.preferredPatchSourceByPackage
                 val carriedSourceUpdateBanner = _uiState.value.sourceUpdateBanner
                 _uiState.value = HomeUiState(
                     isDefaultSource = isDefaultSource,
@@ -1701,6 +1830,10 @@ class HomeViewModel(
                     selectedPage = carriedSelectedPage,
                     appListFilter = carriedAppListFilter,
                     pinnedAppListFilter = carriedPinnedAppListFilter,
+                    groupBySource = carriedGroupBySource,
+                    hiddenPackages = carriedHiddenPackages,
+                    sortMode = carriedSortMode,
+                    preferredPatchSourceByPackage = carriedPreferredPatchSources,
                     sourceUpdateBanner = carriedSourceUpdateBanner,
                 )
                 loadPatchesAndSupportedApps()
@@ -1708,6 +1841,29 @@ class HomeViewModel(
         }
     }
 
+}
+
+internal fun resolvedSourceUpdateBanner(
+    current: SourceUpdateBannerState,
+    totalSources: Int,
+    failedCount: Int,
+    isOffline: Boolean,
+    failureDismissed: Boolean,
+): SourceUpdateBannerState = when {
+    !isOffline && failedCount == 0 -> SourceUpdateBannerState(
+        visible = true,
+        status = SourceUpdateStatus.Success,
+        completed = totalSources,
+        total = totalSources,
+    )
+    failedCount > 0 && !failureDismissed -> SourceUpdateBannerState(
+        visible = true,
+        status = SourceUpdateStatus.PartialFailure,
+        completed = totalSources,
+        total = totalSources,
+        failedCount = failedCount,
+    )
+    else -> current.copy(visible = false)
 }
 
 /** Active patch source details. */
@@ -1808,6 +1964,8 @@ data class HomeUiState(
     val updateInfoByPackage: Map<String, RecallUpdateInfo> = emptyMap(),
     val appListFilter: AppListFilter = AppListFilter.ALL,
     val pinnedAppListFilter: AppListFilter = AppListFilter.ALL,
+    val groupBySource: Boolean = false,
+    val hiddenPackages: Set<String> = emptySet(),
     val sortMode: HomeAppSortMode = HomeAppSortMode.RECOMMENDED,
     /** Package currently being installed to the device. */
     val installingPackage: String? = null,
@@ -1823,10 +1981,6 @@ data class HomeUiState(
     val updateBannerSessionDismissed: Boolean = false,
     /** True if the multi-source intro hint should be displayed. */
     val showMultiSourceHint: Boolean = false,
-    /** True if at least one patch source failed to load while others succeeded. */
-    val showSourcesFailedBanner: Boolean = false,
-    /** Count of sources that failed to load. */
-    val failedSourcesCount: Int = 0,
     /** Source IDs that failed to load. */
     val failedSourceIds: Set<String> = emptySet(),
     /** Live source update progress/completion banner state. */
@@ -1834,7 +1988,7 @@ data class HomeUiState(
     /** Preferred patch source name per app package name for Simple mode. */
     val preferredPatchSourceByPackage: Map<String, String> = emptyMap(),
 ) {
-    private val isUpdatingSources: Boolean
+    val isUpdatingSources: Boolean
         get() = isLoadingPatches ||
                 (sourceUpdateBanner.visible && sourceUpdateBanner.status == SourceUpdateStatus.Updating)
 

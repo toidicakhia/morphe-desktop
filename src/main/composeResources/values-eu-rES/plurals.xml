@@ -4,9 +4,13 @@
         <item quantity="one">%1$d patch-iturri kargatu nahi da. Arrakastaz kargatutakoak erabiliko dira</item>
         <item quantity="other">%1$d patch-iturri kargatu nahi dira. Arrakastaz kargatutakoak erabiliko dira</item>
     </plurals>
-    <plurals name="home_banner_update_available">
-        <item quantity="one">%1$d patchatutako aplikazio batek eguneratze bat du</item>
-        <item quantity="other">%1$d patchatutako aplikazioek eguneratzeak dituzte</item>
+    <plurals name="home_inspector_device_patched_count">
+        <item quantity="one">%1$d aplikazio patched instalatuta</item>
+        <item quantity="other">%1$d aplikazio patched instalatuta</item>
+    </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d patch-iturri blokeatuta desaktibatu da. Bertsatu eta kendu Iturrietan</item>
+        <item quantity="other">%1$d patch-iturri blokeatuta desaktibatu dira. Bertsatu eta kendu Iturrietan</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">%1$d lerrua %2$s-ean gorde da</item>
@@ -15,6 +19,10 @@
     <plurals name="count_sources">
         <item quantity="one">%1$d iturri</item>
         <item quantity="other">%1$d iturri</item>
+    </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d iturri gehituta</item>
+        <item quantity="other">%1$d iturri gehituta</item>
     </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d liburutegia</item>
@@ -55,6 +63,18 @@
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d aldaketa</item>
         <item quantity="other">%1$d aldaketa</item>
+    </plurals>
+    <plurals name="home_seconds_ago">
+        <item quantity="one">duela %1$d seg</item>
+        <item quantity="other">duela %1$d seg</item>
+    </plurals>
+    <plurals name="home_minutes_ago">
+        <item quantity="one">duela %1$d min</item>
+        <item quantity="other">duela %1$d min</item>
+    </plurals>
+    <plurals name="home_hours_ago">
+        <item quantity="one">duela %1$d ora</item>
+        <item quantity="other">duela %1$d ora</item>
     </plurals>
     <plurals name="changelog_days_ago">
         <item quantity="one">%1$d egun przedu</item>
@@ -133,5 +153,49 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s commit</item>
         <item quantity="other">+%1$s commit-ak</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">Erakutsi %1$d aplikazio ezkutatua</item>
+        <item quantity="other">Erakutsi %1$d aplikazio ezkutatuak</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d aplikazio ezkutatuta</item>
+        <item quantity="other">%1$d aplikazio ezkutatuta</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d aplikazio erakututa</item>
+        <item quantity="other">%1$d aplikazio erakututa</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d aplikazio ezkutatua zure aplikazioen zerrendara itzuliko da</item>
+        <item quantity="other">%1$d aplikazio ezkutuko guztiak zure aplikazioen zerrendara itzuliko dira</item>
+    </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d aplikazio patched</item>
+        <item quantity="other">%1$d aplikazio patched</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">Patching huts egin du %1$d aplikaziorekin</item>
+        <item quantity="other">Patching huts egin du %1$d aplikazioekin</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d aplikazio instalatu</item>
+        <item quantity="other">%1$d aplikazio instalatu</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">%1$d aplikazio instalatzea huts egin du</item>
+        <item quantity="other">%1$d aplikazio instalatzea huts egin du</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%2$d aplikaziotik %1$d instalatuta</item>
+        <item quantity="other">%2$d aplikaziotik %1$d instalatuta</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s %3$d gailuzko %2$d gailuan instalatuta</item>
+        <item quantity="other">%1$s %3$d gailuzko %2$d gailuan instalatuta</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s %3$d gailuzko %2$d gailuan muntatuta</item>
+        <item quantity="other">%1$s %3$d gailuzko %2$d gailuan muntatuta</item>
     </plurals>
 </resources>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Common Components -->
-    <string name="morphe_logo_content_description">Logo da Morphe</string>
+    <string name="morphe_logo_content_description">Logo do Morphe</string>
     <string name="dismiss">Dispensar</string>
     <string name="ok">OK</string>
     <string name="retry">Tente novamente</string>
@@ -15,6 +15,9 @@
     <string name="close">Fechar</string>
     <string name="trust">Confiança</string>
     <string name="delete">Apagar</string>
+    <string name="hide">Ocultar</string>
+    <string name="hidden">Oculto</string>
+    <string name="unhide">Reexibir</string>
     <string name="disabled_while_patching">Desativado durante modificação</string>
     <string name="drop_apk_here">Solte APK(s) aqui</string>
     <string name="release_to_drop">Solte para soltar</string>
@@ -68,6 +71,7 @@
     <string name="app_info_arch_label">Arch</string>
     <string name="app_info_min_sdk_label">SDK mínimo</string>
     <string name="app_info_extensions_label">.apk  ·  .apkm  ·  .xapk  ·  .apks</string>
+    <string name="form_factor_phone">Telefone</string>
     <string name="form_factor_tv">TV</string>
     <string name="form_factor_automotive">Automóveis</string>
     <string name="patches_search_hint">Pesquisar modificações…</string>
@@ -155,8 +159,8 @@
     <string name="version_warning_notice_title">Aviso de versão</string>
     <string name="version_warning_build_unsupported_message">Atual: v%1$s (build %2$s)\nBuild necessária: %3$s\n\nEsta é uma build diferente da mesma versão. As modificaçõesexigem uma build específica.</string>
     <string name="version_warning_experiment_title">Quer experimentar? 🧪</string>
-    <string name="version_warning_latest_experimental_message">Atual: v%1$s\n\nEsta versão tem suporte experimental inicial\n\n🔧 Espere comportamento incomum do app ou bugs não identificados enquanto os patches são refinados para esta versão do app.</string>
-    <string name="version_warning_unsupported_message">Atual: v%1$s\n\nEsta não é uma versão oficialmente compatível. Os patches provavelmente falharão.</string>
+    <string name="version_warning_latest_experimental_message">Atual: v%1$s\n\nEsta versão tem suporte experimental inicial\n\n🔧 Espere comportamento incomum do app ou bugs não identificados enquanto as modificações são refinadas para esta versão do aplicativo.</string>
+    <string name="version_warning_unsupported_message">Atual: v%1$s\n\nEsta não é uma versão oficialmente compatível. As modificações provavelmente falharão.</string>
     <string name="version_warning_notice_message">Continuar com v%1$s?</string>
     <!-- Home Screen -->
     <string name="home_select_apk_file">Selecionar arquivo APK</string>
@@ -173,7 +177,7 @@
     <!-- Home Screen - ApkInfoCard -->
     <string name="home_apk_info_remove_description">Remover APK</string>
     <string name="home_apk_info_limited_info_warning">Não foi possível ler completamente o manifesto deste APK (comum em pacotes divididos). Os detalhes abaixo são aproximados; a modificação ainda deve funcionar</string>
-    <string name="home_apk_info_unsupported_app_warning">Nenhuma modificação compatível encontrado para este aplicativo. Você ainda pode continuar, mas a modificação pode não ter efeito</string>
+    <string name="home_apk_info_unsupported_app_warning">Nenhuma modificação compatível encontrada para este aplicativo. Você ainda pode continuar, mas a modificação pode não ter efeito</string>
     <string name="home_apk_info_unsupported_app_simple_warning">Nenhuma modificação compatível encontrada para este aplicativo</string>
     <string name="home_apk_info_build_label">Build</string>
     <string name="home_apk_info_size_label">Tamanho</string>
@@ -193,19 +197,20 @@
     <string name="home_dialog_uninstall_title">Desinstalar %1$s?</string>
     <string name="home_dialog_uninstall_message">Isso remove %1$s do dispositivo conectado. O APK modificado no disco e seu histórico são mantidos, a menos que você escolha o contrário abaixo</string>
     <string name="home_dialog_uninstall_also_forget">Também remover de Seus apps</string>
+    <string name="home_dialog_hide_title">Ocultar %1$s?</string>
+    <string name="home_dialog_hide_message">%1$s será ocultado da lista de aplicativos. Você pode restaurá-lo a qualquer momento na guia Oculto ou encontrá-lo pela pesquisa</string>
+    <string name="home_dialog_unhide_all_title">Reexibir todos os aplicativos?</string>
     <!-- Home Screen - HomeHeader -->
     <string name="home_header_manage_sources_button">Gerenciar fontes</string>
     <string name="home_header_multi_source_hint">As modificações de todas as fontes ativadas são combinadas. Gerencie pelo botão de fontes acima</string>
     <!-- Home Screen - SupportedAppListRow -->
     <string name="home_app_row_latest_experimental">Experimental mais recente</string>
     <string name="home_app_row_any">Qualquer</string>
-    <string name="home_app_row_na">N/D</string>
     <string name="home_app_row_not_on_device">Não está neste dispositivo</string>
     <string name="home_app_row_on_device">No dispositivo</string>
     <string name="home_app_row_on_device_with_version">No dispositivo · v%1$s</string>
     <string name="home_app_row_on_device_not_signed">No dispositivo · não assinado pela Morphe</string>
     <string name="home_app_row_on_device_with_version_not_signed">No dispositivo · v%1$s · não assinado pela Morphe</string>
-    <string name="home_app_row_patched_as">Modificado como %1$s</string>
     <string name="home_app_row_update_available_badge">Atualização disponível</string>
     <string name="home_app_row_modified_badge">Modificado</string>
     <string name="home_app_row_apk_missing_badge">APK ausente</string>
@@ -225,8 +230,73 @@
     <string name="home_sort_recently_patched">Recentemente modificados</string>
     <string name="home_sort_recently_patched_desc">Modificados mais recentes primeiro</string>
     <!-- Home Screen - YourAppsPane -->
-    <string name="home_filter_all_apps">Todos os aplicativos</string>
-    <string name="home_filter_your_apps">Seus apps</string>
+    <string name="home_filter_all">Todos</string>
+    <string name="home_filter_updates">Atualizações</string>
+    <string name="home_filter_on_device">No dispositivo</string>
+    <string name="home_filter_hidden">Oculto</string>
+    <string name="home_all_apps_hidden_title">Todos os aplicativos estão ocultos</string>
+    <string name="home_all_apps_hidden_subtitle">Você ocultou todos os aplicativos do catálogo</string>
+    <string name="home_no_hidden_apps">Nenhum aplicativo oculto</string>
+    <string name="home_group_by_source">Por fonte</string>
+    <string name="home_group_other">Outro</string>
+    <string name="home_card_recommended_version">Recomendado · %1$s</string>
+    <string name="home_card_any_version">Qualquer versão</string>
+    <string name="home_card_patched_version">Modificados· %1$s</string>
+    <string name="home_card_update_to_version">Atualização disponível · %1$s</string>
+    <string name="home_inspector_staged_apk">APK preparado</string>
+    <string name="home_inspector_last_patched">Último modificado</string>
+    <string name="home_inspector_open_folder">Abrir pasta de saída</string>
+    <string name="home_inspector_full_options">Todas as opções…</string>
+    <string name="home_inspector_download_apk">Baixar APK compatível</string>
+    <string name="home_inspector_stable_hint">Recomendado para melhor estabilidade</string>
+    <string name="home_inspector_experimental_hint">Pode conter mudanças não testadas</string>
+    <string name="home_inspector_all_stable_versions">Todas as versões suportadas</string>
+    <string name="home_inspector_all_experimental_versions">Todas as versões experimentais suportadas</string>
+    <string name="home_inspector_mini_drop_hint">Baixou o APK? Arraste-o para cá ou clique para procurar</string>
+    <string name="home_inspector_updates_title">Atualizações disponíveis (%1$d)</string>
+    <string name="home_inspector_idle_hint">Selecione qualquer aplicativo para inspecionar versões, fontes &amp; links de download</string>
+    <!-- Home Screen - Time-of-day greetings -->
+    <string name="home_greeting_1">Qual aplicativo você quer modificar?</string>
+    <string name="home_greeting_2">Pronto para tornar os aplicativos lendários novamente?</string>
+    <string name="home_greeting_3">Aperte os cintos, é hora de modificar</string>
+    <string name="home_greeting_4">Mais um dia, mais uma obra-prima sem anúncios</string>
+    <string name="home_greeting_5">Quer ver anúncios? Nem eu</string>
+    <string name="home_greeting_6">Vamos fazer seus aplicativos se comportarem</string>
+    <string name="home_greeting_7">Previsão de hoje: 100% de chance de modificação</string>
+    <string name="home_greeting_8">Pronto para transformar o frustrante em sensacional?</string>
+    <string name="home_greeting_9">Salvando aplicativos de si mesmos desde hoje</string>
+    <string name="home_greeting_10">Movido a cafeína e boas modificações</string>
+    <string name="home_greeting_morning_1">Acorde e atualize</string>
+    <string name="home_greeting_morning_2">Bom dia! Os aplicativos não se atualizam sozinhos</string>
+    <string name="home_greeting_afternoon_1">Bateu a preguiça da tarde? Modifique algo</string>
+    <string name="home_greeting_afternoon_2">Atualizações pós-almoço são outro nível</string>
+    <string name="home_greeting_afternoon_3">O turno da tarde: versão com melhorias</string>
+    <string name="home_greeting_evening_1">Boa noite! Atualizações à noite fazem toda a diferença</string>
+    <string name="home_greeting_evening_2">Hora de relaxar? Aplique uma modificação num aplicativo antes</string>
+    <string name="home_greeting_evening_3">Fim do expediente? Modifique algo primeiro</string>
+    <string name="home_greeting_late_night_1">Ainda acordado? Os aplicativos que precisam ser corrigidos também</string>
+    <string name="home_greeting_late_night_2">Atualizando tarde da noite? Brabo!</string>
+    <string name="home_greeting_late_night_3">Modo coruja: ativado</string>
+    <string name="home_greeting_super_late_1">Horário de pico de atualizações… aparentemente</string>
+    <string name="home_greeting_super_late_2">Não consegue dormir? Modifique algo</string>
+    <string name="home_greeting_super_late_3">Nessa altura do campeonato, é melhor ficar acordado e atualizar</string>
+    <string name="home_greeting_super_late_4">Você e os servidores, ambos acordados</string>
+    <string name="home_greeting_super_late_5">Noturno e produtivo</string>
+    <string name="home_greeting_halloween_1">Travessuras ou atualizações?</string>
+    <string name="home_greeting_halloween_2">Nada assombrando esses APKs, já verificamos tudo</string>
+    <string name="home_greeting_halloween_3">Temporada assustadora, mods novinhos em folha</string>
+    <string name="home_greeting_halloween_4">Algo assustador se aproxima... e traz patches</string>
+    <string name="home_greeting_winter_1">Boas festas, patches de presente</string>
+    <string name="home_greeting_winter_2">Deixe nevar, deixe modificar</string>
+    <string name="home_greeting_winter_3">Ano novo, novas modificações</string>
+    <string name="home_greeting_winter_4">Modificando pela neve</string>
+    <string name="home_greeting_new_year_1">Feliz ano novo! </string>
+    <string name="home_greeting_new_year_2">Contagem regressiva para novas modificações</string>
+    <string name="home_greeting_new_year_3">Ano novo, mesmos aplicativos sem anúncios</string>
+    <string name="home_greeting_new_year_4">Adeus versões antigas, olá versões novas</string>
+    <string name="home_action_reinstall_to_device">Reinstalar (ADB)</string>
+    <string name="home_drag_overlay_title">Solte APK(s) em qualquer lugar para modificar</string>
+    <string name="home_drag_overlay_subtitle">Solte 1 arquivo para preparar &amp; inspecionar · Solte 2 ou mais arquivos para abrir o Modificador em lote</string>
     <string name="home_filter_pin_tooltip">Abrir Início nesta guia</string>
     <string name="home_filter_pinned_tooltip">Início abre nesta guia</string>
     <string name="home_filter_pin_description">Abrir Início em %1$s</string>
@@ -238,6 +308,9 @@
     <string name="home_action_update">Atualizar</string>
     <string name="home_action_repatch">Reaplicar modificações</string>
     <string name="home_action_uninstalling">Desinstalando…</string>
+    <string name="home_action_hide_app">Ocultar aplicativo</string>
+    <string name="home_action_unhide_app">Reexibir aplicativo</string>
+    <string name="home_action_unhide_all">Reexibir todos</string>
     <string name="home_detail_source_apk_label">APK de origem</string>
     <string name="home_detail_patch_bundle_label">Pacotes de modificações</string>
     <string name="home_detail_no_sources_enabled">Nenhuma fonte ativada</string>
@@ -279,12 +352,13 @@
     <string name="home_detail_no_compatible_source">Nenhuma fonte compatível ativada</string>
     <string name="home_detail_choose_source">Escolha a fonte de modificações</string>
     <string name="home_advice_unsupported_by_patches">v%1$s não é mais compatível com as modificações mais recentes</string>
-    <string name="home_date_today">hoje</string>
     <string name="home_date_yesterday">ontem</string>
+    <string name="home_date_seconds_ago">há %1$ds</string>
+    <string name="home_date_minutes_ago">há %1$dm</string>
+    <string name="home_date_hours_ago">há %1$dh</string>
     <string name="home_date_days_ago">%1$dd atrás</string>
     <string name="home_your_apps_empty_title">Nenhum aplicativo com modificação ainda</string>
     <string name="home_your_apps_empty_subtitle">Modifique um aplicativo e ele aparecerá aqui</string>
-    <string name="home_your_apps_no_matches_subtitle">Nada corresponde a "%1$s"</string>
     <!-- Patches Screen -->
     <string name="patches_dialog_error_title">Erro</string>
     <string name="patches_title_select_bundle_version">Selecionar versão do pacote</string>
@@ -297,6 +371,7 @@
     <string name="patches_error_local_file_not_found">Arquivo de modificações local não encontrado: %1$s</string>
     <string name="patches_error_failed_to_load_releases">Falha ao carregar versões</string>
     <string name="patches_error_failed_to_download_patches">Falha ao baixar as modificações</string>
+    <string name="patches_error_failed_to_delete_patches">Falha ao excluir %1$s</string>
     <string name="patches_error_failed_to_export_options">Falha ao exportar opções: %1$s</string>
     <!-- Patch Selection Screen -->
     <string name="patch_selection_error_title">Erro ao carregar modificações</string>
@@ -304,10 +379,11 @@
     <string name="patch_selection_cmd_preview">Prévia do comando</string>
     <string name="patch_selection_root_mode_description">Modo de montagem do Root</string>
     <string name="patch_selection_lock_unavailable">Indisponível para montagem de root</string>
+    <string name="patch_selection_lock_required">Obrigatório</string>
     <string name="patch_selection_continue_on_error_tooltip">Continuar o modificando mesmo se uma modificação falhar</string>
     <string name="patch_selection_continue_on_error_description">Continuar em caso de erro</string>
     <string name="patch_selection_no_patches_found">Nenhuma modificação encontrada</string>
-    <string name="patch_selection_no_source_patches_for_app">Nenhuma das suas fontes ativadas tem patches para este app</string>
+    <string name="patch_selection_no_source_patches_for_app">Nenhuma das suas fontes ativadas têm modificações para este aplicativo</string>
     <string name="patch_selection_no_search_matches">Nenhuma modificação corresponde à sua pesquisa</string>
     <string name="patch_selection_action_patch">Modificar (%1$d)</string>
     <string name="patch_selection_filter_selected">Selecionado</string>
@@ -375,9 +451,9 @@
     <string name="patching_start_over_button">Recomeçar</string>
     <string name="patching_patches_count">%1$d / %2$d modificações</string>
     <string name="patching_slow_warning">Isso está demorando mais do que o normal. Por favor, aguarde…</string>
-    <string name="patching_status_ready">Pronto para aplicar patch</string>
-    <string name="patching_status_preparing">Preparando para aplicar patch</string>
-    <string name="patching_status_in_progress">Aplicando patches</string>
+    <string name="patching_status_ready">Pronto para modificar</string>
+    <string name="patching_status_preparing">Preparando para modificar</string>
+    <string name="patching_status_in_progress">Aplicando modificações</string>
     <string name="patching_completed_loading_result">Modificação concluída, carregando resultado…</string>
     <string name="patching_cancelled_loading_result">Modificação cancelada, carregando resultado…</string>
     <string name="patching_failed_loading_result">Falha na modificação, carregando resultado…</string>
@@ -413,6 +489,32 @@
     <string name="patching_banner_native_libs_kept">Mantidos</string>
     <string name="patching_banner_native_libs_stripped">Removidos</string>
     <string name="patching_error_failed_patches">Modificações com falha: %1$s</string>
+    <!-- Patching Screen - Rotating Messages -->
+    <string name="patcher_message_1">Transformando seu aplicativo em algo incrível… 🏆</string>
+    <string name="patcher_message_2">Ensinando novos truques para aplicativos antigos… 🎩</string>
+    <string name="patcher_message_3">Dando um upgrade digital no seu aplicativo… 🔧</string>
+    <string name="patcher_message_4">Preparando magia digital… ☕</string>
+    <string name="patcher_message_5">Pausa para o café recomendada… ☕</string>
+    <string name="patcher_message_6">Olhe lá fora, o tempo está agradável… 🌤️</string>
+    <string name="patcher_message_7">Ajustando 1s e 0s… 🤖</string>
+    <string name="patcher_message_8">Desembaraçando espaguete digital… 🍝</string>
+    <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">Corrigindo falhas no aplicativo não modificado… 🪲</string>
+    <string name="patcher_message_10">Grandes modificações valem a espera… ⏳</string>
+    <string name="patcher_message_11">Polindo pixels até brilharem… 💎</string>
+    <string name="patcher_message_12">Por favor, permaneça sentado até o capitão desligar o sinal de "Modificações em andamento"... 💺✈️</string>
+    <string name="patcher_message_13">Preparando seu aplicativo com patch, fresquinho e recém-saído do forno... 🍳</string>
+    <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">Negociando educadamente com o bytecode… 🤝</string>
+    <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">Todos os sistemas nominais… trajetória de modificação estável… 🚀</string>
+    <string name="patcher_message_16">Extraindo potência extra, como suco de um limão digital… 🍋</string>
+    <string name="patcher_message_17">Incentivando o aplicativo a aceitar seu novo e melhor eu… 🌱</string>
+    <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">Mudando a superposição do aplicativo de não modificado para modificado… 📦⚛️</string>
+    <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">Seu aplicativo está com febre e a única prescrição são mais modificações… 🩺🔔</string>
+    <string name="patcher_message_20">Removendo bobagens. Por favor, aguarde… 🗑️</string>
     <!-- Result Screen -->
     <string name="result_screen_patch_another_button">Modificar outro</string>
     <string name="patcher_report_title">Relatório da modificação</string>
@@ -512,6 +614,12 @@
     <string name="batch_home_multiselect_deselect_all">Desmarcar tudo</string>
     <string name="batch_home_multiselect_patch">Modificações selecionadas (%1$d)</string>
     <string name="batch_home_multiselect_add">Adicionar à fila (%1$d)</string>
+    <string name="batch_helper_waiting">Aguardando auxiliar de download</string>
+    <string name="batch_helper_downloading">Fazendo download com auxiliar…</string>
+    <string name="batch_helper_downloading_percent">Fazendo download com auxiliar · %1$s</string>
+    <string name="batch_helper_cancelled">Cancelado no auxiliar</string>
+    <string name="batch_helper_failed">O auxiliar falhou ao fazer o download do APK</string>
+    <string name="batch_helper_wrong_file">O auxiliar retornou um APK inesperado e ele foi descartado</string>
     <!-- Icon Studio -->
     <string name="icon_studio_title">Icon Studio</string>
     <string name="icon_studio_shape_circle">Círculo</string>
@@ -578,7 +686,7 @@
     <string name="icon_studio_shape_star">Estrela</string>
     <!-- Source Management Sheet -->
     <string name="source_error_local_no_path">A fonte local não tem um caminho de arquivo configurado</string>
-    <string name="source_error_local_not_found">Caminho de modificações locais não encontradas: %1$s</string>
+    <string name="source_error_local_not_found">Caminho de modificações locais não encontrado: %1$s</string>
     <string name="source_error_local_no_mpp">Nenhum arquivo .mpp encontrado na pasta: %1$s</string>
     <string name="source_error_no_repository">Nenhum repositório configurado para a fonte</string>
     <string name="source_error_fetch_releases">Não foi possível buscar as versões</string>
@@ -592,7 +700,6 @@
     <string name="source_sheet_title">Fontes de modificações</string>
     <string name="source_sheet_reload_description">Recarregar modificações</string>
     <string name="source_sheet_builtin">Integrado</string>
-    <string name="source_sheet_status_resolving">Resolvendo…</string>
     <string name="source_sheet_edit_description">Editar</string>
     <string name="source_sheet_ignored_mpp_title">Padrões .mpp ignorados</string>
     <string name="source_sheet_ignored_mpp_hint">Afeta apenas fontes de pastas, que carregam automaticamente o arquivo .mpp mais recente em uma pasta. Ao selecionar a build mais recente, arquivos cujo nome corresponda a um padrão aqui são ignorados. Uma palavra simples corresponde a qualquer arquivo que a contenha (ex: debug). Use * para globs (ex: *-debug.mpp). *-sources.mpp e *-javadoc.mpp são sempre ignorados</string>
@@ -603,27 +710,43 @@
     <string name="sources_page_summary">%1$d de %2$d ativado, %3$d modificações em %4$d aplicativos</string>
     <string name="sources_page_priority_hint">Arraste as fontes para definir a prioridade. Números menores têm prioridade quando duas fontes incluem a mesma modificação</string>
     <string name="sources_page_reloading">Recarregando fontes…</string>
+    <!-- "Manager" is the Morphe Manager Android app. Settings, Backup, Morphe settings, Export, Sources and Merge with existing are labels in it -->
+    <string name="sources_import">Importar do Manager</string>
+    <string name="sources_import_step_export">No Morphe Manager, abra Configurações → Backup → Configurações do Morphe e toque em Exportar</string>
+    <string name="sources_import_step_save">Mantenha "Fontes" selecionado e salve o arquivo</string>
+    <string name="sources_import_step_choose">Mova o arquivo para este computador e escolha-o abaixo</string>
+    <string name="sources_import_local_note">Arquivos .mpp locais não são importados. Adicione-os novamente com "Adicionar fonte"</string>
+    <string name="sources_import_choose_file">Escolher arquivo</string>
+    <string name="sources_import_error_invalid">Este não é um arquivo de configurações exportado do Morphe Manager</string>
+    <string name="sources_import_error_empty">Este arquivo não possui fontes para importar. Selecione "Fontes" ao exportá-lo do Manager</string>
+    <string name="sources_import_added_and_skipped">%1$d adicionada(s), %2$d ignorada(s)</string>
+    <string name="sources_export">Exportar para o Manager</string>
+    <string name="sources_export_local_note">Arquivos .mpp locais não estão incluídos</string>
+    <string name="sources_export_success">Fontes exportadas. No Manager, importe o arquivo com "Mesclar com os existentes"</string>
+    <string name="sources_export_failed">Não foi possível exportar as fontes</string>
     <string name="source_card_version">Versão</string>
     <string name="source_card_refresh_tooltip">Verificar novamente</string>
     <string name="source_card_refresh_description">Verificar %1$s novamente</string>
     <string name="source_card_pull_request">Pull request</string>
     <string name="source_card_pinned">Fixado</string>
-    <string name="source_card_pinned_tip">Fixado em todas as versões</string>
     <string name="source_card_cached">Em cache</string>
     <string name="source_card_cached_tip">Não foi possível acessar esta fonte. Usando a cópia baixada</string>
     <string name="source_card_patches">Modificações</string>
-    <string name="source_card_browse_patches_tip">Navegar modificações</string>
+    <string name="source_card_browse_patches_tip">Navegar por todas as modificações</string>
+    <string name="source_card_browse_versions_tip">Navegar por todas as versões</string>
+    <string name="source_card_browse_apps_tip">Navegar por todos os aplicativos</string>
     <string name="source_card_size">Tamanho</string>
     <string name="source_card_apps">Apps</string>
     <string name="source_card_search_apps">Pesquisar %1$d apps</string>
     <string name="source_card_channel">Canal</string>
-    <string name="source_card_updates">Atualizações</string>
-    <string name="source_card_updates_manual">Manual (substituir arquivo)</string>
-    <string name="source_card_loads_newest">O .mpp mais recente na pasta</string>
-    <string name="source_card_loads_pr">Build do pull request mais recente</string>
-    <string name="source_card_loads_json">Do manifesto JSON</string>
+    <string name="source_card_updates_manual">Substitua o arquivo manualmente para atualizar</string>
+    <string name="source_card_loads_newest">Use o .mpp mais recente desta pasta</string>
+    <string name="source_card_loads_pr">Atualizações automáticas da última build do PR</string>
+    <string name="source_card_loads_json">Atualizações do manifesto JSON</string>
+    <string name="source_card_loads_channel">Atualizações automáticas do canal selecionado</string>
     <string name="source_card_disabled">Esta fonte está desativada. Ative-a para carregar modificações</string>
     <string name="source_card_disabled_tag">Desativado</string>
+    <string name="source_card_blocked_tag">Bloqueado</string>
     <string name="source_card_last_enabled">Pelo menos uma fonte deve permanecer ativada</string>
     <string name="source_card_retry">Tente novamente</string>
     <string name="source_card_review_key">Revisar chave de assinatura</string>
@@ -631,24 +754,23 @@
     <string name="source_card_signed">Assinado</string>
     <string name="source_card_signed_tip">Assinado por %1$s. Clique para copiar a chave</string>
     <string name="source_card_all_versions">Todas as versões</string>
+    <string name="source_card_open_repo">Abrir repositório</string>
     <string name="source_card_update_to">Atualizar para %1$s</string>
     <string name="source_card_show_in_folder">Mostrar na pasta</string>
     <string name="source_card_more_description">Mais ações</string>
-    <string name="source_card_browse_patches">Navegar modificações</string>
     <string name="source_card_report_issue">Relatar um problema</string>
     <string name="source_card_priority">Prioridade %1$d</string>
-    <string name="source_card_open_link">Abrir %1$s no navegador</string>
     <string name="source_card_enable_description">Habilitar %1$s</string>
     <string name="versions_search_hint">Pesquisar versões</string>
     <string name="versions_in_use">Em uso</string>
     <string name="versions_downloaded">Baixado</string>
     <string name="versions_following_stable">Seguindo a estável</string>
-    <string name="versions_following_prerelease">Seguindo a pré-lançamento</string>
+    <string name="versions_following_prerelease">Seguindo o pré-lançamento</string>
     <string name="versions_you_are_on">Usando atualmente</string>
     <string name="versions_go_to_in_use">Ir para a versão em uso</string>
     <string name="versions_auto_update">Atualização automática</string>
     <string name="versions_auto_update_tip_stable">Atualiza automaticamente para novos lançamentos estáveis</string>
-    <string name="versions_auto_update_tip_prerelease">Atualiza automaticamente para novas builds de pré-lançamento</string>
+    <string name="versions_auto_update_tip_prerelease">Atualiza automaticamente para novas versões de pré-lançamento</string>
     <string name="versions_pin_tip">Permanece nesta versão até ser alterada</string>
     <string name="versions_use">Usar %1$s</string>
     <string name="versions_downloading_progress">Baixando… %1$d%</string>
@@ -662,7 +784,6 @@
     <string name="versions_universal_scope">Qualquer aplicativo</string>
     <string name="versions_new_app">Novo app</string>
     <string name="versions_search_apps_and_patches">Pesquisar aplicativos e modificações</string>
-    <string name="versions_search_patches">Pesquisar %1$d modificações</string>
     <string name="versions_patch_removed">Removido</string>
     <string name="versions_patch_off">Desativado por padrão</string>
     <string name="versions_patch_off_tip">Desativado por padrão, a menos que seja ativado manualmente</string>
@@ -671,6 +792,7 @@
     <string name="versions_version_new_tip">Não suportado em %1$s (em uso)</string>
     <string name="versions_version_dropped_tip">Suportado em %1$s (em uso), removido nesta versão</string>
     <string name="versions_locked">Baixe esta versão para visualizar seus aplicativos e modificações</string>
+    <string name="versions_locked_use">Baixe este pacote para usar esta versão</string>
     <string name="versions_reading">Lendo modificações…</string>
     <string name="versions_whats_new">O que há de novo</string>
     <string name="versions_column_released">Lançado</string>
@@ -692,6 +814,8 @@
     <string name="sources_signing_key_trusted">Chave confiável</string>
     <!-- Patch Source Dialogs -->
     <string name="patch_source_dialog_error_invalid_url">Insira uma URL válida do GitHub, GitLab, Codeberg ou .json</string>
+    <string name="patch_source_dialog_error_blocked">Esta fonte de modificações está bloqueada e não pode ser adicionada</string>
+    <string name="patch_source_dialog_error_blocked_with_reason">Esta fonte de modificações está bloqueada: %1$s</string>
     <string name="patch_source_dialog_edit_title">Editar fonte</string>
     <string name="patch_source_dialog_picker_select_folder">Selecione uma pasta (o .mpp mais recente é usado)</string>
     <string name="patch_source_dialog_field_placeholder">Cole um link ou proprietário/repositório</string>
@@ -714,8 +838,9 @@
     <string name="patch_source_dialog_priority_up">Mover para cima</string>
     <string name="patch_source_dialog_priority_down">Mover para baixo</string>
     <string name="patch_source_dialog_move_to">Mover para #%1$d, antes de %2$s</string>
+    <string name="patch_source_dialog_move_after">Mover para #%1$d, depois de %2$s</string>
     <string name="patch_source_dialog_new_tag">Novo</string>
-    <string name="patch_source_dialog_prerelease_warning">Builds de pré-versão podem ser instáveis ou quebrar a aplicação de patches</string>
+    <string name="patch_source_dialog_prerelease_warning">Builds de pré-versão podem ser instáveis ou quebrar a modificação</string>
     <string name="patch_source_dialog_no_mpp">Nenhum .mpp encontrado</string>
     <string name="patch_source_dialog_no_releases">Nenhuma versão ainda</string>
     <string name="patch_source_dialog_unreachable">Não foi possível alcançá-lo</string>
@@ -726,7 +851,7 @@
     <string name="patch_source_dialog_duplicate_channel">Mesmo repositório, atualmente no %1$s. Você pode alternar o canal dele em vez disso</string>
     <string name="patch_source_dialog_show">Mostrar #%1$d</string>
     <string name="patch_source_dialog_switch">Alternar #%1$d para %2$s</string>
-    <string name="patch_source_dialog_pr_of">Um pull request de %1$s (#%2$d). Onde ambos tenham o mesmo patch, o mais alto na lista vence</string>
+    <string name="patch_source_dialog_pr_of">Um pull request de %1$s (#%2$d). Onde ambos tenham a mesma modificação, o mais alto na lista vence</string>
     <!-- Device Indicator -->
     <string name="device_indicator_adb_off">ADB desativado</string>
     <string name="device_indicator_checking">Verificando…</string>
@@ -753,7 +878,7 @@
     <string name="error_dialog_disk_full">Espaço em disco insuficiente. Libere espaço e tente novamente</string>
     <string name="error_dialog_exit_code">O processo de modificação encontrou um erro. Consulte os registros para obter detalhes</string>
     <!-- Banners -->
-    <string name="offline_banner_text">Sem Internet, usando modificações locais</string>
+    <string name="offline_banner_text">Offline, usando modificações em cache</string>
     <string name="update_banner_available">Atualização disponível · v%1$s</string>
     <string name="update_banner_from_version_crosses">de v%1$s · dev → estável</string>
     <string name="update_banner_from_version">de v%1$s</string>
@@ -776,6 +901,7 @@
     <string name="home_update_success">Atualização de fontes concluída</string>
     <string name="home_update_success_subtitle">Suas fontes estão atualizadas</string>
     <string name="home_sources_failed_title">Algumas fontes de modificações estão indisponíveis</string>
+    <string name="home_blocked_source_title">Fonte de modificações bloqueada detectada</string>
     <string name="home_multi_source_hint_title">Várias fontes de modificações ativadas</string>
     <!-- Licenses Dialog -->
     <string name="licenses_dialog_title">Licenças de código aberto</string>
@@ -803,7 +929,7 @@
     <string name="settings_search_languages_placeholder">Pesquisar idiomas</string>
     <string name="settings_dialog_resolves_to_message">Resolve para: %1$s</string>
     <string name="settings_reset_to_default">Redefinir para o padrão</string>
-    <string name="settings_locked_while_patching">Desativado durante modificação</string>
+    <string name="settings_locked_while_patching">Bloqueado durante a modificação</string>
     <string name="settings_section_motion">Movimento</string>
     <string name="settings_section_patching">Modificando</string>
     <string name="settings_section_output_file">Arquivo de saída</string>
@@ -830,7 +956,7 @@
     <string name="settings_language_display_title">Idioma de exibição</string>
     <string name="settings_language_display_desc">Traduzido pela comunidade no Crowdin</string>
     <string name="settings_reset_appearance">Redefinir aparência</string>
-    <string name="settings_search_no_results_for">Nenhum resultado para %1$s"</string>
+    <string name="settings_search_no_results_for">Nenhum resultado para "%1$s"</string>
     <string name="settings_lock_title">Modificando %1$s</string>
     <string name="settings_lock_title_unknown">Modificando</string>
     <string name="settings_lock_description">As configurações que afetam o resultado da modificação ficam bloqueadas enquanto a modificação está em andamento. As configurações de aparência permanecem disponíveis</string>
@@ -851,7 +977,7 @@
     <string name="settings_output_save_to_desc">Salvar próximo ao APK fonte, ou em uma pasta única</string>
     <string name="settings_output_save_to_apk_folder">Pasta do APK</string>
     <string name="settings_output_save_to_apk_folder_path">Pasta do APK (padrão)</string>
-    <string name="settings_output_save_to_custom">Outro..</string>
+    <string name="settings_output_save_to_custom">Personalizado...</string>
     <string name="settings_output_choose_another">Escolha outra pasta</string>
     <string name="settings_output_folder_per_app_title">Pasta por aplicativo</string>
     <string name="settings_output_folder_per_app_desc">Salvar os APKs modificados de cada aplicativo em sua própria subpasta</string>
@@ -863,14 +989,14 @@
     <string name="settings_file_name_token_version">Versão do aplicativo</string>
     <string name="settings_file_name_token_patches">Versão das modificações</string>
     <string name="settings_file_name_token_package">Nome do pacote</string>
-    <string name="settings_file_name_token_arch">Manter arquiteturas</string>
+    <string name="settings_file_name_token_arch">Arquiteturas mantidas</string>
     <string name="settings_file_name_token_version_code">Código da versão</string>
     <string name="settings_file_name_token_date">Data da modificação</string>
     <string name="settings_file_name_token_time">Hora da modificação</string>
     <string name="settings_after_install_subtitle">Precisa de um dispositivo conectado</string>
     <string name="settings_signing_subtitle">Keystore usado para assinar APKs modificados</string>
     <string name="settings_signing_keystore_title">Keystore</string>
-    <string name="settings_signing_same_key_note">O Android só atualiza um aplicativo assinado com a mesma chave. Se o aplicativo instalado usar uma chave diferente, selecione esse keystore aqui</string>
+    <string name="settings_signing_same_key_note">O Android só atualiza um aplicativo assinado com a mesma chave. Se o aplicativo instalado usar uma chave diferente, selecione esse keystore aqui. O Morphe Manager exporta sua chave em Configurações → Backup → Chave de assinatura</string>
     <string name="settings_strip_libs_subtitle">Apenas as arquiteturas selecionadas são mantidas no APK modificado</string>
     <string name="settings_developer_subtitle">Para desenvolvedores de modificações</string>
     <string name="settings_about_up_to_date">Atualizado</string>
@@ -883,23 +1009,23 @@
     <string name="settings_adb_needs_auto_start">Ative a opção Iniciar ADB automaticamente para usar isso</string>
     <string name="settings_delete_apk_title">Excluir APK após instalação</string>
     <string name="settings_delete_apk_keep">Manter</string>
-    <string name="settings_delete_apk_success">Após sucesso</string>
+    <string name="settings_delete_apk_success">Após êxito</string>
     <string name="settings_delete_apk_always">Sempre</string>
-    <string name="settings_delete_apk_desc_keep">Mantém o APK modificado neste computador após instalação</string>
-    <string name="settings_delete_apk_desc_success">Exclui o APK modificado após uma instalação bem sucedida. Mantido se a instalação falhar</string>
+    <string name="settings_delete_apk_desc_keep">Manter o APK modificado neste computador após a instalação</string>
+    <string name="settings_delete_apk_desc_success">Excluir o APK modificado após uma instalação bem-sucedida. Mantido se a instalação falhar</string>
     <string name="settings_delete_apk_desc_always">Excluir o APK modificado após cada tentativa de instalação, mesmo se a instalação falhar</string>
     <string name="settings_foreign_key_title">No conflito de assinatura</string>
     <string name="settings_foreign_key_ask">Sempre perguntar</string>
     <string name="settings_foreign_key_replace">Substituir</string>
     <string name="settings_foreign_key_desc_ask">Perguntar antes de substituir um aplicativo assinado com uma chave diferente. A desinstalação apaga todos os dados do aplicativo</string>
     <string name="settings_foreign_key_desc_replace">Desinstalar o aplicativo existente e instalar o APK modificado. Isso apaga permanentemente todos os dados do aplicativo</string>
-    <string name="settings_foreign_key_signing_link">Ou assine com o mesmo keystore: Assinando →</string>
+    <string name="settings_foreign_key_signing_link">Ou assine com o mesmo keystore: Assinatura →</string>
     <string name="settings_notifications_subtitle">Mostrar somente enquanto o Morphe estiver em segundo plano</string>
     <string name="settings_notifications_title">Notificações do sistema</string>
     <string name="settings_notifications_desc">Mostrar uma notificação quando a modificação ou a instalação terminar em segundo plano</string>
     <string name="settings_notifications_test">Enviar teste</string>
     <string name="settings_notifications_patching_title">Modificação concluída</string>
-    <string name="settings_notifications_patching_desc">Notificar quando a modificação for concluída com sucesso ou falhar</string>
+    <string name="settings_notifications_patching_desc">Notificar quando a modificação individual ou em lote for concluída com sucesso ou falhar</string>
     <string name="settings_notifications_install_title">Instalação concluída ou falhou</string>
     <string name="settings_notifications_install_desc">Notificar quando a instalação terminar ou falhar em um dispositivo</string>
     <string name="settings_notifications_sound_title">Reproduzir um som</string>
@@ -907,8 +1033,8 @@
     <string name="settings_storage_summary">%1$s usados ⋅ %2$s livre</string>
     <string name="settings_storage_used">usado pelo Morphe</string>
     <string name="settings_storage_used_free">usado pelo Morphe · %1$s livre</string>
-    <string name="settings_storage_back">Voltar a Sistema</string>
-    <string name="settings_storage_caches">Em cache</string>
+    <string name="settings_storage_back">Voltar ao Sistema</string>
+    <string name="settings_storage_caches">Caches</string>
     <string name="settings_storage_caches_subtitle">APKs modificados não serão afetados</string>
     <string name="settings_storage_chart_description">Armazenamento usado por cache</string>
     <string name="settings_storage_clear_all_button">Limpar tudo</string>
@@ -919,13 +1045,15 @@
     <string name="settings_cache_desc_logs">Arquivos de registro do aplicativo e registros do logcat do dispositivo</string>
     <string name="settings_cache_desc_app_icons">Ícones dos APKs, dispositivos e da Play Store</string>
     <string name="settings_cache_desc_avatars">Avatares de colaboradores e apoiadores em cache</string>
+    <string name="settings_cache_desc_translations">Traduções em cache de changelogs e descrições de patch</string>
+    <string name="settings_cache_desc_downloaded_apks">APKs originais baixados por aplicativos auxiliares</string>
     <string name="settings_preview_title">Prévia ao vivo</string>
     <string name="settings_preview_subtitle">As mudanças são aplicadas instantaneamente</string>
     <string name="settings_preview_footnote">Prévia em escala da tela inicial seguindo o tema, cor de destaque, cantos, contornos, animação de fundo e cartões de aplicativos</string>
     <string name="settings_next_patch_title">Sua próxima modificação</string>
     <string name="settings_next_patch_example">Exemplo</string>
     <string name="settings_next_patch_step_decode">Decodificar</string>
-    <string name="settings_next_patch_step_apply">Aplicando modificações</string>
+    <string name="settings_next_patch_step_apply">Aplicar modificações</string>
     <string name="settings_next_patch_step_validate">Validar impressões digitais</string>
     <string name="settings_next_patch_step_strip">Retirar bibliotecas</string>
     <string name="settings_next_patch_step_sign">Assinar</string>
@@ -955,6 +1083,12 @@
     <string name="notification_installed_title">%1$s está instalado</string>
     <string name="notification_installed_body">Instalado em %1$s</string>
     <string name="notification_install_failed_title">Falha ao instalar %1$s</string>
+    <string name="notification_batch_patch_partial_title">Aplicação de modificações em lote concluída</string>
+    <string name="notification_batch_patch_partial_body">%1$d modificados, %2$d falharam</string>
+    <string name="notification_batch_install_partial_body">%1$d falharam em %2$s</string>
+    <string name="notification_mounted_title">%1$s está montado</string>
+    <string name="notification_mounted_body">Montado em %1$s</string>
+    <string name="notification_mount_failed_title">Falha ao montar %1$s</string>
     <string name="notification_test_title">Notificação de teste</string>
     <string name="notification_test_body">As notificações aparecerão aqui quando a modificação ou a instalação terminar em segundo plano</string>
     <!-- Settings - Appearance -->
@@ -962,6 +1096,8 @@
     <string name="settings_language_dialog_title">Idioma do aplicativo</string>
     <string name="settings_language_translate_title">Ajude a traduzir o Morphe</string>
     <string name="settings_language_search_no_results">Nenhum resultado encontrado</string>
+    <string name="settings_appearance_translation_language">Traduzir conteúdo para</string>
+    <string name="settings_appearance_translation_language_automatic_description">Idioma do app, ou o idioma do sistema enquanto o app estiver em inglês</string>
     <string name="settings_section_theme">Tema</string>
     <string name="settings_appearance_theme_mode">Modo do tema</string>
     <string name="settings_theme_light">Claro</string>
@@ -981,11 +1117,13 @@
     <string name="settings_accent_remove_color_description">Remover a cor salva</string>
     <string name="settings_section_app_cards">Cartões de apps</string>
     <string name="settings_app_cards_color_all">Cor para cada cartão</string>
-    <string name="settings_app_cards_color_all_desc">Cartões que você personalizou individualmente mantêm a própria cor</string>
+    <string name="settings_app_cards_reset_overrides">Redefinir substituições</string>
     <string name="settings_toggle_app_icons_label">Baixar ícones ausentes do aplicativo</string>
     <string name="settings_toggle_app_icons_desc">Busca ícones da Play Store em publicmetadata.co.uk para aplicativos não encontrados localmente ou em um dispositivo conectado, armazenando-os em cache por 30 dias. Envia o nome do pacote do aplicativo. Quando desativado, os aplicativos exibem sua inicial</string>
     <string name="settings_appearance_more_apps_card">Cartão de mais apps</string>
     <string name="settings_appearance_more_apps_card_description">Um cartão abaixo dos seus aplicativos levando às modificações da comunidade</string>
+    <string name="settings_appearance_greeting_phrases">Frases de saudação</string>
+    <string name="settings_appearance_greeting_phrases_subtitle">Exibe uma mensagem de saudação</string>
     <string name="settings_section_effects">Efeitos</string>
     <string name="settings_appearance_background_animation">Animação de fundo</string>
     <string name="settings_appearance_background_animation_description">Reproduz atrás das telas do aplicativo</string>
@@ -997,10 +1135,24 @@
     <string name="settings_background_snow">Neve</string>
     <string name="settings_background_grid">Grade</string>
     <string name="settings_background_particles">Partículas</string>
-    <string name="settings_background_lava">Lâmpada lava</string>
+    <string name="settings_background_lava">Lâmpada de lava</string>
     <string name="settings_background_matrix">Matrix</string>
+    <string name="settings_background_halloween">Halloween</string>
+    <string name="settings_background_fireworks">Fogos de artifício</string>
+    <string name="settings_background_random">Aleatório</string>
+    <string name="settings_background_random_active">Reproduzindo agora %1$s</string>
+    <string name="settings_background_random_interval_title">Alterar plano de fundo</string>
+    <string name="settings_background_random_interval_launch">Ao iniciar</string>
+    <string name="settings_background_random_interval_daily">Diariamente</string>
+    <string name="settings_background_random_interval_3days">A cada 3 dias</string>
+    <string name="settings_background_random_interval_desc_launch">Escolhe um plano de fundo diferente cada vez que o Morphe é aberto</string>
+    <string name="settings_background_random_interval_desc_daily">Altera uma vez por dia do calendário local</string>
+    <string name="settings_background_random_interval_desc_3days">Altera a cada três dias do calendário local</string>
     <string name="settings_toggle_parallax_label">Efeito parallax</string>
     <string name="settings_toggle_parallax_desc">O fundo se move com o mouse</string>
+    <string name="settings_appearance_seasonal_themes">Temas sazonais</string>
+    <string name="settings_appearance_seasonal_themes_description">Planos de fundo festivos e saudações em feriados</string>
+    <string name="settings_appearance_seasonal_background_notice">O plano de fundo %1$s fica ativo até %2$s enquanto os temas sazonais estiverem ativados</string>
     <!-- Settings - Advanced -->
     <string name="settings_toggle_expert_mode_label">Modo Expert</string>
     <string name="settings_toggle_expert_mode_desc">Controle total sobre a seleção e configuração de modificações</string>
@@ -1032,7 +1184,7 @@
     <string name="settings_original_apks_mode_label">Manter APKs originais</string>
     <string name="settings_original_apks_mode_copy">Copiar</string>
     <string name="settings_original_apks_mode_move">Mover</string>
-    <string name="settings_original_apks_mode_desc_copy">Copia cada APK original do aplicativo após modificação para ele possa ser modificado novamente. Apenas a versão mais recente de cada aplicativo é mantida</string>
+    <string name="settings_original_apks_mode_desc_copy">Copia cada APK original do aplicativo após modificação para que ele possa ser modificado novamente. Apenas a versão mais recente de cada aplicativo é mantida</string>
     <string name="settings_original_apks_mode_desc_move">Move o APK original de cada aplicativo após a modificação, removendo-o de onde você o selecionou. Apenas a versão mais recente de cada aplicativo é mantida</string>
     <string name="settings_original_apks_mode_desc_off">Os APKs originais não são mantidos. Para modificar novamente, o APK selecionado ainda deve estar presente</string>
     <string name="settings_original_apks_kept_title">APKs originais mantidos</string>
@@ -1052,7 +1204,7 @@
     <string name="settings_cache_category_avatars">Cache de avatares</string>
     <string name="settings_cache_category_app_icons">Cache de ícone de aplicativo</string>
     <string name="settings_cache_confirm_patches_title">Limpar modificações?</string>
-    <string name="settings_cache_confirm_patches_message">Isso excluirá os arquivos de modificações baixados. As modificações serão baixados novamente quando necessário</string>
+    <string name="settings_cache_confirm_patches_message">Isso excluirá os arquivos de modificações baixadas. As modificações serão baixadas novamente quando necessário</string>
     <string name="settings_cache_confirm_logs_title">Limpar registros?</string>
     <string name="settings_cache_confirm_logs_message">Isso excluirá todos os arquivos de registro do aplicativo e dumps do logcat do dispositivo</string>
     <string name="settings_cache_confirm_temp_title">Limpar arquivos temporários?</string>
@@ -1061,10 +1213,16 @@
     <string name="settings_cache_confirm_avatars_message">Isso excluirá todas as imagens de avatares remotos em cache</string>
     <string name="settings_cache_confirm_app_icons_title">Limpar o cache de ícone de aplicativo? </string>
     <string name="settings_cache_confirm_app_icons_message">Isso apaga todos os ícones de aplicativos, incluindo os baixados da Play Store. Eles voltam conforme os aplicativos são exibidos novamente</string>
+    <string name="settings_cache_category_downloaded_apks">APKs baixados</string>
+    <string name="settings_cache_category_translations">Traduções</string>
+    <string name="settings_cache_confirm_downloaded_apks_title">Excluir APKs baixados?</string>
+    <string name="settings_cache_confirm_downloaded_apks_message">Isso excluirá os APKs originais baixados por aplicativos auxiliares. Originais mantidos e aplicativos modificados não serão afetados</string>
+    <string name="settings_cache_confirm_translations_title">Limpar traduções?</string>
+    <string name="settings_cache_confirm_translations_message">Isso exclui as traduções em cache do registro de alterações e da descrição da modificação. Elas serão buscadas novamente quando necessário</string>
     <string name="settings_cache_category_cleared">%1$s limpo</string>
     <string name="settings_cache_category_clear_failed">Falha ao limpar %1$s</string>
     <string name="settings_cache_confirm_title">Limpar cache?</string>
-    <string name="settings_cache_confirm_message">Isso apaga modificações baixadas, registros, arquivos temporários, ícones de aplicativos e avatares. Modificações, ícones e avatares são baixados novamente quando necessário</string>
+    <string name="settings_cache_confirm_message">Isso apaga modificações baixadas, APKs baixados, registros, arquivos temporários, ícones de aplicativos, avatares e traduções. Modificações, ícones, avatares e traduções são baixados novamente quando necessário</string>
     <string name="settings_storage_open_app_data_button">Abrir dados do app</string>
     <string name="settings_storage_open_logs_button">Abrir logs</string>
     <string name="settings_section_about">Sobre</string>
@@ -1142,6 +1300,33 @@
     <string name="settings_access_token_account">Conectado ao %1$s como %2$s</string>
     <string name="settings_access_token_rejected">O %1$s recusou este token. Ele pode ter expirado ou sido revogado</string>
     <string name="settings_access_token_unreachable">Não foi possível contactar o %1$s para verificar este token</string>
+    <!-- Settings - APK Download Helpers -->
+    <string name="settings_section_download_helpers">Auxiliares de download de APK</string>
+    <string name="settings_download_helpers_subtitle">Aplicativos auxiliares podem baixar APKs originais para você</string>
+    <string name="settings_download_helpers_apps_title">Aplicativos auxiliares</string>
+    <string name="settings_download_helpers_apps_desc">Os aplicativos auxiliares se registram na primeira vez que são executados. Apenas auxiliares confiáveis são usados, e o Morphe verifica cada arquivo antes de aplicar o mod</string>
+    <string name="settings_download_helpers_trusted_count">Confiáveis: %1$d de %2$d</string>
+    <string name="settings_download_helpers_rescan">Escanear novamente</string>
+    <string name="settings_download_helpers_add">Adicionar auxiliar…</string>
+    <string name="settings_download_helpers_add_title">Selecionar aplicativo auxiliar</string>
+    <string name="settings_download_helpers_add_no_answer">O arquivo selecionado não respondeu como um auxiliar de download</string>
+    <string name="settings_download_helpers_add_invalid">O arquivo selecionado retornou metadados de auxiliar inválidos</string>
+    <string name="settings_download_helpers_add_not_saved">Não foi possível salvar o auxiliar na pasta de auxiliares</string>
+    <string name="settings_download_helpers_empty_title">Nenhum aplicativo auxiliar ainda</string>
+    <string name="settings_download_helpers_empty_desc">Execute um aplicativo auxiliar uma vez para registrá-lo aqui ou adicione-o manualmente. O Morphe perguntará se você confia nele antes de usá-lo</string>
+    <string name="settings_download_helpers_untrust">Remover confiança</string>
+    <string name="settings_download_helpers_tag_trusted">Confiável</string>
+    <string name="settings_download_helpers_tag_not_trusted">Não confiável</string>
+    <string name="settings_download_helpers_tag_missing">Ausente</string>
+    <string name="settings_download_helpers_tag_updated">Atualizado de %1$s</string>
+    <string name="settings_download_helpers_untrusted_desc">Não utilizado até que seja confiável</string>
+    <string name="settings_download_helpers_missing_desc">Arquivo auxiliar não encontrado. Execute-o novamente em seu novo local ou remova-o</string>
+    <string name="settings_download_helpers_open_right_away">Abrir assistente imediatamente</string>
+    <string name="settings_download_helpers_open_right_away_desc">Pula o menu de download e abre o assistente confiável diretamente quando apenas um é confiável</string>
+    <string name="settings_download_helpers_batch">Baixar APKs automaticamente em lote</string>
+    <string name="settings_download_helpers_batch_desc">Faz o download de APKs ausentes para apps na fila usando o primeiro assistente confiável</string>
+    <string name="settings_download_helpers_docs">Construindo um helper?</string>
+    <string name="settings_download_helpers_docs_desc">Documentação para criar um assistente JAR ou executável compatível com o Morphe</string>
     <!-- App Info Dialog -->
     <string name="about_component">Desktop</string>
     <string name="about_version_patcher">Patcher v%1$s</string>
@@ -1178,21 +1363,21 @@
     <string name="changelog_section_other">Alterações</string>
     <string name="changelog_section_performance">Desempenho</string>
     <string name="changelog_show_all">Mostrar tudo (%1$d)</string>
-    <string name="changelog_show_less">Mostrar Menos</string>
+    <string name="changelog_show_less">Mostrar menos</string>
     <string name="changelog_view_on_github_button">Ver no GitHub</string>
     <!-- Navigation Pill -->
     <string name="nav_sources">Fontes</string>
     <string name="nav_apps">Apps</string>
     <string name="nav_settings">Configurações</string>
     <!-- Settings - Search & Inline Views -->
-    <string name="settings_search_placeholder">Configurações de pesquisa</string>
+    <string name="settings_search_placeholder">Pesquisar configurações</string>
     <string name="settings_back_to_about">Voltar para Sobre</string>
-    <string name="licenses_back_to_list">Voltar para licenças</string>
+    <string name="licenses_back_to_list">Voltar para Licenças</string>
     <!-- More apps card & community patches -->
     <string name="home_more_apps_title">Mais aplicativos</string>
     <string name="home_more_apps_subtitle">Modificações da comunidade</string>
     <string name="community_patches_notice_title">Fontes de modificações de terceiros</string>
-    <string name="community_patches_notice_message">As fontes de modificações da comunidade são criadas e mantidas por seus próprios autores. O Morphe não analisa nem verifica modificações de terceiros e não se responsabiliza pelo conteúdo deles ou ao que fazem em seu dispositivo.</string>
+    <string name="community_patches_notice_message">As fontes de modificações da comunidade são criadas e mantidas por seus próprios autores. O Morphe não analisa nem verifica modificações de terceiros e não se responsabiliza pelo conteúdo deles ou pelo que fazem em seu dispositivo.</string>
     <!-- Result screen: handoff -->
     <string name="handoff_step_patched">Passo 1 · Modificado</string>
     <string name="handoff_step_failed">Passo 1 · Falhou</string>
@@ -1217,7 +1402,7 @@
     <string name="handoff_headline_not_mounted">%1$s está **modificado, não montado.**</string>
     <string name="handoff_headline_failed">%1$s **falhou.**</string>
     <string name="handoff_headline_cancelled">%1$s foi **cancelado.**</string>
-    <string name="handoff_lede_installed">Instalados em %1$s e prontos para abrir</string>
+    <string name="handoff_lede_installed">Instalado em %1$s e pronto para abrir</string>
     <string name="handoff_lede_mounted">Montado em %1$s sobre o aplicativo original até reiniciar</string>
     <string name="handoff_lede_failed">O APK modificado está pronto, mas a instalação no dispositivo falhou</string>
     <string name="handoff_lede_failed_deleted">A instalação falhou e o APK foi excluído. Modifique o aplicativo novamente para tentar de novo</string>
@@ -1230,7 +1415,7 @@
     <string name="handoff_lede_adb_off">Copie o APK para o seu dispositivo manualmente ou habilite o ADB para instalar diretamente</string>
     <string name="handoff_lede_adb_missing">Copie o APK para o seu dispositivo manualmente ou instale o Android SDK Platform Tools para instalar diretamente</string>
     <string name="handoff_lede_other_key">%1$s já contém %2$s assinado com uma chave diferente</string>
-    <string name="handoff_lede_other_key_auto">%1$s já contém %2$s assinado com uma chave diferente. A Instalação automática está pausada até a confirmação</string>
+    <string name="handoff_lede_other_key_auto">%1$s já contém %2$s assinado com uma chave diferente. A instalação automática está pausada até a confirmação</string>
     <string name="handoff_lede_apk_gone">O APK modificado não está mais neste computador. Modifique o aplicativo novamente para instalar</string>
     <string name="handoff_on_this_computer">Neste computador</string>
     <string name="handoff_fact_package">Pacote</string>
@@ -1283,13 +1468,13 @@
     <string name="handoff_step_replace">Desinstalando %1$s existente…</string>
     <string name="handoff_step_install">Instalando…</string>
     <string name="handoff_step_update">Atualizando…</string>
-    <string name="handoff_step_mount">Mountando…</string>
+    <string name="handoff_step_mount">Montando...</string>
     <string name="handoff_step_links">Redirecionando links…</string>
     <string name="handoff_step_delete">Excluindo APK…</string>
     <string name="handoff_queued">enfileirados</string>
     <string name="handoff_done">concluído</string>
     <string name="handoff_installed_on">Instalado em %1$s</string>
-    <string name="handoff_mounted_on">Montar em %1$s</string>
+    <string name="handoff_mounted_on">Montado em %1$s</string>
     <string name="handoff_installed_caption_links">Links da web compatíveis com %1$s agora abrem no aplicativo modificado</string>
     <string name="handoff_installed_caption">Pronto para abrir em seu dispositivo</string>
     <string name="handoff_mounted_caption">Desmonte a qualquer momento para restaurar o aplicativo original</string>
@@ -1298,7 +1483,7 @@
     <string name="handoff_unmount">Desmontar</string>
     <string name="handoff_another_phone">Outro dispositivo</string>
     <string name="handoff_fail_other_key_title">%1$s em %2$s utiliza uma chave diferente</string>
-    <string name="handoff_fail_other_key_desc">O aplicativo instalado está assinado com uma chave diferente. Substitua-o ou assine com o mesmo keystore</string>
+    <string name="handoff_fail_other_key_desc">O aplicativo instalado está assinado com uma chave diferente. Substitua-o ou assine com o mesmo keystore. Se o Morphe Manager o patcheou, exporte a chave lá em Configurações → Backup → Chave de assinatura, selecione-a nas configurações de assinatura aqui e patcheie novamente</string>
     <string name="handoff_fail_version_title">Incompatibilidade na versão original de %1$s</string>
     <string name="handoff_fail_version_desc">A montagem com root requer a mesma versão deste APK. Atualize o aplicativo original na Google Play primeiro</string>
     <string name="handoff_fail_no_stock_title">A versão original de %1$s não está instalada</string>
@@ -1312,7 +1497,7 @@
     <string name="handoff_copy_error">Copiar erro</string>
     <string name="handoff_signing_settings">Configurações de assinatura</string>
     <string name="handoff_other_key_title">%2$s em %1$s utiliza uma chave diferente</string>
-    <string name="handoff_other_key_desc">O Android não pode atualizar um aplicativo assinado com uma chave diferente. Substitua o aplicativo existente ou assine com o mesmo keystore</string>
+    <string name="handoff_other_key_desc">O Android não pode atualizar um aplicativo assinado com uma chave diferente. Substitua o aplicativo existente ou assine com o mesmo keystore. Se o Morphe Manager o patcheou, exporte a chave lá em Configurações → Backup → Chave de assinatura, selecione-a nas configurações de assinatura aqui e patcheie novamente</string>
     <string name="handoff_replace_and_install">Substituir e instalar</string>
     <string name="handoff_wipe_title">Desinstalar %1$s de %2$s primeiro</string>
     <string name="handoff_wipe_desc">A desinstalação apaga permanentemente todos os dados do aplicativo. O aplicativo modificado começará do zero</string>
@@ -1323,7 +1508,7 @@
     <string name="handoff_temp_cleaned_auto_hint">%1$s liberados após modificação</string>
     <string name="handoff_temp_cleaned_hint">%1$s Liberados</string>
     <string name="handoff_temp_left">%1$s arquivos temporários restantes</string>
-    <string name="handoff_temp_left_hint">Auto limpeza está desabilitada. Os arquivos permanecem até serem limpos</string>
+    <string name="handoff_temp_left_hint">A autolimpeza está desativada. Os arquivos permanecem até serem limpos</string>
     <string name="handoff_clean_up">Limpar</string>
     <string name="handoff_original_kept">APK original mantido</string>
     <string name="handoff_original_kept_hint">Modifique novamente mais tarde sem precisar selecionar o APK outra vez</string>
@@ -1397,4 +1582,64 @@
     <string name="handoff_toast_deleted">%1$s excluído</string>
     <string name="handoff_toast_links_restored">Gerenciamento padrão de links restaurado</string>
     <string name="handoff_toast_pick_one">Selecione ao menos um dispositivo</string>
+    <!-- APK Download Helpers -->
+    <string name="download_helper_get_with">Baixar com %1$s</string>
+    <string name="download_helper_get_with_desc">Faz o download do APK original e o carrega automaticamente</string>
+    <string name="download_helper_busy_desc">Outro download está em andamento</string>
+    <string name="download_helper_open_in_browser">Abrir no navegador</string>
+    <string name="download_helper_open_in_browser_desc">Abrir a página de download no seu navegador</string>
+    <string name="download_helper_untrusted_note">%1$s foi encontrado, mas ainda não é confiável, portanto, não é oferecido aqui</string>
+    <string name="download_helper_review">Revisar %1$s</string>
+    <string name="download_helper_trust_title">Confiar neste auxiliar?</string>
+    <string name="download_helper_trust_subtitle">Um novo auxiliar de download de APK foi encontrado neste computador</string>
+    <string name="download_helper_version">v%1$s</string>
+    <!-- Version and self-reported author of a download helper -->
+    <string name="download_helper_version_by">v%1$s · por %2$s</string>
+    <!-- Field label before the file path of the download helper -->
+    <string name="download_helper_trust_runs">Arquivo</string>
+    <string name="download_helper_trust_sends">Compartilhado com o auxiliar</string>
+    <string name="download_helper_trust_sends_app">App e versão selecionados</string>
+    <string name="download_helper_trust_sends_folder">Pasta de download temporária</string>
+    <string name="download_helper_trust_never_sends">Nunca compartilhado</string>
+    <string name="download_helper_trust_never_sends_keys">Chaves de assinatura e senhas</string>
+    <string name="download_helper_trust_never_sends_settings">Configurações do app e apps modificados</string>
+    <string name="download_helper_trust_warning">Os aplicativos auxiliares são executados diretamente no seu computador, portanto, confie apenas naqueles que você conhece. O Morphe ainda verifica o pacote e a versão de cada arquivo retornado antes de modificar</string>
+    <string name="download_helper_run_file_title">Executar este arquivo?</string>
+    <string name="download_helper_run_file_subtitle">O Morphe executa este arquivo uma vez para ler seus metadados auxiliares</string>
+    <string name="download_helper_run_file_warning">Isso executa o arquivo antes de você confiar nele, com acesso total ao seu computador. Execute apenas arquivos que você conhece. O Morphe perguntará se deseja confiar nele posteriormente</string>
+    <string name="download_helper_run_file_confirm">Executar</string>
+    <string name="download_helper_not_now">Agora não</string>
+    <string name="download_helper_getting_with">Baixando com %1$s</string>
+    <string name="download_helper_failed_title">Falha ao baixar %1$s</string>
+    <string name="download_helper_cancelled_title">Cancelado em %1$s</string>
+    <string name="download_helper_wrong_file_title">O APK não corresponde a %1$s %2$s</string>
+    <!-- Field label above target ABI and device form factor, e.g. arm64-v8a · Phone -->
+    <string name="download_helper_for_label">Destino</string>
+    <string name="download_helper_step_started">Iniciado %1$s</string>
+    <string name="download_helper_step_downloading">Baixando com %1$s</string>
+    <string name="download_helper_step_downloaded">Baixado</string>
+    <string name="download_helper_step_checking">Verificando APK</string>
+    <string name="download_helper_step_cancelled">Cancelado</string>
+    <string name="download_helper_keep_using">Você pode continuar usando o Morphe enquanto o APK é baixado</string>
+    <string name="download_helper_said">Mensagem de %1$s</string>
+    <string name="download_helper_failed_no_reason">O aplicativo auxiliar foi encerrado sem retornar um resultado</string>
+    <string name="download_helper_could_not_start">Não foi possível iniciar o aplicativo auxiliar. Verifique se o arquivo ainda existe e se pode ser executado neste computador</string>
+    <string name="download_helper_no_file">O aplicativo auxiliar não retornou nenhum arquivo .apk, .apkm, .xapk ou .apks válido</string>
+    <string name="download_helper_split_not_allowed">O aplicativo auxiliar retornou um arquivo APK dividido, mas é necessário um APK completo</string>
+    <string name="download_helper_cancelled_body">O download foi cancelado no aplicativo auxiliar antes de ser concluído</string>
+    <string name="download_helper_checked_file">Falha na verificação</string>
+    <string name="download_helper_wrong_file_body">O app auxiliar retornou %1$s em vez de %2$s. O arquivo foi descartado</string>
+    <string name="download_helper_not_saved_title">Não foi possível salvar %1$s %2$s</string>
+    <string name="download_helper_not_saved_body">Não foi possível salvar o APK baixado. Verifique se há espaço em disco suficiente</string>
+    <string name="download_helper_unreadable_file">Não foi possível ler o APK retornado pelo app auxiliar. O arquivo foi descartado</string>
+    <string name="download_helper_try_version">Tente %1$s</string>
+    <!-- Label before the badge naming which download helper provided the APK -->
+    <string name="download_helper_downloaded_by">Baixado por</string>
+    <string name="download_helper_other_version">Solicitado %1$s · esta versão também é suportada</string>
+    <!-- Content translation -->
+    <string name="automatic">Automático</string>
+    <string name="content_translate">Traduzir</string>
+    <string name="content_show_original">Original</string>
+    <string name="content_translation_failed">Falha ao traduzir: %1$s</string>
+    <string name="content_translation_no_network">Sem conexão com a internet</string>
 </resources>

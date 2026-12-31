@@ -4,9 +4,13 @@
         <item quantity="one">%1$d патч дереккөзі жүктелуі сәтсіз аяқталды. Сәтті жүктелгендер қолданылады</item>
         <item quantity="other">%1$d патч дереккөзі жүктелуі сәтсіз аяқталды. Сәтті жүктелгендер қолданылады</item>
     </plurals>
-    <plurals name="home_banner_update_available">
-        <item quantity="one">%1$d патчталған қосымша үшін жаңарту қолжетімді</item>
-        <item quantity="other">%1$d патчталған қосымша үшін жаңартулар қолжетімді</item>
+    <plurals name="home_inspector_device_patched_count">
+        <item quantity="one">%1$d патчтелген қолданба орнатылды</item>
+        <item quantity="other">%1$d патчтелген қолданба орнатылды</item>
+    </plurals>
+    <plurals name="home_blocked_source_subtitle">
+        <item quantity="one">%1$d бұғатталған патч дереккөзі өшірілді. Оны «Дереккөздер» бөлімінде қарап, жойыңыз</item>
+        <item quantity="other">%1$d бұғатталған патч дереккөзі өшірілді. Оларды «Дереккөздер» бөлімінде қарап, жойыңыз</item>
     </plurals>
     <plurals name="settings_runtime_logs_saved_success">
         <item quantity="one">%2$s файлына %1$d жол сақталды</item>
@@ -15,6 +19,10 @@
     <plurals name="count_sources">
         <item quantity="one">%1$d дереккөз </item>
         <item quantity="other">%1$d Дереккөздер</item>
+    </plurals>
+    <plurals name="sources_import_added">
+        <item quantity="one">%1$d дереккөз қосылды</item>
+        <item quantity="other">%1$d дереккөз қосылды</item>
     </plurals>
     <plurals name="licenses_dialog_footer_count">
         <item quantity="one">%1$d кітапхана</item>
@@ -55,6 +63,18 @@
     <plurals name="changelog_change_count">
         <item quantity="one">%1$d өзгеріс</item>
         <item quantity="other">%1$d өзгеріс</item>
+    </plurals>
+    <plurals name="home_seconds_ago">
+        <item quantity="one">%1$d сек бұрын</item>
+        <item quantity="other">%1$d сек бұрын</item>
+    </plurals>
+    <plurals name="home_minutes_ago">
+        <item quantity="one">%1$d мин бұрын</item>
+        <item quantity="other">%1$d мин бұрын</item>
+    </plurals>
+    <plurals name="home_hours_ago">
+        <item quantity="one">%1$d сағ бұрын</item>
+        <item quantity="other">%1$d сағ бұрын</item>
     </plurals>
     <plurals name="changelog_days_ago">
         <item quantity="one">%1$d күн бұрын</item>
@@ -133,5 +153,49 @@
     <plurals name="contributor_commits">
         <item quantity="one">+%1$s коммит</item>
         <item quantity="other">+%1$s коммит</item>
+    </plurals>
+    <plurals name="home_show_hidden_apps_count">
+        <item quantity="one">%1$d жасырылған бағдарламаны көрсету</item>
+        <item quantity="other">%1$d жасырылған бағдарламаларды көрсету</item>
+    </plurals>
+    <plurals name="home_apps_hidden_toast">
+        <item quantity="one">%1$d бағдарлама жасырылды</item>
+        <item quantity="other">%1$d бағдарлама жасырылды</item>
+    </plurals>
+    <plurals name="home_apps_unhidden_toast">
+        <item quantity="one">%1$d бағдарлама жасырынбау күйіне келтірілді</item>
+        <item quantity="other">%1$d бағдарлама жасырынбау күйіне келтірілді</item>
+    </plurals>
+    <plurals name="home_dialog_unhide_all_message">
+        <item quantity="one">%1$d жасырылған бағдарлама бағдарламалар тізіміне қайтарылады</item>
+        <item quantity="other">Барлық %1$d жасырылған қосымшалар қосымшалар тізіміне қайтарады</item>
+    </plurals>
+    <plurals name="notification_batch_patched_title">
+        <item quantity="one">%1$d қолданба патчтелді</item>
+        <item quantity="other">%1$d қолданба патчтелді</item>
+    </plurals>
+    <plurals name="notification_batch_patch_failed_title">
+        <item quantity="one">%1$d қолданба үшін патчтеу сәтсіз аяқталды</item>
+        <item quantity="other">%1$d қолданба үшін патчтеу сәтсіз аяқталды</item>
+    </plurals>
+    <plurals name="notification_batch_installed_title">
+        <item quantity="one">%1$d қолданба орнатылды</item>
+        <item quantity="other">%1$d қолданба орнатылды</item>
+    </plurals>
+    <plurals name="notification_batch_install_failed_title">
+        <item quantity="one">%1$d қолданбаны орнату мүмкін болмады</item>
+        <item quantity="other">%1$d қолданбаны орнату мүмкін болмады</item>
+    </plurals>
+    <plurals name="notification_batch_install_partial_title">
+        <item quantity="one">%2$d қолданбаның %1$d-і орнатылды</item>
+        <item quantity="other">%2$d қолданбаның %1$d-і орнатылды</item>
+    </plurals>
+    <plurals name="notification_install_partial_title">
+        <item quantity="one">%1$s %3$d құрылғының %2$d-іне орнатылды</item>
+        <item quantity="other">%1$s %3$d құрылғының %2$d-іне орнатылды</item>
+    </plurals>
+    <plurals name="notification_mount_partial_title">
+        <item quantity="one">%1$s %3$d құрылғының %2$d-іне орнатылды</item>
+        <item quantity="other">%1$s %3$d құрылғының %2$d-іне орнатылды</item>
     </plurals>
 </resources>

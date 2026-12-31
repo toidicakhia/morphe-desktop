@@ -32,7 +32,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.morphe.engine.config.EngineConfigRepository
 import app.morphe.engine.model.PatchMetadata
-import app.morphe.engine.model.lockState
 import app.morphe.gui.LocalNavController
 import app.morphe.gui.PatchSelectionParams
 import app.morphe.gui.PatchingScreenRoute
@@ -40,12 +39,12 @@ import app.morphe.gui.batch.BatchPatchCoordinator
 import app.morphe.gui.navigateComplex
 import app.morphe.gui.ui.components.MorpheScrollbarStyle
 import app.morphe.gui.ui.components.ScreenErrorDialog
+import app.morphe.gui.ui.components.rememberTranslatedMatcher
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.screens.patches.components.selection.*
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.screenScrim
 import app.morphe.morphe_desktop.generated.resources.*
-import app.morphe.patcher.patch.InstallerType
 import java.awt.Toolkit
 import java.awt.datatransfer.StringSelection
 import kotlinx.coroutines.launch
@@ -62,7 +61,7 @@ fun PatchSelectionScreen(
         parametersOf(
             params.apkPath, params.apkName, params.patchesFilePath, params.packageName, params.apkArchitectures,
             effectiveList, params.patchSourceNames, params.initialSelectionByBundle, params.initialPatchOptions,
-            params.apkVersion, params.initialUseMount,
+            params.apkVersion, params.initialUseMount, params.batchEditPackageName != null,
         )
     }
 ) {
@@ -167,6 +166,37 @@ fun PatchSelectionScreenContent(
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)
         )
 
+        val allPatches = remember(uiState.bundles) { uiState.bundles.flatMap { it.patches } }
+        val matchesPatch = rememberTranslatedMatcher(
+            query = uiState.searchQuery.trim(),
+            items = allPatches,
+            translatable = { it.description.takeIf(String::isNotBlank) },
+            matchesOriginal = { (val name, val description), q ->
+                name.contains(q, ignoreCase = true) || description.contains(q, ignoreCase = true)
+            },
+        )
+        val effectiveFilteredBundles = remember(
+            uiState.bundles,
+            uiState.filteredBundles,
+            uiState.selectedByBundle,
+            uiState.searchQuery,
+            uiState.showOnlySelected,
+            matchesPatch,
+        ) {
+            if (uiState.searchQuery.isBlank()) {
+                uiState.filteredBundles
+            } else {
+                uiState.bundles.map { bundle ->
+                    val selectedInBundle = uiState.selectedByBundle[bundle.bundleId].orEmpty()
+                    bundle.copy(
+                        patches = bundle.patches.filter { patch ->
+                            matchesPatch(patch) && (!uiState.showOnlySelected || patch.uniqueId in selectedInBundle)
+                        },
+                    )
+                }
+            }
+        }
+
         when {
             uiState.isLoading -> {
                 Box(
@@ -211,7 +241,7 @@ fun PatchSelectionScreenContent(
                 val nonEmptySourceIds = uiState.bundles
                     .filter { it.patches.isNotEmpty() }
                     .map { it.bundleId }.toSet()
-                uiState.filteredBundles
+                effectiveFilteredBundles
                     .filter { it.bundleId in nonEmptySourceIds }
                     .all { it.patches.isEmpty() }
             } -> {
@@ -231,8 +261,8 @@ fun PatchSelectionScreenContent(
                 val eligibleBundles = remember(uiState.bundles) {
                     uiState.bundles.filter { it.patches.isNotEmpty() }
                 }
-                val filteredBundlesById = remember(uiState.filteredBundles) {
-                    uiState.filteredBundles.associateBy { it.bundleId }
+                val filteredBundlesById = remember(effectiveFilteredBundles) {
+                    effectiveFilteredBundles.associateBy { it.bundleId }
                 }
                 val hasMultipleBundles = eligibleBundles.size > 1
                 val sectionState = rememberPatchSectionState()
@@ -433,11 +463,10 @@ fun PatchSelectionScreenContent(
                                                 items = group.items,
                                                 key = { it.uniqueId }
                                             ) { patch ->
-                                                val installerType = if (uiState.isRootMode) InstallerType.MOUNT else InstallerType.STANDARD
                                                 PatchListItem(
                                                     patch = patch,
                                                     isSelected = selectedInBundle.contains(patch.uniqueId),
-                                                    lockState = patch.lockState(installerType),
+                                                    lockState = uiState.lockStateOf(patch),
                                                     isNew = patch.uniqueId in newInBundle,
                                                     onToggle = { viewModel.togglePatch(bundle.bundleId, patch.uniqueId) },
                                                     sourceName = null,
@@ -471,6 +500,7 @@ fun PatchSelectionScreenContent(
                 }
 
                 val isBatchEdit = batchEditPackageName != null
+                var preparingPatch by remember { mutableStateOf(false) }
                 PatchSelectionBottomBar(
                     selectedCount = uiState.selectedCount,
                     actionLabel = if (isBatchEdit) {
@@ -483,9 +513,16 @@ fun PatchSelectionScreenContent(
                         if (batchEditPackageName != null) {
                             batchCoordinator.updateSelection(batchEditPackageName, viewModel.captureBatchEditSnapshot())
                             navController.popBackStack()
-                        } else {
-                            val config = viewModel.createPatchConfig(continueOnError)
-                            navController.navigateComplex(PatchingScreenRoute, config)
+                        } else if (!preparingPatch) {
+                            preparingPatch = true
+                            coroutineScope.launch {
+                                try {
+                                    val config = viewModel.createPatchConfig(continueOnError)
+                                    navController.navigateComplex(PatchingScreenRoute, config)
+                                } finally {
+                                    preparingPatch = false
+                                }
+                            }
                         }
                     },
                 )
