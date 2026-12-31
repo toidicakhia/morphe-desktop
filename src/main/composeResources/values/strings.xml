@@ -973,7 +973,7 @@
     <string name="settings_accent_subtitle_default">%1$s · default</string>
     <string name="settings_accent_subtitle_custom">%1$s · custom</string>
     <string name="settings_effects_subtitle">Turn these off on slower machines</string>
-    <string name="settings_motion_subtitle">Controls animations on the result screen</string>
+    <string name="settings_motion_subtitle">Controls animations across the app</string>
     <string name="settings_motion_title">Animations</string>
     <string name="settings_motion_follow_system">Follow system</string>
     <string name="settings_motion_full">Full</string>
@@ -981,7 +981,7 @@
     <string name="settings_motion_desc_system_full">Follows your system setting (currently full motion)</string>
     <string name="settings_motion_desc_system_reduced">Follows your system setting (currently reduced motion)</string>
     <string name="settings_motion_desc_full">Play all animations regardless of the system setting</string>
-    <string name="settings_motion_desc_reduced">Replace motion effects with simple fades</string>
+    <string name="settings_motion_desc_reduced">Cuts animations, stops the animated background, and simplifies transitions for slower machines</string>
     <string name="settings_language_display_title">Display language</string>
     <string name="settings_language_display_desc">Translated by the community on Crowdin</string>
     <string name="settings_reset_appearance">Reset appearance</string>

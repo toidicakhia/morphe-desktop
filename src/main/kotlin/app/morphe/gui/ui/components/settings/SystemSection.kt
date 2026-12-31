@@ -32,6 +32,7 @@ import app.morphe.gui.ui.components.MorpheButtonVariant
 import app.morphe.gui.ui.components.MorpheSegment
 import app.morphe.gui.ui.components.SettingsStateHolder
 import app.morphe.gui.ui.icons.MorpheIcons
+import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.util.AppNotifier
 import app.morphe.gui.util.DeviceMonitor
@@ -57,6 +58,7 @@ internal fun SystemSettings(
     val health = LocalSettingsHealth.current
     val page = LocalSettingsPageState.current
     val uriHandler = LocalUriHandler.current
+    val reducedMotion = LocalReducedMotion.current
     val scope = rememberCoroutineScope()
     val monitor by DeviceMonitor.state.collectAsState()
 
@@ -283,7 +285,7 @@ internal fun SystemSettings(
                         label = stringResource(Res.string.settings_foreign_key_signing_link),
                         variant = MorpheButtonVariant.GHOST,
                         size = MorpheButtonSize.COMPACT,
-                        onClick = { page?.jumpTo(SettingsSectionId.SIGNING) },
+                        onClick = { page?.jumpTo(SettingsSectionId.SIGNING, reducedMotion) },
                     )
                 },
                 onSelect = settings::setForeignKeyAction,

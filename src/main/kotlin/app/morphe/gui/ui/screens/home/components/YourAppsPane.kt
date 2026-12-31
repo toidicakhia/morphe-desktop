@@ -37,6 +37,7 @@ import app.morphe.gui.ui.components.MorpheTooltip
 import app.morphe.gui.ui.components.handCursor
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.motionSpec
 import app.morphe.morphe_desktop.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
 
@@ -123,12 +124,14 @@ private fun PinnableFilterChip(
     val colors = MorpheTheme.colors
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     val pinAlpha by animateFloatAsState(
-        when {
+        targetValue = when {
             pinned -> 1f
             pinHovered -> 0.9f
             hovered -> 0.45f
             else -> 0f
-        }
+        },
+        animationSpec = motionSpec(androidx.compose.animation.core.spring()),
+        label = "pinAlpha",
     )
     val pinTint = when {
         pinned -> if (active) colors.primary else muted

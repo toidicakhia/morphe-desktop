@@ -41,6 +41,9 @@ import app.morphe.gui.ui.components.settings.SettingsSubViewHeader
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.motionEnter
+import app.morphe.gui.ui.theme.motionExit
+import app.morphe.gui.ui.theme.motionSpec
 import app.morphe.morphe_desktop.generated.resources.*
 import com.mikepenz.aboutlibraries.Libs
 import com.mikepenz.aboutlibraries.entity.Library
@@ -226,7 +229,7 @@ private fun LibraryRow(
     val isHovered by hoverInteraction.collectIsHoveredAsState()
     val rotation by animateFloatAsState(
         targetValue = if (expanded) 180f else 0f,
-        animationSpec = MorpheMotion.mediumTween()
+        animationSpec = motionSpec(MorpheMotion.mediumTween())
     )
     val bgAlpha by animateFloatAsState(
         targetValue = when {
@@ -234,7 +237,7 @@ private fun LibraryRow(
             isHovered -> MorpheTheme.alphas.hover
             else -> 0f
         },
-        animationSpec = MorpheMotion.mediumTween()
+        animationSpec = motionSpec(MorpheMotion.mediumTween())
     )
 
     Column(
@@ -320,10 +323,14 @@ private fun LibraryRow(
 
         AnimatedVisibility(
             visible = expanded,
-            enter = expandVertically(expandFrom = Alignment.Top, animationSpec = MorpheMotion.mediumTween()) +
-                fadeIn(animationSpec = MorpheMotion.mediumTween()),
-            exit = shrinkVertically(shrinkTowards = Alignment.Top, animationSpec = MorpheMotion.mediumTween()) +
-                fadeOut(animationSpec = MorpheMotion.fastTween())
+            enter = motionEnter(
+                expandVertically(expandFrom = Alignment.Top, animationSpec = MorpheMotion.mediumTween()) +
+                    fadeIn(animationSpec = MorpheMotion.mediumTween())
+            ),
+            exit = motionExit(
+                shrinkVertically(shrinkTowards = Alignment.Top, animationSpec = MorpheMotion.mediumTween()) +
+                    fadeOut(animationSpec = MorpheMotion.fastTween())
+            )
         ) {
             Column(
                 modifier = Modifier

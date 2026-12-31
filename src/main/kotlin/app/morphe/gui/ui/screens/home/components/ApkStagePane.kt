@@ -40,6 +40,9 @@ import app.morphe.gui.ui.components.DropPromptContent
 import app.morphe.gui.ui.components.handCursor
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.motionEnter
+import app.morphe.gui.ui.theme.motionExit
+import app.morphe.gui.ui.theme.motionSpec
 import app.morphe.morphe_desktop.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
 
@@ -52,7 +55,7 @@ internal fun DropPromptSection(
     val bracketColor = if (isDragHovering) accents.primary.copy(alpha = 0.7f)
         else MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)
     val targetBgColor = if (isDragHovering) accents.primary.copy(alpha = MorpheTheme.alphas.hover) else Color.Transparent
-    val animatedBgColor by animateColorAsState(targetValue = targetBgColor, animationSpec = MorpheMotion.fastTween())
+    val animatedBgColor by animateColorAsState(targetValue = targetBgColor, animationSpec = motionSpec(MorpheMotion.fastTween()))
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -92,8 +95,8 @@ internal fun FullWindowDropOverlay(
 ) {
     AnimatedVisibility(
         visible = visible,
-        enter = fadeIn(MorpheMotion.fastTween()),
-        exit = fadeOut(MorpheMotion.fastTween()),
+        enter = motionEnter(fadeIn(MorpheMotion.fastTween())),
+        exit = motionExit(fadeOut(MorpheMotion.fastTween())),
         modifier = modifier,
     ) {
         val primary = MorpheTheme.colors.primary

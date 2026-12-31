@@ -30,6 +30,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.morphe.gui.ui.theme.Defaults
+import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.util.AppIconState
@@ -150,7 +151,10 @@ private fun AppAvatarPlaceholder(
 @Composable
 fun rememberAppIconFadeIn(icon: AppIconState): AppIconFadeIn {
     val fadeIn = remember(icon.bitmap) { AppIconFadeIn(icon.fadeIn) }
-    LaunchedEffect(fadeIn) { fadeIn.run() }
+    val reducedMotion = LocalReducedMotion.current
+    LaunchedEffect(fadeIn, reducedMotion) {
+        if (reducedMotion) fadeIn.snapToEnd() else fadeIn.run()
+    }
     return fadeIn
 }
 
@@ -166,5 +170,9 @@ class AppIconFadeIn(fadeIn: Boolean) {
 
     suspend fun run() {
         progress.animateTo(1f, tween(Defaults.ANIMATION_DURATION))
+    }
+
+    suspend fun snapToEnd() {
+        progress.snapTo(1f)
     }
 }

@@ -7,6 +7,10 @@ package app.morphe.gui.ui.screens.patching.components
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.LinearWavyProgressIndicator
@@ -31,7 +35,10 @@ import app.morphe.gui.ui.components.MorpheBadgeTone
 import app.morphe.gui.ui.screens.patching.PatchingStatus
 import app.morphe.gui.ui.screens.patching.PatchingUiState
 import app.morphe.gui.ui.theme.Animations
+import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.motionEnter
+import app.morphe.gui.ui.theme.motionExit
 import app.morphe.gui.util.FormatUtils
 import app.morphe.gui.util.countsItems
 import app.morphe.gui.util.currentLocale
@@ -50,6 +57,7 @@ internal fun ExpertProgressHeader(
     uiState: PatchingUiState
 ) {
     val smoothProgress = rememberEasedProgress(uiState.progress)
+    val reducedMotion = LocalReducedMotion.current
     // The task is named only while a step runs, so a run that stopped in one shows where it stopped
     val runningTask = uiState.runningTask?.takeIf { uiState.isInProgress }
 
@@ -71,7 +79,7 @@ internal fun ExpertProgressHeader(
             AnimatedContent(
                 targetState = stepNameToDisplay,
                 label = "step_name_anim",
-                transitionSpec = { Animations.screenEnter togetherWith Animations.screenExit },
+                transitionSpec = { Animations.screenEnter(reducedMotion) togetherWith Animations.screenExit(reducedMotion) },
                 modifier = Modifier.weight(1f, fill = false)
             ) { targetStep ->
                 Text(
@@ -117,7 +125,9 @@ internal fun ExpertProgressHeader(
         ExpertLinearProgressBar(progress = { smoothProgress })
 
         AnimatedVisibility(
-            visible = uiState.heapSamples.isNotEmpty()
+            visible = uiState.heapSamples.isNotEmpty(),
+            enter = motionEnter(fadeIn() + expandVertically()),
+            exit = motionExit(fadeOut() + shrinkVertically()),
         ) {
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 HeapUsageGraph(

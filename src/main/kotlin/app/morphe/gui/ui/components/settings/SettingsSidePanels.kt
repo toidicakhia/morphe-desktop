@@ -63,6 +63,7 @@ import app.morphe.gui.ui.screens.home.components.HeaderBar
 import app.morphe.gui.ui.screens.home.components.HomeSplitLayout
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.motionSpec
 import app.morphe.gui.ui.theme.backgroundOver
 import app.morphe.gui.ui.theme.backgrounds.AnimatedBackground
 import app.morphe.gui.ui.theme.backgrounds.BackgroundType
@@ -348,7 +349,7 @@ private fun PatchStep(label: String, on: Boolean, problem: Boolean = false) {
             on -> primary
             else -> MaterialTheme.colorScheme.outlineVariant
         },
-        MorpheMotion.mediumTween(),
+        motionSpec(MorpheMotion.mediumTween()),
         label = "patchStepDot",
     )
     Row(

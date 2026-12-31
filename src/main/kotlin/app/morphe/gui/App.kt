@@ -236,8 +236,15 @@ fun app(
     val batchState by batchPatchCoordinator.state.collectAsState()
     val scope = rememberCoroutineScope()
     val enableParallaxState = remember { mutableStateOf(initialConfig.enableParallax) }
+    val motionPreferenceState = remember { mutableStateOf(initialConfig.motionPreference) }
+    val systemReducedMotion by produceState(false) { value = SystemMotion.prefersReducedMotion() }
+    val reducedMotion = when (motionPreferenceState.value) {
+        MotionPreference.SYSTEM -> systemReducedMotion
+        MotionPreference.FULL -> false
+        MotionPreference.REDUCED -> true
+    }
     val [parallaxState, parallaxMod] = rememberParallaxState(
-        enableParallax = enableParallaxState.value,
+        enableParallax = enableParallaxState.value && !reducedMotion,
         coroutineScope = scope
     )
 
@@ -258,9 +265,7 @@ fun app(
     val sharpCornersState = remember { mutableStateOf(initialConfig.useSharpCorners) }
     val outlinesState = remember { mutableStateOf(initialConfig.useOutlines) }
     val downloadMissingAppIconsState = remember { mutableStateOf(initialConfig.downloadMissingAppIcons) }
-    val motionPreferenceState = remember { mutableStateOf(initialConfig.motionPreference) }
     val notificationPreferencesState = remember { mutableStateOf(initialConfig.notifications) }
-    val systemReducedMotion by produceState(false) { value = SystemMotion.prefersReducedMotion() }
     val showMoreAppsCardState = remember { mutableStateOf(initialConfig.showMoreAppsCard) }
     val showGreetingPhrasesState = remember { mutableStateOf(initialConfig.showGreetingPhrases) }
     val backgroundSpeedState = remember { mutableFloatStateOf(1f) }
@@ -442,11 +447,7 @@ fun app(
                 LocalCustomAccentColor provides customAccentColorState,
                 LocalSharpCorners provides sharpCornersState,
                 LocalDownloadMissingAppIcons provides downloadMissingAppIconsState,
-                LocalReducedMotion provides when (motionPreferenceState.value) {
-                    MotionPreference.SYSTEM -> systemReducedMotion
-                    MotionPreference.FULL -> false
-                    MotionPreference.REDUCED -> true
-                },
+                LocalReducedMotion provides reducedMotion,
                 LocalShowMoreAppsCard provides showMoreAppsCardState,
                 LocalShowGreetingPhrases provides showGreetingPhrasesState,
                 LocalBackgroundSpeed provides backgroundSpeedState,
@@ -501,8 +502,8 @@ fun app(
                                 AnimatedBackground(
                                     type = seasonalEvent.backgroundOver(backgroundTypeState.value, seasonalThemesState.value),
                                     resolvedType = resolvedRandomBackground,
-                                    enableParallax = enableParallaxState.value,
-                                    speedMultiplier = { backgroundSpeedState.floatValue },
+                                    enableParallax = enableParallaxState.value && !reducedMotion,
+                                    speedMultiplier = { if (reducedMotion) 0f else backgroundSpeedState.floatValue },
                                     patchingCompleted = { patchingCompletedState.value }
                                 )
 
@@ -512,10 +513,10 @@ fun app(
                                     NavHost(
                                         navController = navController,
                                         startDestination = HomeScreenRoute,
-                                        enterTransition = { Animations.screenEnter },
-                                        exitTransition = { Animations.screenExit },
-                                        popEnterTransition = { Animations.screenEnter },
-                                        popExitTransition = { Animations.screenExit }
+                                        enterTransition = { Animations.screenEnter(reducedMotion) },
+                                        exitTransition = { Animations.screenExit(reducedMotion) },
+                                        popEnterTransition = { Animations.screenEnter(reducedMotion) },
+                                        popExitTransition = { Animations.screenExit(reducedMotion) }
                                     ) {
                                         composable<HomeScreenRoute> {
                                             HomeScreen()
@@ -544,10 +545,10 @@ fun app(
                                             BatchPatcherScreen()
                                         }
                                         composable<SettingsScreenRoute>(
-                                            enterTransition = { Animations.pushEnter },
-                                            exitTransition = { Animations.pushExit },
-                                            popEnterTransition = { Animations.pushEnter },
-                                            popExitTransition = { Animations.pushExit }
+                                            enterTransition = { Animations.pushEnter(reducedMotion) },
+                                            exitTransition = { Animations.pushExit(reducedMotion) },
+                                            popEnterTransition = { Animations.pushEnter(reducedMotion) },
+                                            popExitTransition = { Animations.pushExit(reducedMotion) }
                                         ) { backStackEntry ->
                                             val route = backStackEntry.toRoute<SettingsScreenRoute>()
                                             SettingsPage(

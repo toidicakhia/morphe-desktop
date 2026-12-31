@@ -25,6 +25,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.ScrollableDefaults
 import androidx.compose.foundation.gestures.animateScrollBy
+import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.scrollable
@@ -136,8 +137,10 @@ import app.morphe.gui.ui.components.settings.SettingsSection
 import app.morphe.gui.ui.components.settings.SettingsSubViewHeader
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.icons.autoMirrored
+import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.motionSpec
 import app.morphe.gui.ui.theme.outlineStroke
 import app.morphe.gui.util.AvatarLoader
 import app.morphe.gui.util.FormatUtils
@@ -623,13 +626,16 @@ private class PeriodChange(val places: Map<String, Int>) {
 
 @Composable
 private fun Modifier.movesOnPeriodChange(change: PeriodChange, person: Person, place: Int, columns: Int): Modifier {
+    val reducedMotion = LocalReducedMotion.current
     val from = change.places[person.url]
-    val remaining = remember(change) {
+    val remaining = remember(change, reducedMotion) {
         val moves = change.places.isNotEmpty() && from != place &&
             System.nanoTime() - change.atNanos < PERIOD_MOVE_WINDOW_NANOS
-        Animatable(if (moves) 1f else 0f)
+        Animatable(if (moves && !reducedMotion) 1f else 0f)
     }
-    LaunchedEffect(change) { remaining.animateTo(0f, PeriodMoveSpring) }
+    LaunchedEffect(change, reducedMotion) {
+        if (reducedMotion) remaining.snapTo(0f) else remaining.animateTo(0f, PeriodMoveSpring)
+    }
 
     val mirrored = LocalLayoutDirection.current == LayoutDirection.Rtl
     val density = LocalDensity.current
@@ -670,7 +676,7 @@ private fun PersonCell(
     var isTruncated by remember(person.name) { mutableStateOf(false) }
     val cellAlpha by animateFloatAsState(
         targetValue = if (dimmed) UNSELECTED_PERSON_ALPHA else 1f,
-        animationSpec = MorpheMotion.mediumTween(),
+        animationSpec = motionSpec(MorpheMotion.mediumTween()),
         label = "personCellDim",
     )
 
@@ -680,7 +686,7 @@ private fun PersonCell(
         } else {
             Color.Transparent
         },
-        animationSpec = MorpheMotion.fastTween(),
+        animationSpec = motionSpec(MorpheMotion.fastTween()),
         label = "personCellHover",
     )
 
@@ -733,11 +739,12 @@ private fun PersonAvatar(
     selected: Boolean = false,
     httpClient: HttpClient = koinInject(),
 ) {
+    val reducedMotion = LocalReducedMotion.current
     val megaColor = MorpheTheme.colors.warning
     val ringColor = MorpheTheme.colors.primary
     val ringAlpha by animateFloatAsState(
         targetValue = if (selected) 1f else 0f,
-        animationSpec = MorpheMotion.fastTween(),
+        animationSpec = motionSpec(MorpheMotion.fastTween()),
         label = "avatarSelectedRing",
     )
     // Cells are reused positionally, so a period change hands this slot a different person.
@@ -759,18 +766,22 @@ private fun PersonAvatar(
             picture = avatar?.let { AvatarLoader.loadAvatar(it, httpClient) }
         }
     }
-    val pictureAlpha = remember(avatar) { Animatable(if (cachedPicture != null) 1f else 0f) }
-    LaunchedEffect(picture) {
-        pictureAlpha.animateTo(if (picture != null) 1f else 0f, tween(AVATAR_ANIMATION_MILLIS))
+    val pictureAlpha = remember(avatar, reducedMotion) { Animatable(if (cachedPicture != null || reducedMotion) 1f else 0f) }
+    LaunchedEffect(picture, reducedMotion) {
+        val target = if (picture != null) 1f else 0f
+        if (reducedMotion) pictureAlpha.snapTo(target)
+        else pictureAlpha.animateTo(target, tween(AVATAR_ANIMATION_MILLIS))
     }
     var entered by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(Unit) { entered = true }
     val entrance by animateFloatAsState(
-        targetValue = if (entered || !animateEntrance) 1f else 0f,
-        animationSpec = tween(
-            durationMillis = AVATAR_ANIMATION_MILLIS,
-            delayMillis = entranceOrder * AVATAR_STAGGER_MILLIS,
-            easing = EaseOutBack,
+        targetValue = if (reducedMotion || entered || !animateEntrance) 1f else 0f,
+        animationSpec = motionSpec(
+            tween(
+                durationMillis = AVATAR_ANIMATION_MILLIS,
+                delayMillis = entranceOrder * AVATAR_STAGGER_MILLIS,
+                easing = EaseOutBack,
+            )
         ),
         label = "avatarEntrance",
     )
@@ -831,15 +842,20 @@ private fun PersonAvatar(
 
 @Composable
 private fun Modifier.pulsingRing(color: Color): Modifier {
-    val pulse by rememberInfiniteTransition(label = "avatarRing").animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = AVATAR_RING_PULSE_MILLIS, easing = LinearEasing),
-            repeatMode = RepeatMode.Restart,
-        ),
-        label = "avatarRingPulse",
-    )
+    val reducedMotion = LocalReducedMotion.current
+    val pulse = if (reducedMotion) 0f else {
+        val transition = rememberInfiniteTransition(label = "avatarRing")
+        val animated by transition.animateFloat(
+            initialValue = 0f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = AVATAR_RING_PULSE_MILLIS, easing = LinearEasing),
+                repeatMode = RepeatMode.Restart,
+            ),
+            label = "avatarRingPulse",
+        )
+        animated
+    }
     return drawBehind {
         val width = AvatarRingWidth.toPx()
         val radius = (size.minDimension - width) / 2
@@ -1057,14 +1073,16 @@ private fun ContributionCard(
     onOpenCommits: () -> Unit,
 ) {
     val placement = remember { CardPlacement() }
-    LaunchedEffect(placement) {
+    val reducedMotion = LocalReducedMotion.current
+    LaunchedEffect(placement, reducedMotion) {
         val distance = snapshotFlow { placement.scrollBy }.filterNotNull().first()
-        listState.animateScrollBy(distance)
+        if (reducedMotion) listState.scrollBy(distance) else listState.animateScrollBy(distance)
     }
     val currentOnPressOutside by rememberUpdatedState(onPressOutside)
-    val opening = remember { Animatable(0f) }
-    LaunchedEffect(Unit) {
-        opening.animateTo(1f, tween(durationMillis = CARD_OPEN_MILLIS, easing = CardOpenEasing))
+    val opening = remember { Animatable(if (reducedMotion) 1f else 0f) }
+    LaunchedEffect(reducedMotion) {
+        if (reducedMotion) opening.snapTo(1f)
+        else opening.animateTo(1f, tween(durationMillis = CARD_OPEN_MILLIS, easing = CardOpenEasing))
     }
 
     Popup(
@@ -1328,7 +1346,7 @@ private fun CommitsBadge(
                 else -> COMMITS_BADGE_ALPHA
             },
         ),
-        animationSpec = MorpheMotion.fastTween(),
+        animationSpec = motionSpec(MorpheMotion.fastTween()),
         label = "commitsBadgeHover",
     )
 
@@ -1394,7 +1412,7 @@ private fun ProfileRow(
         } else {
             Color.Transparent
         },
-        animationSpec = MorpheMotion.fastTween(),
+        animationSpec = motionSpec(MorpheMotion.fastTween()),
         label = "contributionProfileHover",
     )
 

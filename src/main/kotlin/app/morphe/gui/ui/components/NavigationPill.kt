@@ -35,6 +35,7 @@ import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.screens.home.HomePage
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.motionSpec
 import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.morphe_desktop.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
@@ -61,12 +62,12 @@ fun NavigationPill(
 
     val indicatorOffsetPx by animateIntAsState(
         targetValue = targetOffsetPx,
-        animationSpec = spring(dampingRatio = 0.8f, stiffness = 380f),
+        animationSpec = motionSpec(spring(dampingRatio = 0.8f, stiffness = 380f)),
         label = "navPillIndicatorOffset",
     )
     val indicatorWidthPx by animateIntAsState(
         targetValue = targetWidthPx,
-        animationSpec = spring(dampingRatio = 0.8f, stiffness = 380f),
+        animationSpec = motionSpec(spring(dampingRatio = 0.8f, stiffness = 380f)),
         label = "navPillIndicatorWidth",
     )
 
@@ -108,7 +109,7 @@ fun NavigationPill(
                             isHovered && enabled -> MaterialTheme.colorScheme.onSurface
                             else -> MaterialTheme.colorScheme.onSurfaceVariant
                         },
-                        animationSpec = MorpheMotion.fastTween(),
+                        animationSpec = motionSpec(MorpheMotion.fastTween()),
                         label = "navPillTextColor_${page.name}",
                     )
                     val hoverBg by animateColorAsState(
@@ -117,7 +118,7 @@ fun NavigationPill(
                         } else {
                             Color.Transparent
                         },
-                        animationSpec = MorpheMotion.fastTween(),
+                        animationSpec = motionSpec(MorpheMotion.fastTween()),
                         label = "navPillHoverBg_${page.name}",
                     )
 
@@ -181,7 +182,7 @@ fun OfflineBadge(
     val borderColor by animateColorAsState(
         targetValue = if (isHovered) MaterialTheme.colorScheme.error.copy(alpha = 0.5f)
         else MaterialTheme.colorScheme.error.copy(alpha = 0.2f),
-        animationSpec = MorpheMotion.fastTween(),
+        animationSpec = motionSpec(MorpheMotion.fastTween()),
         label = "offlineBadgeBorder",
     )
 

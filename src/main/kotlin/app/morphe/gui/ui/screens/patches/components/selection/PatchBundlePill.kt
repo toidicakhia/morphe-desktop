@@ -46,6 +46,7 @@ import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.icons.sourceIcon
 import app.morphe.gui.ui.screens.patches.BundlePatches
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.motionSpec
 import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.util.AvatarLoader
 import app.morphe.morphe_desktop.generated.resources.*
@@ -78,6 +79,7 @@ fun PatchBundlePill(
             isHovered -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
             else -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f)
         },
+        animationSpec = motionSpec(androidx.compose.animation.core.spring()),
         label = "bundle_pill_container"
     )
 
@@ -87,6 +89,7 @@ fun PatchBundlePill(
             isHovered -> MaterialTheme.colorScheme.outline.copy(alpha = 0.6f)
             else -> MaterialTheme.colorScheme.outlineVariant
         },
+        animationSpec = motionSpec(androidx.compose.animation.core.spring()),
         label = "bundle_pill_border"
     )
 

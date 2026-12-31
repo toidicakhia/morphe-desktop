@@ -26,6 +26,7 @@ import app.morphe.gui.LocalAdbPreference
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.motionSpec
 import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.ui.theme.outlineStroke
 import app.morphe.gui.util.DeviceMonitor
@@ -59,7 +60,7 @@ fun DeviceIndicator(modifier: Modifier = Modifier) {
     val borderAlpha = if (isDark) 0.4f else 0.6f
     val borderColor by animateColorAsState(
         MaterialTheme.colorScheme.outline.copy(alpha = borderAlpha),
-        animationSpec = MorpheMotion.fastTween()
+        animationSpec = motionSpec(MorpheMotion.fastTween())
     )
 
     Box(modifier = modifier) {

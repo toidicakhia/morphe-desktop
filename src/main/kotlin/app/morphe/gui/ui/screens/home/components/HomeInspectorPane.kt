@@ -92,8 +92,10 @@ import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.screens.home.ApkInfo
 import app.morphe.gui.ui.screens.home.HomeUiState
 import app.morphe.gui.ui.screens.home.PatchedAppState
+import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.SeasonalEvent
+import app.morphe.gui.ui.theme.motionContentTransform
 import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.ui.theme.panelFill
 import app.morphe.gui.util.AppIconSource
@@ -154,6 +156,7 @@ internal fun HomeInspectorPane(
     }
     val downloads: ApkDownloadCoordinator = koinInject()
     val helperDownload by downloads.active.collectAsState()
+    val reducedMotion = LocalReducedMotion.current
     val isDownloading = helperDownload?.stage?.isRunning == true
     // The download card covers the app it was started from. Picking another app while it runs shows that app.
     val downloadStartedFrom = remember(helperDownload?.target, isDownloading) { inspectedEntry?.packageName }
@@ -174,7 +177,7 @@ internal fun HomeInspectorPane(
         AnimatedContent(
             targetState = mode,
             transitionSpec = {
-                fadeIn(tween(150)) togetherWith fadeOut(tween(120))
+                motionContentTransform(reducedMotion, fadeIn(tween(150)) togetherWith fadeOut(tween(120)))
             },
             label = "homeInspectorMode",
             modifier = Modifier.fillMaxSize(),
@@ -1166,9 +1169,10 @@ private fun IdleGreetingHeader(
     onCycle: () -> Unit,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
+    val reducedMotion = LocalReducedMotion.current
     AnimatedContent(
         targetState = greeting,
-        transitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(120)) },
+        transitionSpec = { motionContentTransform(reducedMotion, fadeIn(tween(180)) togetherWith fadeOut(tween(120))) },
         label = "idleGreeting",
         modifier = Modifier
             .fillMaxWidth()

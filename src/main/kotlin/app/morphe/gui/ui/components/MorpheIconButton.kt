@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.motionSpec
 import app.morphe.gui.ui.theme.outlineBorder
 
 enum class MorpheIconButtonSize(val size: Dp, val iconSize: Dp) {
@@ -110,8 +111,8 @@ fun MorpheIconButton(
         MorpheIconButtonVariant.GHOST -> Color.Transparent
     }
 
-    val animatedBg by animateColorAsState(targetBgColor, animationSpec = MorpheMotion.fastTween())
-    val animatedBorder by animateColorAsState(targetBorderColor, animationSpec = MorpheMotion.fastTween())
+    val animatedBg by animateColorAsState(targetBgColor, animationSpec = motionSpec(MorpheMotion.fastTween()))
+    val animatedBorder by animateColorAsState(targetBorderColor, animationSpec = motionSpec(MorpheMotion.fastTween()))
     val showOutline = when (variant) {
         MorpheIconButtonVariant.OUTLINED, MorpheIconButtonVariant.DANGER -> true
         MorpheIconButtonVariant.SURFACE, MorpheIconButtonVariant.PRIMARY -> MorpheTheme.outlines

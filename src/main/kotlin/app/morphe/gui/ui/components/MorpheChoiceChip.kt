@@ -42,6 +42,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.motionSpec
 
 @Composable
 fun MorpheChoiceChip(
@@ -71,7 +72,7 @@ fun MorpheChoiceChip(
     }
     val cornerRadius by animateDpAsState(
         targetValue = targetRadius,
-        animationSpec = if (isSharp) snap() else spring(dampingRatio = 0.7f, stiffness = 400f),
+        animationSpec = motionSpec(if (isSharp) snap() else spring(dampingRatio = 0.7f, stiffness = 400f)),
         label = "chipCornerRadius",
     )
     val shape = RoundedCornerShape(cornerRadius)
@@ -85,7 +86,7 @@ fun MorpheChoiceChip(
             isHovered -> tint.copy(alpha = if (accent != null) 0.7f else 0.4f)
             else -> tint.copy(alpha = if (accent != null) 0.45f else 0.2f)
         },
-        animationSpec = MorpheMotion.fastTween(),
+        animationSpec = motionSpec(MorpheMotion.fastTween()),
     )
     val background by animateColorAsState(
         when {
@@ -94,7 +95,7 @@ fun MorpheChoiceChip(
             isHovered -> tint.copy(alpha = 0.08f)
             else -> Color.Transparent
         },
-        animationSpec = MorpheMotion.fastTween(),
+        animationSpec = motionSpec(MorpheMotion.fastTween()),
     )
     val ink = when {
         !enabled -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
@@ -125,7 +126,7 @@ fun MorpheChoiceChip(
             )
         }
         Row(
-            modifier = Modifier.animateContentSize(MorpheMotion.fastTween()),
+            modifier = Modifier.animateContentSize(motionSpec(MorpheMotion.fastTween())),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {

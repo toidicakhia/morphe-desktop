@@ -81,6 +81,7 @@ import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.motionSpec
 import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.util.currentLocale
 import app.morphe.morphe_desktop.generated.resources.*
@@ -251,7 +252,7 @@ private fun SettingsCategoryEntry(
         hovered -> onSurface.copy(alpha = 0.06f)
         else -> Color.Transparent
     }
-    val bgColor by animateColorAsState(targetBg, MorpheMotion.fastTween(), label = "categoryPillBg")
+    val bgColor by animateColorAsState(targetBg, motionSpec(MorpheMotion.fastTween()), label = "categoryPillBg")
     val contentColor = if (selected) colors.primary else muted
     val reducedMotion = LocalReducedMotion.current
     val chevron by animateFloatAsState(
@@ -337,7 +338,7 @@ private fun SettingsCategoryEntry(
                         section = section,
                         active = state.activeSection == section,
                         problem = health.hasProblem(section),
-                        onClick = { state.jumpTo(section) },
+                        onClick = { state.jumpTo(section, reducedMotion) },
                     )
                 }
             }
@@ -366,10 +367,10 @@ private fun SettingsChapterLink(
             hovered -> onSurface
             else -> muted
         },
-        MorpheMotion.fastTween(),
+        motionSpec(MorpheMotion.fastTween()),
         label = "chapterText",
     )
-    val ribbon by animateFloatAsState(if (active) 1f else 0f, MorpheMotion.mediumTween(), label = "chapterRibbon")
+    val ribbon by animateFloatAsState(if (active) 1f else 0f, motionSpec(MorpheMotion.mediumTween()), label = "chapterRibbon")
 
     Row(
         modifier = modifier
@@ -449,6 +450,7 @@ private fun SettingsStatusFooter(
     onOpenStorage: () -> Unit,
 ) {
     (val primary, val success, val warning, val danger) = MorpheTheme.colors
+    val reducedMotion = LocalReducedMotion.current
     val rule = settingsRuleColor()
     val appKey = stringResource(Res.string.settings_footer_app)
     val deviceKey = stringResource(Res.string.settings_footer_device)
@@ -463,7 +465,7 @@ private fun SettingsStatusFooter(
         ) {
             val problems = health.problems.sortedBy { it.section.ordinal }
             if (problems.isNotEmpty()) {
-                FooterLine(onClick = { state.jumpTo(problems.first().section) }) { _ ->
+                FooterLine(onClick = { state.jumpTo(problems.first().section, reducedMotion) }) { _ ->
                     StatusDot(danger)
                     Text(
                         text = pluralStringResource(Res.plurals.settings_problems_count, problems.size, problems.size),
@@ -472,7 +474,7 @@ private fun SettingsStatusFooter(
                     )
                 }
             }
-            FooterLine(onClick = { state.jumpTo(SettingsSectionId.ABOUT) }) { _ ->
+            FooterLine(onClick = { state.jumpTo(SettingsSectionId.ABOUT, reducedMotion) }) { _ ->
                 FooterKey(appKey, keyWidth)
                 FooterBody {
                     Text(status.version, style = footerStyle(FontWeight.Medium), color = primary, modifier = Modifier.padding(end = 8.dp))
@@ -483,7 +485,7 @@ private fun SettingsStatusFooter(
                     }
                 }
             }
-            FooterLine(onClick = { state.jumpTo(SettingsSectionId.ADB) }) { hovered ->
+            FooterLine(onClick = { state.jumpTo(SettingsSectionId.ADB, reducedMotion) }) { hovered ->
                 FooterKey(deviceKey, keyWidth)
                 FooterBody {
                     FooterValue(status.deviceName ?: stringResource(Res.string.settings_footer_no_device), hovered)
@@ -507,7 +509,7 @@ private fun SettingsStatusFooter(
                     SettingsStorageBar(storage, Modifier.width(36.dp))
                 }
             }
-            FooterLine(onClick = { state.jumpTo(SettingsSectionId.SIGNING) }) { hovered ->
+            FooterLine(onClick = { state.jumpTo(SettingsSectionId.SIGNING, reducedMotion) }) { hovered ->
                 FooterKey(signingKey, keyWidth)
                 FooterBody {
                     FooterValue(
@@ -539,7 +541,7 @@ private fun FooterLine(onClick: () -> Unit, content: @Composable RowScope.(hover
     val hovered by hover.collectIsHoveredAsState()
     val background by animateColorAsState(
         MaterialTheme.colorScheme.onSurface.copy(alpha = if (hovered) FOOTER_HOVER_ALPHA else 0f),
-        MorpheMotion.mediumTween(),
+        motionSpec(MorpheMotion.mediumTween()),
         label = "footerHover",
     )
     Row(
@@ -576,7 +578,7 @@ private fun FooterValue(text: String, hovered: Boolean, color: Color? = null) {
     val resting = MaterialTheme.colorScheme.onSurfaceVariant
     val animated by animateColorAsState(
         if (hovered) MaterialTheme.colorScheme.onSurface else resting,
-        MorpheMotion.mediumTween(),
+        motionSpec(MorpheMotion.mediumTween()),
         label = "footerValue",
     )
     Text(

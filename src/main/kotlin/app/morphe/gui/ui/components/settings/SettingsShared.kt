@@ -44,6 +44,7 @@ import app.morphe.gui.ui.components.handCursor
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.motionSpec
 import app.morphe.morphe_desktop.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
 
@@ -64,6 +65,7 @@ internal fun AccentSwatch(
     val isPressed by hoverInteraction.collectIsPressedAsState()
     val scale by animateFloatAsState(
         targetValue = if (isHovered) 1.08f else 1f,
+        animationSpec = motionSpec(spring()),
         label = "accentSwatchScale",
     )
 
@@ -75,7 +77,7 @@ internal fun AccentSwatch(
 
     val cornerRadius by animateDpAsState(
         targetValue = targetCornerRadius,
-        animationSpec = if (isSharp) snap() else spring(dampingRatio = 0.8f, stiffness = Spring.StiffnessMedium),
+        animationSpec = motionSpec(if (isSharp) snap() else spring(dampingRatio = 0.8f, stiffness = Spring.StiffnessMedium)),
         label = "accentSwatchCornerRadius",
     )
     val shape = RoundedCornerShape(cornerRadius)
@@ -98,12 +100,12 @@ internal fun AccentSwatch(
     }
     val borderWidth by animateDpAsState(
         targetValue = if (selected) 3.dp else 1.dp,
-        animationSpec = MorpheMotion.fastTween(),
+        animationSpec = motionSpec(MorpheMotion.fastTween()),
         label = "accentSwatchBorderWidth",
     )
     val borderColor by animateColorAsState(
         targetValue = targetBorderColor,
-        animationSpec = MorpheMotion.fastTween(),
+        animationSpec = motionSpec(MorpheMotion.fastTween()),
         label = "accentSwatchBorderColor",
     )
 

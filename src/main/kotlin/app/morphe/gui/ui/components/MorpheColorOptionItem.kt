@@ -32,6 +32,7 @@ import androidx.compose.ui.window.Dialog
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.motionSpec
 import app.morphe.morphe_desktop.generated.resources.*
 import kotlinx.coroutines.flow.drop
 import org.jetbrains.compose.resources.stringResource
@@ -119,7 +120,7 @@ fun MorpheColorOptionItem(
     val fieldBorder by animateColorAsState(
         if (isFocused) colors.primary.copy(alpha = 0.6f)
         else colors.primary.copy(alpha = 0.2f),
-        animationSpec = MorpheMotion.fastTween(),
+        animationSpec = motionSpec(MorpheMotion.fastTween()),
         label = "colorFieldBorder",
     )
 

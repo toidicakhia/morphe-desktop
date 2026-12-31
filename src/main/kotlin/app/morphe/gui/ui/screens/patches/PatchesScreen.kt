@@ -7,6 +7,7 @@ package app.morphe.gui.ui.screens.patches
 
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -27,6 +28,7 @@ import app.morphe.gui.ui.components.ScreenErrorDialog
 import app.morphe.gui.ui.components.sources.SourceLogo
 import app.morphe.gui.ui.screens.home.components.releaseUrl
 import app.morphe.gui.ui.screens.patches.components.patches.*
+import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.util.LocalPatchSourceHeader
 import app.morphe.gui.util.MorpheFilePicker
@@ -172,7 +174,7 @@ fun PatchesScreenContent(
                         val targetRailWidth = 340.dp
                         val railWidth by animateDpAsState(
                             targetValue = if (showVersionRail && !uiState.isLocalSource) targetRailWidth else 0.dp,
-                            animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+                            animationSpec = if (LocalReducedMotion.current) snap() else spring(stiffness = Spring.StiffnessMediumLow),
                         )
                         if (railWidth > 0.dp) {
                             Box(Modifier.width(railWidth).fillMaxHeight().clipToBounds()) {

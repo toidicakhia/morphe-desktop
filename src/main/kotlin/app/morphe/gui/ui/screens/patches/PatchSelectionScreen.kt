@@ -7,6 +7,8 @@ package app.morphe.gui.ui.screens.patches
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.HorizontalScrollbar
 import androidx.compose.foundation.VerticalScrollbar
@@ -42,7 +44,10 @@ import app.morphe.gui.ui.components.ScreenErrorDialog
 import app.morphe.gui.ui.components.rememberTranslatedMatcher
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.screens.patches.components.selection.*
+import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.motionEnter
+import app.morphe.gui.ui.theme.motionExit
 import app.morphe.gui.ui.theme.screenScrim
 import app.morphe.morphe_desktop.generated.resources.*
 import java.awt.Toolkit
@@ -78,6 +83,7 @@ fun PatchSelectionScreenContent(
     batchEditPackageName: String? = null,
 ) {
     val primaryColor = MorpheTheme.colors.primary
+    val reducedMotion = LocalReducedMotion.current
     val navController = LocalNavController.current
     val engineConfigRepository: EngineConfigRepository = koinInject()
     val batchCoordinator: BatchPatchCoordinator = koinInject()
@@ -142,8 +148,8 @@ fun PatchSelectionScreenContent(
             }
             AnimatedVisibility(
                 visible = showCommandPreview,
-                enter = expandVertically(),
-                exit = shrinkVertically()
+                enter = motionEnter(expandVertically() + fadeIn()),
+                exit = motionExit(shrinkVertically() + fadeOut())
             ) {
                 CommandPreview(
                     command = commandPreview,
@@ -282,7 +288,8 @@ fun PatchSelectionScreenContent(
                             filteredMap[bundle.bundleId]?.patches?.isNotEmpty() == true
                         }
                         if (firstWithResultsIndex >= 0) {
-                            pagerState.animateScrollToPage(firstWithResultsIndex)
+                            if (reducedMotion) pagerState.scrollToPage(firstWithResultsIndex)
+                            else pagerState.animateScrollToPage(firstWithResultsIndex)
                         }
                     }
                 }
@@ -339,7 +346,12 @@ fun PatchSelectionScreenContent(
                                     totalCount = totalCount,
                                     isSelected = isSelected,
                                     hasResults = hasResults,
-                                    onClick = { coroutineScope.launch { pagerState.animateScrollToPage(index) } },
+                                    onClick = {
+                                        coroutineScope.launch {
+                                            if (reducedMotion) pagerState.scrollToPage(index)
+                                            else pagerState.animateScrollToPage(index)
+                                        }
+                                    },
                                     modifier = Modifier.padding(end = 8.dp)
                                 )
                             }

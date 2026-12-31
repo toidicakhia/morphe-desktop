@@ -76,6 +76,7 @@ import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.screens.home.components.humanSize
 import app.morphe.gui.ui.screens.home.components.relativeOrShortDate
 import app.morphe.gui.ui.screens.patches.PatchesUiState
+import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.cardFill
 import app.morphe.gui.ui.theme.contrastingForeground
@@ -162,11 +163,14 @@ internal fun VersionRail(
     val modeIcon = modeIcon(state)
     val showDownloaded = !state.isOffline
 
-    LaunchedEffect(state.selectedRelease?.tagName, entries) {
+    val reducedMotion = LocalReducedMotion.current
+    LaunchedEffect(state.selectedRelease?.tagName, entries, reducedMotion) {
         val tag = state.selectedRelease?.tagName ?: return@LaunchedEffect
         val index = entries.indexOfFirst { it.key == tag }
         val visible = listState.layoutInfo.visibleItemsInfo.map { it.key }
-        if (index >= 0 && tag !in visible) listState.animateScrollToItem(index)
+        if (index >= 0 && tag !in visible) {
+            if (reducedMotion) listState.scrollToItem(index) else listState.animateScrollToItem(index)
+        }
     }
 
     Column(

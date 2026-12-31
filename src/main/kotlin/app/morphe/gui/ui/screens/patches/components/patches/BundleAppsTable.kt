@@ -93,6 +93,8 @@ import app.morphe.gui.ui.screens.home.components.DisclosureExit
 import app.morphe.gui.ui.screens.patches.BundleContents
 import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.motionEnter
+import app.morphe.gui.ui.theme.motionExit
 import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.util.FormatUtils
 import app.morphe.gui.util.LocalPatchSourceHeader
@@ -370,10 +372,11 @@ private fun ConnectedAppCard(
     shouldAnimate: Boolean = false,
 ) {
     val scheme = MaterialTheme.colorScheme
+    val reducedMotion = LocalReducedMotion.current
     val borderColor = if (isOpen) scheme.outlineVariant else scheme.outlineVariant.copy(alpha = 0.6f)
-    val enterProgress = remember(animationKey, row.key) { Animatable(if (shouldAnimate) 0f else 1f) }
-    LaunchedEffect(animationKey, row.key) {
-        if (shouldAnimate) {
+    val enterProgress = remember(animationKey, row.key, reducedMotion) { Animatable(if (shouldAnimate && !reducedMotion) 0f else 1f) }
+    LaunchedEffect(animationKey, row.key, reducedMotion) {
+        if (shouldAnimate && !reducedMotion) {
             delay((index.coerceAtMost(10) * 28).milliseconds)
             enterProgress.animateTo(1f, tween(durationMillis = 220))
         }
@@ -395,7 +398,7 @@ private fun ConnectedAppCard(
             baseTag = baseTag,
             onToggle = onToggle,
         )
-        AnimatedVisibility(visible = isOpen, enter = DisclosureEnter, exit = DisclosureExit) {
+        AnimatedVisibility(visible = isOpen, enter = motionEnter(DisclosureEnter), exit = motionExit(DisclosureExit)) {
             PatchPanel(
                 row = row,
                 baseTag = baseTag,
@@ -1059,7 +1062,7 @@ private fun PatchCell(
             )
         }
         if (hasOptions) {
-            AnimatedVisibility(visible = showOptions, enter = DisclosureEnter, exit = DisclosureExit) {
+            AnimatedVisibility(visible = showOptions, enter = motionEnter(DisclosureEnter), exit = motionExit(DisclosureExit)) {
                 Column(verticalArrangement = Arrangement.spacedBy(PatchCellGap)) {
                     patch.options.forEach { (val title, val description) ->
                         Column(

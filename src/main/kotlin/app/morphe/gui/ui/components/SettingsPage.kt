@@ -86,6 +86,8 @@ import app.morphe.gui.ui.screens.home.components.SimpleTopBar
 import app.morphe.gui.ui.screens.patching.PatchingSessionTracker
 import app.morphe.gui.ui.theme.Animations
 import app.morphe.gui.ui.theme.Defaults
+import app.morphe.gui.ui.theme.LocalReducedMotion
+import app.morphe.gui.ui.theme.motionContentTransform
 import app.morphe.gui.util.DeviceMonitor
 import app.morphe.morphe_desktop.generated.resources.*
 import kotlinx.coroutines.flow.drop
@@ -117,6 +119,7 @@ fun SettingsPage(
     modifier: Modifier = Modifier,
 ) {
     val settings = LocalSettingsState.current
+    val reducedMotion = LocalReducedMotion.current
     val isPatching by LocalIsPatching.current
     val currentLanguage = LocalLanguageState.current.current
     val page = rememberSettingsPageState(
@@ -157,8 +160,8 @@ fun SettingsPage(
             subView = SettingsSubView.CHANGELOG
         }
     }
-    LaunchedEffect(initialSection) {
-        if (initialSection != null && openChangelogToken == 0) page.jumpTo(initialSection)
+    LaunchedEffect(initialSection, reducedMotion) {
+        if (initialSection != null && openChangelogToken == 0) page.jumpTo(initialSection, reducedMotion)
     }
     LaunchedEffect(page) {
         snapshotFlow { page.navigations }.drop(1).collect { subView = SettingsSubView.NONE }
@@ -232,11 +235,14 @@ fun SettingsPage(
                         modifier = Modifier.weight(1f).fillMaxHeight(),
                         transitionSpec = {
                             val exit = if (initialState == SettingsSubView.NONE) {
-                                Animations.fadeOut + ExitTransition.KeepUntilTransitionsFinished
+                                Animations.fadeOut(reducedMotion) + ExitTransition.KeepUntilTransitionsFinished
                             } else {
-                                Animations.fadeOut
+                                Animations.fadeOut(reducedMotion)
                             }
-                            fadeIn(tween(Defaults.SCREEN_ENTER_DURATION, easing = LinearOutSlowInEasing)) togetherWith exit
+                            motionContentTransform(
+                                reducedMotion,
+                                fadeIn(tween(Defaults.SCREEN_ENTER_DURATION, easing = LinearOutSlowInEasing)) togetherWith exit,
+                            )
                         },
                     ) { target ->
                         if (target == SettingsSubView.NONE) {

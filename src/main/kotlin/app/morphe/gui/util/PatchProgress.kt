@@ -15,6 +15,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
 import app.morphe.engine.PatchEngine.PatchStep
+import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.morphe_desktop.generated.resources.*
 import app.morphe.patcher.PatcherTask
 import kotlinx.coroutines.flow.collectLatest
@@ -141,10 +142,14 @@ private val PatchStep.weight
  */
 @Composable
 fun rememberEasedProgress(progress: Float): Float {
+    val reducedMotion = LocalReducedMotion.current
     val shown = remember { Animatable(progress) }
     val target by rememberUpdatedState(progress)
-    LaunchedEffect(shown) {
-        snapshotFlow { target }.collectLatest { shown.animateTo(it, spring(stiffness = Spring.StiffnessVeryLow)) }
+    LaunchedEffect(shown, reducedMotion) {
+        snapshotFlow { target }.collectLatest {
+            if (reducedMotion) shown.snapTo(it)
+            else shown.animateTo(it, spring(stiffness = Spring.StiffnessVeryLow))
+        }
     }
-    return shown.value
+    return if (reducedMotion) progress else shown.value
 }

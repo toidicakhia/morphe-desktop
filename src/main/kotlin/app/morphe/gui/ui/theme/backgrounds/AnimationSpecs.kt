@@ -20,6 +20,7 @@ import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.onPointerEvent
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.IntSize
+import app.morphe.gui.ui.theme.LocalReducedMotion
 import kotlin.math.PI
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
@@ -55,9 +56,18 @@ fun rememberAnimatedTime(speedMultiplier: Float): State<Float> {
         var lastFrameMs = withInfiniteAnimationFrameMillis { it }
         var currentSpeed = targetSpeed.floatValue
         while (true) {
+            if (targetSpeed.floatValue == 0f && currentSpeed < STOPPED_SPEED) {
+                currentSpeed = 0f
+                snapshotFlow { targetSpeed.floatValue }.first { it != 0f }
+                lastFrameMs = withInfiniteAnimationFrameMillis { it }
+            }
             withInfiniteAnimationFrameMillis { frameMs ->
                 val delta = (frameMs - lastFrameMs).coerceIn(0L, 64L).toFloat()
                 lastFrameMs = frameMs
+                if (targetSpeed.floatValue == 0f) {
+                    currentSpeed = 0f
+                    return@withInfiniteAnimationFrameMillis
+                }
                 // Smoothly ramp speed toward target (~0.8s transition).
                 currentSpeed += (targetSpeed.floatValue - currentSpeed) * (delta / 1000f) * 2.5f
                 time.floatValue += delta * currentSpeed
@@ -90,6 +100,10 @@ fun BackgroundStepEffect(
             withInfiniteAnimationFrameMillis { frameMs ->
                 val delta = (frameMs - lastFrameMs).coerceIn(0L, 64L).toFloat()
                 lastFrameMs = frameMs
+                if (targetSpeed.floatValue == 0f) {
+                    currentSpeed = 0f
+                    return@withInfiniteAnimationFrameMillis
+                }
                 currentSpeed += (targetSpeed.floatValue - currentSpeed) * (delta / 1000f) * 2.5f
                 currentOnStep(delta * currentSpeed)
             }
@@ -117,11 +131,12 @@ internal fun DrawScope.drawRadialGlow(
 internal fun unitRadialGlow(vararg stops: Pair<Float, Color>): Brush =
     Brush.radialGradient(colorStops = stops, center = Offset.Zero, radius = 1f)
 
-/** Fires [onCompleted] once when [patchingCompleted] transitions to true. */
+/** Fires [onCompleted] once when [patchingCompleted] transitions to true, unless motion is reduced. */
 @Composable
 fun CompletionEffect(patchingCompleted: Boolean, onCompleted: () -> Unit) {
-    LaunchedEffect(patchingCompleted) {
-        if (patchingCompleted) onCompleted()
+    val reducedMotion = LocalReducedMotion.current
+    LaunchedEffect(patchingCompleted, reducedMotion) {
+        if (patchingCompleted && !reducedMotion) onCompleted()
     }
 }
 

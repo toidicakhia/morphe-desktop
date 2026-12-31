@@ -64,7 +64,9 @@ import app.morphe.gui.ui.screens.home.components.handleContinue
 import app.morphe.gui.ui.screens.home.components.openFilesPicker
 import app.morphe.gui.ui.screens.home.components.proceedToPatching
 import app.morphe.gui.ui.theme.Defaults
+import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.backgrounds.startBackgroundMotion
+import app.morphe.gui.ui.theme.motionEnter
 import app.morphe.gui.util.LocalPatchSourceHeader
 import app.morphe.gui.util.MorpheFilePicker
 import app.morphe.gui.util.PatchException
@@ -130,6 +132,7 @@ fun HomeScreenContent(
     val appUpdateState by appUpdateManager.state.collectAsState()
     val isPatching by LocalIsPatching.current
     val exitApplication = LocalExitApplication.current
+    val reducedMotion = LocalReducedMotion.current
 
     LaunchedEffect(viewModel) {
         viewModel.navigateToBatch.collect {
@@ -159,7 +162,8 @@ fun HomeScreenContent(
             pageOrder = order
             snapshotFlow { pagerState.currentPage }.first { order[it] == shown }
         }
-        pagerState.animateScrollToPage(order.indexOf(target))
+        val targetPage = order.indexOf(target)
+        if (reducedMotion) pagerState.scrollToPage(targetPage) else pagerState.animateScrollToPage(targetPage)
     }
 
     val settingsState = LocalSettingsState.current
@@ -653,11 +657,13 @@ fun HomeScreenContent(
 
                         AnimatedVisibility(
                             visible = contentVisible,
-                            enter = fadeIn(tween(Defaults.SCREEN_ENTER_DURATION)) +
-                                scaleIn(
-                                    initialScale = Defaults.DIALOG_SCALE,
-                                    animationSpec = tween(Defaults.SCREEN_ENTER_DURATION, easing = FastOutSlowInEasing)
-                                ),
+                            enter = motionEnter(
+                                fadeIn(tween(Defaults.SCREEN_ENTER_DURATION)) +
+                                    scaleIn(
+                                        initialScale = Defaults.DIALOG_SCALE,
+                                        animationSpec = tween(Defaults.SCREEN_ENTER_DURATION, easing = FastOutSlowInEasing)
+                                    )
+                            ),
                             modifier = Modifier.weight(1f).fillMaxWidth()
                         ) {
                             Column(modifier = Modifier.fillMaxSize()) {

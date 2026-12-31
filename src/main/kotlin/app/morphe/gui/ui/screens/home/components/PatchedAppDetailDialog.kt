@@ -63,6 +63,8 @@ import app.morphe.gui.ui.screens.home.PatchedAppState
 import app.morphe.gui.ui.screens.home.RecallUpdateInfo
 import app.morphe.gui.ui.theme.LocalThemeState
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.motionEnter
+import app.morphe.gui.ui.theme.motionExit
 import app.morphe.gui.ui.theme.ThemeStyle
 import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.util.PatchSourceNaming
@@ -543,7 +545,7 @@ fun PatchedAppDetailDialog(
                     expanded = detailsExpanded,
                     onToggle = { detailsExpanded = !detailsExpanded },
                 )
-                AnimatedVisibility(visible = detailsExpanded, enter = DisclosureEnter, exit = DisclosureExit) {
+                AnimatedVisibility(visible = detailsExpanded, enter = motionEnter(DisclosureEnter), exit = motionExit(DisclosureExit)) {
                 Column(
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -578,7 +580,7 @@ fun PatchedAppDetailDialog(
                         trailing = "$patchCount",
                         onToggle = { patchesExpanded = !patchesExpanded },
                     )
-                    AnimatedVisibility(visible = patchesExpanded, enter = DisclosureEnter, exit = DisclosureExit) {
+                    AnimatedVisibility(visible = patchesExpanded, enter = motionEnter(DisclosureEnter), exit = motionExit(DisclosureExit)) {
                     Column(
                         modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
                         verticalArrangement = Arrangement.spacedBy(2.dp),

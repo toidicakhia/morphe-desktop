@@ -50,6 +50,9 @@ import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.theme.LocalThemeState
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.ThemeStyle
+import app.morphe.gui.ui.theme.motionEnter
+import app.morphe.gui.ui.theme.motionExit
+import app.morphe.gui.ui.theme.motionSpec
 import app.morphe.gui.ui.theme.contrastingForeground
 import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.ui.theme.shiftLightness
@@ -276,9 +279,11 @@ fun AppCard(
 
     val hoverProgress by animateFloatAsState(
         targetValue = if (isHovered && interactive) 1f else 0f,
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioNoBouncy,
-            stiffness = Spring.StiffnessLow
+        animationSpec = motionSpec(
+            spring(
+                dampingRatio = Spring.DampingRatioNoBouncy,
+                stiffness = Spring.StiffnessLow
+            )
         ),
         label = "hover_progress"
     )
@@ -410,8 +415,8 @@ fun AppCard(
             }
             AnimatedVisibility(
                 visible = isHovered,
-                enter = fadeIn(),
-                exit = fadeOut(),
+                enter = motionEnter(fadeIn()),
+                exit = motionExit(fadeOut()),
                 modifier = Modifier.align(Alignment.TopEnd).padding(6.dp),
             ) {
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {

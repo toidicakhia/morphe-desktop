@@ -51,6 +51,8 @@ import app.morphe.gui.data.repository.UpdateCheckRepository
 import app.morphe.gui.ui.components.settings.SettingsSubViewHeader
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.motionEnter
+import app.morphe.gui.ui.theme.motionExit
 import app.morphe.gui.util.*
 import app.morphe.morphe_desktop.generated.resources.*
 import java.time.LocalDate
@@ -406,8 +408,8 @@ private fun ChangelogTimelineRow(
             // Expanded Release Body
             this@Column.AnimatedVisibility(
                 visible = expanded && hasBody,
-                enter = fadeIn() + expandVertically(),
-                exit = fadeOut() + shrinkVertically(),
+                enter = motionEnter(fadeIn() + expandVertically()),
+                exit = motionExit(fadeOut() + shrinkVertically()),
             ) {
                 Box(
                     modifier = Modifier

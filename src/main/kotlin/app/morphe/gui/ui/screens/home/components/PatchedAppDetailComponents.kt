@@ -55,6 +55,8 @@ import app.morphe.gui.ui.components.handCursor
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.motionEnter
+import app.morphe.gui.ui.theme.motionExit
 import app.morphe.gui.ui.theme.contrastingForeground
 import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.morphe_desktop.generated.resources.*
@@ -179,7 +181,7 @@ internal fun AssemblyRow(
                 MorpheChevron(expanded = expanded, tint = accent.copy(alpha = 0.7f))
             }
         }
-        AnimatedVisibility(visible = expanded, enter = DisclosureEnter, exit = DisclosureExit) {
+        AnimatedVisibility(visible = expanded, enter = motionEnter(DisclosureEnter), exit = motionExit(DisclosureExit)) {
             Column(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 12.dp),

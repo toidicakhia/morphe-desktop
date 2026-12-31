@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.contrastingForeground
+import app.morphe.gui.ui.theme.motionSpec
 import app.morphe.gui.ui.theme.outlineBorder
 
 /** Visual weight and styling variants for [MorpheButton]. */
@@ -92,7 +93,7 @@ fun MorpheButton(
     val isPressed by interactionSource.collectIsPressedAsState()
     val pressScale by animateFloatAsState(
         targetValue = if (isPressed && enabled) 0.98f else 1f,
-        animationSpec = spring(dampingRatio = 0.6f, stiffness = 800f),
+        animationSpec = motionSpec(spring(dampingRatio = 0.6f, stiffness = 800f)),
         label = "buttonPressScale",
     )
 
@@ -172,8 +173,8 @@ fun MorpheButton(
         }
     }
 
-    val animatedBg by animateColorAsState(targetBgColor, animationSpec = MorpheMotion.fastTween())
-    val animatedBorder by animateColorAsState(targetBorderColor, animationSpec = MorpheMotion.fastTween())
+    val animatedBg by animateColorAsState(targetBgColor, animationSpec = motionSpec(MorpheMotion.fastTween()))
+    val animatedBorder by animateColorAsState(targetBorderColor, animationSpec = motionSpec(MorpheMotion.fastTween()))
     val showOutline = variant == MorpheButtonVariant.OUTLINED ||
         (variant != MorpheButtonVariant.GHOST && MorpheTheme.outlines)
 

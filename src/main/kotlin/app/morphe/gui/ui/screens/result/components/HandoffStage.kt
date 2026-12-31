@@ -120,17 +120,24 @@ internal fun HandoffTrack(
     val running = lanes.any { it == HandoffLane.RUNNING }
     val forked = lanes.size > 1 && !vertical
 
-    val transition = rememberInfiniteTransition()
-    val phase by transition.animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(RAIL_MILLIS, easing = LinearEasing)),
-    )
-    val fly by transition.animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(FLY_MILLIS, easing = LinearEasing)),
-    )
+    val phase = if (reducedMotion) 0f else {
+        val transition = rememberInfiniteTransition()
+        val animated by transition.animateFloat(
+            initialValue = 0f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(tween(RAIL_MILLIS, easing = LinearEasing)),
+        )
+        animated
+    }
+    val fly = if (reducedMotion) 0f else {
+        val transition = rememberInfiniteTransition()
+        val animated by transition.animateFloat(
+            initialValue = 0f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(tween(FLY_MILLIS, easing = LinearEasing)),
+        )
+        animated
+    }
     var hole by remember { mutableStateOf(Rect.Zero) }
 
     Box(
@@ -295,17 +302,21 @@ internal fun HandoffPhone(
     val body = MaterialTheme.colorScheme.surface
     val tile = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)
 
-    val pulse by rememberInfiniteTransition().animateFloat(
-        initialValue = 1f,
-        targetValue = 0.4f,
-        animationSpec = infiniteRepeatable(tween(500), RepeatMode.Reverse),
-    )
+    val pulse = if (reducedMotion) 1f else {
+        val transition = rememberInfiniteTransition()
+        val animated by transition.animateFloat(
+            initialValue = 1f,
+            targetValue = 0.4f,
+            animationSpec = infiniteRepeatable(tween(500), RepeatMode.Reverse),
+        )
+        animated
+    }
     val land = remember { Animatable(if (lane == HandoffLane.DONE) 1f else 0f) }
     val shake = remember { Animatable(0f) }
-    LaunchedEffect(lane) {
+    LaunchedEffect(lane, reducedMotion) {
         when (lane) {
             HandoffLane.DONE -> if (land.value < 1f) {
-                if (reducedMotion) land.animateTo(1f, tween(300)) else land.animateTo(1f, spring(dampingRatio = 0.55f, stiffness = Spring.StiffnessLow))
+                if (reducedMotion) land.snapTo(1f) else land.animateTo(1f, spring(dampingRatio = 0.55f, stiffness = Spring.StiffnessLow))
             }
             HandoffLane.FAILED -> {
                 land.snapTo(0f)

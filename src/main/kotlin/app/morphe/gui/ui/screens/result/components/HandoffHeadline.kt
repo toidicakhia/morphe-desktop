@@ -55,6 +55,7 @@ import app.morphe.gui.ui.components.MorpheBadgeVariant
 import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.motionContentTransform
 import app.morphe.morphe_desktop.generated.resources.Res
 import app.morphe.morphe_desktop.generated.resources.handoff_step_patched
 import kotlin.math.abs
@@ -153,6 +154,7 @@ internal fun HandoffHeadline(
     stepOneText: String? = null,
     stepOneTone: MorpheBadgeTone = MorpheBadgeTone.Success,
 ) {
+    val reducedMotion = LocalReducedMotion.current
     Column(modifier = modifier) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -171,7 +173,7 @@ internal fun HandoffHeadline(
                 )
                 AnimatedContent(
                     targetState = tag to tagTone,
-                    transitionSpec = { fadeIn(MorpheMotion.mediumTween()) togetherWith fadeOut(MorpheMotion.fastTween()) },
+                    transitionSpec = { motionContentTransform(reducedMotion, fadeIn(MorpheMotion.mediumTween()) togetherWith fadeOut(MorpheMotion.fastTween())) },
                 ) { [text, tone] ->
                     MorpheBadge(
                         text = text,
@@ -199,7 +201,7 @@ internal fun HandoffHeadline(
         Spacer(Modifier.height(12.dp))
         AnimatedContent(
             targetState = lede,
-            transitionSpec = { fadeIn(MorpheMotion.revealTween(MorpheMotion.DURATION_REVEAL_SHORT)) togetherWith fadeOut(MorpheMotion.fastTween()) },
+            transitionSpec = { motionContentTransform(reducedMotion, fadeIn(MorpheMotion.revealTween(MorpheMotion.DURATION_REVEAL_SHORT)) togetherWith fadeOut(MorpheMotion.fastTween())) },
         ) { text ->
             Text(
                 text = text,
@@ -249,8 +251,7 @@ private fun NeonHeadline(
     val buzz = remember { Animatable(0f) }
     LaunchedEffect(accent) {
         if (reducedMotion) {
-            fade.snapTo(0f)
-            fade.animateTo(1f, MorpheMotion.revealTween())
+            fade.snapTo(1f)
         } else {
             power.snapTo(0f)
             power.animateTo(POWER_TOTAL.toFloat(), tween(POWER_TOTAL, easing = LinearEasing))
@@ -262,15 +263,18 @@ private fun NeonHeadline(
         buzz.snapTo(BUZZ_ALPHA)
         buzz.animateTo(0f, tween(BUZZ_MILLIS))
     }
-    val transition = rememberInfiniteTransition()
-    val failing = transition.animateFloat(0f, 1f, infiniteRepeatable(tween(FAILING_MILLIS, easing = LinearEasing)))
-    val hum = transition.animateFloat(1f, HUM_DIM, infiniteRepeatable(tween(HUM_MILLIS), RepeatMode.Reverse))
+    val failing = if (reducedMotion) null else {
+        rememberInfiniteTransition().animateFloat(0f, 1f, infiniteRepeatable(tween(FAILING_MILLIS, easing = LinearEasing)))
+    }
+    val hum = if (reducedMotion) null else {
+        rememberInfiniteTransition().animateFloat(1f, HUM_DIM, infiniteRepeatable(tween(HUM_MILLIS), RepeatMode.Reverse))
+    }
 
     val lit by remember(accent, failingAt, reducedMotion) {
         derivedStateOf {
             List(accent.length) { i ->
                 val powered = reducedMotion || switchedOn(PowerSwitches, (power.value - letterDelay(i)) / POWER_MILLIS)
-                if (i == failingAt && !reducedMotion && power.value >= POWER_TOTAL) switchedOn(FailingSwitches, failing.value) else powered
+                if (i == failingAt && !reducedMotion && power.value >= POWER_TOTAL) switchedOn(FailingSwitches, failing?.value ?: 1f) else powered
             }
         }
     }
@@ -322,7 +326,7 @@ private fun NeonHeadline(
             style = style,
             modifier = Modifier.matchParentSize().bleed().graphicsLayer {
                 renderEffect = glowEffect
-                alpha = if (mood == NeonMood.HUM && !reducedMotion) hum.value else 1f
+                alpha = if (mood == NeonMood.HUM && !reducedMotion) (hum?.value ?: 1f) else 1f
             }.padding(GlowBleed),
         )
         if (mood == NeonMood.BUZZ) {

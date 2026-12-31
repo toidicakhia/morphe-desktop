@@ -30,6 +30,7 @@ import app.morphe.gui.ui.components.MorpheScrollbarStyle
 import app.morphe.gui.ui.screens.home.components.SimpleTopBar
 import app.morphe.gui.ui.screens.patching.components.*
 import app.morphe.gui.ui.theme.Animations
+import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.ui.theme.panelFill
@@ -103,6 +104,7 @@ fun PatchingScreenContent(viewModel: PatchingViewModel) {
     }
 
     val isSimple = LocalModeState.current.isSimple
+    val reducedMotion = LocalReducedMotion.current
     val isFailed = uiState.hasAutoNavigated &&
         (uiState.status == PatchingStatus.FAILED || uiState.status == PatchingStatus.CANCELLED)
     val canChangePatches = !isSimple &&
@@ -111,7 +113,7 @@ fun PatchingScreenContent(viewModel: PatchingViewModel) {
     AnimatedContent(
         targetState = isFailed,
         modifier = Modifier.fillMaxSize(),
-        transitionSpec = { Animations.screenEnter togetherWith Animations.screenExit },
+        transitionSpec = { Animations.screenEnter(reducedMotion) togetherWith Animations.screenExit(reducedMotion) },
     ) { failed ->
         if (failed) {
             PatchingFailureScreen(

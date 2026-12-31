@@ -46,6 +46,7 @@ import androidx.compose.ui.util.lerp
 import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.contrastingForeground
+import app.morphe.gui.ui.theme.motionSpec
 import app.morphe.gui.ui.theme.outlineBorder
 import kotlin.math.floor
 
@@ -92,6 +93,7 @@ fun <T> MorpheSegmentedControl(
     )
     val thumbColor by animateColorAsState(
         targetValue = segments.getOrNull(selectedIndex)?.color ?: MorpheTheme.colors.primary,
+        animationSpec = motionSpec(spring()),
         label = "segmentThumbColor",
     )
     Box(
@@ -169,6 +171,7 @@ private fun <T> SegmentCell(
             hovered && enabled -> scheme.onSurface
             else -> scheme.onSurfaceVariant
         },
+        animationSpec = motionSpec(spring()),
         label = "segmentText",
     )
     Box(

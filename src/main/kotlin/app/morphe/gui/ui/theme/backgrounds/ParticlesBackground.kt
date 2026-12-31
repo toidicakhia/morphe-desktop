@@ -15,9 +15,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import app.morphe.gui.ui.theme.LocalReducedMotion
 import kotlin.math.abs
 import kotlin.math.sqrt
 import kotlin.random.Random
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 /** Animated background rendering drifting particles and connection lines with completion burst. */
@@ -31,6 +33,7 @@ fun ParticlesBackground(
     val primaryColor = MaterialTheme.colorScheme.primary
     val secondaryColor = MaterialTheme.colorScheme.secondary
     val tertiaryColor = MaterialTheme.colorScheme.tertiary
+    val reducedMotion = LocalReducedMotion.current
 
     val coroutineScope = rememberCoroutineScope()
 
@@ -80,9 +83,19 @@ fun ParticlesBackground(
         var lastFrameMs = withInfiniteAnimationFrameMillis { it }
         var currentSpeed = targetSpeedState.floatValue
         while (true) {
+            if (targetSpeedState.floatValue == 0f && currentSpeed < 0.01f) {
+                currentSpeed = 0f
+                snapshotFlow { targetSpeedState.floatValue }.first { it != 0f }
+                lastFrameMs = withInfiniteAnimationFrameMillis { it }
+            }
             withInfiniteAnimationFrameMillis { frameMs ->
                 val delta = (frameMs - lastFrameMs).coerceIn(0L, 64L).toFloat()
                 lastFrameMs = frameMs
+
+                if (targetSpeedState.floatValue == 0f) {
+                    currentSpeed = 0f
+                    return@withInfiniteAnimationFrameMillis
+                }
 
                 currentSpeed += (targetSpeedState.floatValue - currentSpeed) * (delta / 1000f) * 2.5f
                 val speedScale = currentSpeed * (delta / 16.67f)
@@ -117,6 +130,8 @@ fun ParticlesBackground(
     }
 
     Canvas(modifier = modifier.fillMaxSize()) {
+        // Reference reducedMotion so a setting change recomposes and redraws the static frame.
+        reducedMotion
         val tiltX = if (enableParallax) tiltXState.value else 0f
         val tiltY = if (enableParallax) tiltYState.value else 0f
         val ep = explodeProgress.value

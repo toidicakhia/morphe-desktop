@@ -19,7 +19,6 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.morphe.gui.ui.theme.LocalReducedMotion
-import app.morphe.gui.ui.theme.MorpheMotion
 import java.awt.Cursor
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.delay
@@ -57,11 +56,11 @@ fun Modifier.maxWidth(max: Dp): Modifier = layout { measurable, constraints ->
 fun Modifier.staggeredEntrance(index: Int, stepMillis: Long = 40L, startMillis: Long = 80L, play: Boolean = true): Modifier = if (!play) this else composed {
     val reducedMotion = LocalReducedMotion.current
     val progress = remember { Animatable(0f) }
-    LaunchedEffect(Unit) {
-        delay((startMillis + index * stepMillis).milliseconds)
+    LaunchedEffect(reducedMotion) {
         if (reducedMotion) {
-            progress.animateTo(1f, MorpheMotion.mediumTween())
+            progress.snapTo(1f)
         } else {
+            delay((startMillis + index * stepMillis).milliseconds)
             progress.animateTo(1f, spring(dampingRatio = 0.7f, stiffness = Spring.StiffnessMediumLow))
         }
     }

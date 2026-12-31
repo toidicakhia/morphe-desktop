@@ -61,6 +61,9 @@ import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.contrastingForeground
+import app.morphe.gui.ui.theme.motionEnter
+import app.morphe.gui.ui.theme.motionExit
+import app.morphe.gui.ui.theme.motionSpec
 import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.morphe_desktop.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
@@ -94,7 +97,7 @@ internal fun PatchListItem(
             isHovered -> colors.outlineVariant
             else -> colors.outlineVariant.copy(alpha = 0.5f)
         },
-        animationSpec = MorpheMotion.fastTween()
+        animationSpec = motionSpec(MorpheMotion.fastTween())
     )
 
     var showOptions by remember { mutableStateOf(false) }
@@ -261,8 +264,8 @@ internal fun PatchListItem(
 
             AnimatedVisibility(
                 visible = showOptions,
-                enter = expandVertically(),
-                exit = shrinkVertically()
+                enter = motionEnter(expandVertically()),
+                exit = motionExit(shrinkVertically())
             ) {
                 Column(
                     modifier = Modifier

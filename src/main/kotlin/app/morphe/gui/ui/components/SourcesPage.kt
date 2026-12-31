@@ -70,6 +70,7 @@ import app.morphe.gui.ui.components.sources.SourceCardActions
 import app.morphe.gui.ui.components.sources.SourceCardModel
 import app.morphe.gui.ui.components.sources.resolveIssuesUrl
 import app.morphe.gui.ui.icons.MorpheIcons
+import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.util.SourceDetails
@@ -112,6 +113,7 @@ fun SourcesPage(
     onTrustSigningKey: (sourceId: String, newKey: String?) -> Unit = { _, _ -> },
     modifier: Modifier = Modifier,
 ) {
+    val reducedMotion = LocalReducedMotion.current
     var showAddDialog by remember { mutableStateOf(false) }
     var showImportDialog by remember { mutableStateOf(false) }
     var editingSource by remember { mutableStateOf<PatchSource?>(null) }
@@ -176,9 +178,11 @@ fun SourcesPage(
                             LaunchedEffect(flashId) {
                                 if (flashId != id) return@LaunchedEffect
                                 bringIntoView.bringIntoView()
-                                repeat(2) {
-                                    flash.animateTo(1f, tween(180))
-                                    flash.animateTo(0f, tween(420))
+                                if (!reducedMotion) {
+                                    repeat(2) {
+                                        flash.animateTo(1f, tween(180))
+                                        flash.animateTo(0f, tween(420))
+                                    }
                                 }
                                 flashId = null
                             }
@@ -277,7 +281,7 @@ fun SourcesPage(
                                             },
                                         )
                                     }
-                                    .animatePlacement(enabled = !isDragging)
+                                    .animatePlacement(enabled = !isDragging && !reducedMotion)
                                     .staggeredEntrance(index, play = playEntrance)
                                     .zIndex(if (isDragging) 1f else 0f)
                                     .graphicsLayer {

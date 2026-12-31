@@ -27,7 +27,7 @@ val DEFAULT_PATCH_SOURCE = PatchSource(
     deletable = false
 )
 
-/** Whether the app's bigger animations run. [SYSTEM] follows the OS reduce-motion setting. */
+/** Whether app animations run. [REDUCED] cuts them for accessibility and low-end machines; [SYSTEM] follows the OS setting. */
 @Serializable
 enum class MotionPreference { SYSTEM, FULL, REDUCED }
 

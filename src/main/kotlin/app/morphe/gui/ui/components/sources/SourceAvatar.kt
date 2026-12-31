@@ -7,6 +7,7 @@ package app.morphe.gui.ui.components.sources
 
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -51,6 +52,7 @@ import app.morphe.gui.data.model.PatchSource
 import app.morphe.gui.data.model.PatchSourceType
 import app.morphe.gui.ui.components.MorpheTooltip
 import app.morphe.gui.ui.icons.MorpheIcons
+import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.colorToHSL
 import app.morphe.gui.ui.theme.outlineBorder
@@ -165,8 +167,9 @@ internal fun SourceAvatar(
     ringColor: Color,
 ) {
     val corner by animateDpAsState(
-        if (round) 22.dp else MorpheTheme.shapes.mediumDp,
-        spring(dampingRatio = 0.6f, stiffness = Spring.StiffnessMediumLow),
+        targetValue = if (round) 22.dp else MorpheTheme.shapes.mediumDp,
+        animationSpec = if (LocalReducedMotion.current) snap() else spring(dampingRatio = 0.6f, stiffness = Spring.StiffnessMediumLow),
+        label = "sourceAvatarCorner",
     )
     Box {
         SourceAvatarBox(

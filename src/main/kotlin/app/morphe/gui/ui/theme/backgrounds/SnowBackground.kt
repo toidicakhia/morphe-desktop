@@ -18,6 +18,7 @@ import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
+import app.morphe.gui.ui.theme.LocalReducedMotion
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -33,6 +34,7 @@ fun SnowBackground(
     patchingCompleted: Boolean = false
 ) {
     val snowColor = MaterialTheme.colorScheme.primary
+    val reducedMotion = LocalReducedMotion.current
     val coroutineScope = rememberCoroutineScope()
 
     (val tiltXState = tiltX, val tiltYState = tiltY) = LocalParallaxState.current
@@ -107,7 +109,8 @@ fun SnowBackground(
         val height = size.height
         val tiltX = if (enableParallax) tiltXState.value else 0f
         val tiltY = if (enableParallax) tiltYState.value else 0f
-        val globalTime = animatedTime.value % 120000f
+        // Keep a static mid-cycle scene when reduced motion freezes the background clock.
+        val globalTime = if (reducedMotion) 60000f else animatedTime.value % 120000f
 
         // Loop fade factor.
         val fadeDuration = 2000f

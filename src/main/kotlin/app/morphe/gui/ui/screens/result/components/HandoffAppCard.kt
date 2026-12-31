@@ -49,6 +49,7 @@ import app.morphe.gui.ui.components.rememberLabelColumnWidth
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.motionSpec
 import app.morphe.gui.util.AppIconState
 import app.morphe.morphe_desktop.generated.resources.Res
 import app.morphe.morphe_desktop.generated.resources.handoff_copy_path
@@ -85,7 +86,7 @@ internal fun HandoffAppCard(
 ) {
     val outline = MaterialTheme.colorScheme.outlineVariant
     val shape = MorpheTheme.shapes.large
-    val iconAlpha by animateFloatAsState(if (sent) 0.5f else 1f, MorpheMotion.revealTween())
+    val iconAlpha by animateFloatAsState(if (sent) 0.5f else 1f, motionSpec(MorpheMotion.revealTween()))
 
     Column(
         modifier = modifier,

@@ -57,8 +57,12 @@ import app.morphe.gui.ui.components.SlimPasswordField
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.icons.autoMirrored
 import app.morphe.gui.ui.icons.icon
+import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.motionContentTransform
+import app.morphe.gui.ui.theme.motionEnter
+import app.morphe.gui.ui.theme.motionExit
 import app.morphe.morphe_desktop.generated.resources.*
 import io.ktor.client.HttpClient
 import kotlinx.coroutines.launch
@@ -313,6 +317,7 @@ private fun TokenCheckFooter(
     check: TokenCheck?,
     checking: Boolean,
 ) {
+    val reducedMotion = LocalReducedMotion.current
     val footer = when {
         checking -> CheckFooter(
             text = stringResource(Res.string.settings_access_token_checking, hostName),
@@ -343,12 +348,12 @@ private fun TokenCheckFooter(
 
     AnimatedVisibility(
         visible = footer != null,
-        enter = expandVertically(MorpheMotion.mediumTween()) + fadeIn(MorpheMotion.fastTween()),
-        exit = shrinkVertically(MorpheMotion.mediumTween()) + fadeOut(MorpheMotion.fastTween()),
+        enter = motionEnter(expandVertically(MorpheMotion.mediumTween()) + fadeIn(MorpheMotion.fastTween())),
+        exit = motionExit(shrinkVertically(MorpheMotion.mediumTween()) + fadeOut(MorpheMotion.fastTween())),
     ) {
         AnimatedContent(
             targetState = latestFooter,
-            transitionSpec = { fadeIn(MorpheMotion.fastTween()) togetherWith fadeOut(MorpheMotion.fastTween()) },
+            transitionSpec = { motionContentTransform(reducedMotion, fadeIn(MorpheMotion.fastTween()) togetherWith fadeOut(MorpheMotion.fastTween())) },
             label = "tokenCheck",
         ) { shown ->
             if (shown != null) {

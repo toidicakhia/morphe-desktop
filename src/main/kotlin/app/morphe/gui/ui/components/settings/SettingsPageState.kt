@@ -94,7 +94,7 @@ class SettingsPageState internal constructor(
         scope.launch { scroll.scrollTo(0) }
     }
 
-    fun jumpTo(section: SettingsSectionId) {
+    fun jumpTo(section: SettingsSectionId, reducedMotion: Boolean = false) {
         query = ""
         category = section.category
         navigations++
@@ -103,7 +103,8 @@ class SettingsPageState internal constructor(
         scope.launch {
             try {
                 val top = snapshotFlow { sectionTops[section] }.filterNotNull().first()
-                scroll.animateScrollTo((top - JUMP_MARGIN_PX).coerceAtLeast(0))
+                val target = (top - JUMP_MARGIN_PX).coerceAtLeast(0)
+                if (reducedMotion) scroll.scrollTo(target) else scroll.animateScrollTo(target)
             } finally {
                 pinnedScroll = scroll.value
             }

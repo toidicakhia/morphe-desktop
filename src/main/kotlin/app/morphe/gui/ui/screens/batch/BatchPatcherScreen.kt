@@ -97,7 +97,10 @@ import app.morphe.gui.ui.screens.patching.components.PatchErrorDialog
 import app.morphe.gui.ui.screens.patching.components.PatchRunReportDialog
 import app.morphe.gui.ui.screens.patching.components.patchErrorDiagnosticsFromBatch
 import app.morphe.gui.ui.theme.Animations
+import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.motionEnter
+import app.morphe.gui.ui.theme.motionExit
 import app.morphe.gui.ui.theme.screenScrim
 import app.morphe.gui.util.DeviceMonitor
 import app.morphe.gui.util.MorpheFilePicker
@@ -123,6 +126,7 @@ fun BatchPatcherScreen() {
     val adbPreference = LocalAdbPreference.current
     val patchingCompletedState = LocalPatchingCompleted.current
     val uriHandler = LocalUriHandler.current
+    val reducedMotion = LocalReducedMotion.current
     val scope = rememberCoroutineScope()
 
     val state by coordinator.state.collectAsState()
@@ -294,7 +298,7 @@ fun BatchPatcherScreen() {
                 } else {
                     AnimatedContent(
                         targetState = displayState.phase,
-                        transitionSpec = { Animations.screenEnter togetherWith Animations.screenExit },
+                        transitionSpec = { Animations.screenEnter(reducedMotion) togetherWith Animations.screenExit(reducedMotion) },
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxWidth(),
@@ -359,8 +363,8 @@ fun BatchPatcherScreen() {
 
             AnimatedVisibility(
                 visible = isDragHovering,
-                enter = fadeIn(),
-                exit = fadeOut(),
+                enter = motionEnter(fadeIn()),
+                exit = motionExit(fadeOut()),
                 modifier = Modifier.fillMaxSize(),
             ) {
                 Box(

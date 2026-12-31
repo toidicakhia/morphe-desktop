@@ -19,12 +19,14 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import app.morphe.gui.ui.theme.LocalReducedMotion
 import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.math.sqrt
 import kotlin.random.Random
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 /** Animated warp space background with forward-moving stars, meteors, and completion flash. */
@@ -36,6 +38,7 @@ fun SpaceBackground(
     patchingCompleted: Boolean = false
 ) {
     val starColor = MaterialTheme.colorScheme.primary
+    val reducedMotion = LocalReducedMotion.current
     val coroutineScope = rememberCoroutineScope()
 
     (val tiltXState = tiltX, val tiltYState = tiltY) = LocalParallaxState.current
@@ -66,9 +69,20 @@ fun SpaceBackground(
         var lastFrameMs = withInfiniteAnimationFrameMillis { it }
         var currentSpeed = targetSpeedState.floatValue
         while (true) {
+            if (targetSpeedState.floatValue == 0f && currentSpeed < 0.01f) {
+                currentSpeed = 0f
+                snapshotFlow { targetSpeedState.floatValue }.first { it != 0f }
+                lastFrameMs = withInfiniteAnimationFrameMillis { it }
+            }
             withInfiniteAnimationFrameMillis { frameMs ->
                 val delta = (frameMs - lastFrameMs).coerceIn(0L, 64L).toFloat()
                 lastFrameMs = frameMs
+
+                // Turn off the warp effect when the speed target is zero (reduced motion).
+                if (targetSpeedState.floatValue == 0f) {
+                    currentSpeed = 0f
+                    return@withInfiniteAnimationFrameMillis
+                }
 
                 val speedBoost = 3f
 
@@ -101,7 +115,11 @@ fun SpaceBackground(
     // Occasional shooting star spawner.
     var meteor by remember { mutableStateOf<MeteorState?>(null) }
     val meteorProgress = remember { Animatable(0f) }
-    LaunchedEffect(Unit) {
+    LaunchedEffect(reducedMotion) {
+        if (reducedMotion) {
+            meteor = null
+            return@LaunchedEffect
+        }
         while (true) {
             delay(Random.nextLong(40000, 60000).milliseconds)
             val direction = Random.nextInt(2)

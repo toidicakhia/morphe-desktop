@@ -16,6 +16,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.luminance
+import app.morphe.gui.ui.theme.LocalReducedMotion
 import kotlin.math.cos
 import kotlin.math.min
 import kotlin.math.pow
@@ -46,6 +47,7 @@ fun FireworksBackground(
     patchingCompleted: Boolean = false,
 ) {
     val isDarkTheme = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    val reducedMotion = LocalReducedMotion.current
     val palette = if (isDarkTheme) {
         listOf(Color(0xFFFFD54F), Color(0xFFFF6E6E), Color(0xFF64FFDA), Color(0xFFB388FF), Color(0xFF82B1FF), Color.White)
     } else {
@@ -62,6 +64,10 @@ fun FireworksBackground(
 
     // FireworksShow mutates in place; step triggers Canvas redraws.
     val show = remember { FireworksShow(palette.size) }
+    if (reducedMotion) {
+        // Seed a still burst so the static frame is not an empty background.
+        remember(show) { repeat(18) { show.advance(0.05f, finale = true) } }
+    }
     val flashGlows = remember(palette) {
         palette.map { unitRadialGlow(0f to it.copy(alpha = 0.35f), 1f to Color.Transparent) }
     }

@@ -81,6 +81,8 @@ import app.morphe.gui.ui.components.SlimSearchField
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.screens.home.ApkInfo
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.motionEnter
+import app.morphe.gui.ui.theme.motionExit
 import app.morphe.gui.ui.theme.outlineStroke
 import app.morphe.gui.ui.theme.panelFill
 import app.morphe.gui.util.AppIconSource
@@ -583,8 +585,8 @@ internal fun SupportedAppsListPane(
             // Floating bottom multi-select bar so entering selection never shifts the grid.
             this@Column.AnimatedVisibility(
                 visible = isSelecting,
-                enter = fadeIn() + slideInVertically { it / 2 },
-                exit = fadeOut() + slideOutVertically { it / 2 },
+                enter = motionEnter(fadeIn() + slideInVertically { it / 2 }),
+                exit = motionExit(fadeOut() + slideOutVertically { it / 2 }),
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .padding(horizontal = 16.dp, vertical = 12.dp),

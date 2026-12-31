@@ -32,6 +32,7 @@ import app.morphe.engine.options.ImageSize
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.motionSpec
 import app.morphe.gui.util.MorpheFilePicker
 import app.morphe.morphe_desktop.generated.resources.*
 import java.io.File
@@ -88,7 +89,7 @@ fun MorphePathInput(
             isFocused -> colors.primary.copy(alpha = 0.6f)
             else -> colors.primary.copy(alpha = 0.2f)
         },
-        animationSpec = MorpheMotion.fastTween(),
+        animationSpec = motionSpec(MorpheMotion.fastTween()),
         label = "pathInputBorder",
     )
 

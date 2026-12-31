@@ -37,6 +37,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.MorpheTheme
 import kotlin.math.ceil
 import kotlin.random.Random
@@ -110,6 +111,7 @@ fun MatrixBackground(
     patchingCompleted: Boolean = false
 ) {
     val isDarkTheme = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    val reducedMotion = LocalReducedMotion.current
     val [startColor, endColor] = resolveMatrixGradientColors(
         isMonochrome = MorpheTheme.isMonochrome,
         primary = MaterialTheme.colorScheme.primary,
@@ -183,7 +185,8 @@ fun MatrixBackground(
         Canvas(modifier = Modifier.fillMaxSize().graphicsLayer()) {
             val tiltX = if (enableParallax) tiltXState.value else 0f
             val tiltY = if (enableParallax) tiltYState.value else 0f
-            val globalTime = animatedTime.value % CYCLE_MS
+            // Keep a static mid-cycle scene when reduced motion freezes the background clock.
+            val globalTime = if (reducedMotion) CYCLE_MS / 2f else animatedTime.value % CYCLE_MS
             val burst = burstProgress.value
 
             val cycleFade = when {

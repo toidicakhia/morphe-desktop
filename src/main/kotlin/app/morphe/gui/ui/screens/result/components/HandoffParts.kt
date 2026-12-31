@@ -60,6 +60,8 @@ import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.screens.patching.components.PatchingReportButton
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.motionEnter
+import app.morphe.gui.ui.theme.motionExit
 import app.morphe.gui.ui.theme.outlineStroke
 import app.morphe.morphe_desktop.generated.resources.Res
 import app.morphe.morphe_desktop.generated.resources.close
@@ -290,8 +292,8 @@ internal fun RunLogDrawer(
     AnimatedVisibility(
         visible = open,
         modifier = modifier,
-        enter = slideInHorizontally(MorpheMotion.revealTween()) { it } + fadeIn(MorpheMotion.mediumTween()),
-        exit = slideOutHorizontally(MorpheMotion.revealTween(MorpheMotion.DURATION_REVEAL_SHORT)) { it } + fadeOut(MorpheMotion.mediumTween()),
+        enter = motionEnter(slideInHorizontally(MorpheMotion.revealTween()) { it } + fadeIn(MorpheMotion.mediumTween())),
+        exit = motionExit(slideOutHorizontally(MorpheMotion.revealTween(MorpheMotion.DURATION_REVEAL_SHORT)) { it } + fadeOut(MorpheMotion.mediumTween())),
     ) {
         val rule = MaterialTheme.colorScheme.outlineVariant
         Column(

@@ -79,6 +79,7 @@ import app.morphe.gui.ui.screens.result.StepStatus
 import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.motionContentTransform
 import app.morphe.gui.ui.theme.outlineStroke
 import app.morphe.morphe_desktop.generated.resources.*
 import org.jetbrains.compose.resources.pluralStringResource
@@ -122,6 +123,7 @@ internal fun HandoffCenter(
     actions: HandoffActions,
     modifier: Modifier = Modifier,
 ) {
+    val reducedMotion = LocalReducedMotion.current
     val key = when {
         state.phase == HandoffPhase.READY && !state.apkExists -> "gone"
         state.phase == HandoffPhase.READY && state.otherKeyTarget != null -> "otherKey"
@@ -130,7 +132,7 @@ internal fun HandoffCenter(
     AnimatedContent(
         targetState = key,
         modifier = modifier,
-        transitionSpec = { fadeIn(MorpheMotion.revealTween(MorpheMotion.DURATION_REVEAL_SHORT)) togetherWith fadeOut(MorpheMotion.fastTween()) },
+        transitionSpec = { motionContentTransform(reducedMotion, fadeIn(MorpheMotion.revealTween(MorpheMotion.DURATION_REVEAL_SHORT)) togetherWith fadeOut(MorpheMotion.fastTween())) },
         contentAlignment = Alignment.Center,
     ) { shown ->
         Column(
@@ -427,12 +429,16 @@ private fun Installing(state: ResultUiState, appName: String) {
 
 @Composable
 private fun StepDots(steps: List<StepStatus>) {
-    val pulse by rememberInfiniteTransition().animateFloat(
-        initialValue = 1f,
-        targetValue = 0.4f,
-        animationSpec = infiniteRepeatable(tween(500), RepeatMode.Reverse),
-    )
     val reducedMotion = LocalReducedMotion.current
+    val pulse = if (reducedMotion) 1f else {
+        val transition = rememberInfiniteTransition()
+        val animated by transition.animateFloat(
+            initialValue = 1f,
+            targetValue = 0.4f,
+            animationSpec = infiniteRepeatable(tween(500), RepeatMode.Reverse),
+        )
+        animated
+    }
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         steps.forEach { step ->
             val color = when (step.state) {
@@ -450,7 +456,10 @@ private fun StepDots(steps: List<StepStatus>) {
 private fun SuccessMark() {
     val reducedMotion = LocalReducedMotion.current
     val pop = remember { Animatable(if (reducedMotion) 1f else 0.3f) }
-    LaunchedEffect(Unit) { pop.animateTo(1f, spring(dampingRatio = 0.45f, stiffness = 300f)) }
+    LaunchedEffect(reducedMotion) {
+        if (reducedMotion) pop.snapTo(1f)
+        else pop.animateTo(1f, spring(dampingRatio = 0.45f, stiffness = 300f))
+    }
     val ok = MorpheTheme.colors.secondary
     Box(
         modifier = Modifier

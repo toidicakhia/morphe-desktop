@@ -49,6 +49,8 @@ import app.morphe.gui.ui.screens.home.PatchedAppState
 import app.morphe.gui.ui.screens.home.components.HomeAppCard
 import app.morphe.gui.ui.screens.home.components.HomeAppEntry
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.motionEnter
+import app.morphe.gui.ui.theme.motionExit
 import app.morphe.gui.util.rememberAppIcon
 import app.morphe.morphe_desktop.generated.resources.*
 import org.jetbrains.compose.resources.StringResource
@@ -263,8 +265,8 @@ internal fun GlobalCardFillSelector(
 
         AnimatedVisibility(
             visible = mode == CardFillMode.SOLID || mode == CardFillMode.GRADIENT,
-            enter = expandVertically() + fadeIn(),
-            exit = shrinkVertically() + fadeOut(),
+            enter = motionEnter(expandVertically() + fadeIn()),
+            exit = motionExit(shrinkVertically() + fadeOut()),
         ) {
             CardFillModeEditor(
                 mode = mode,

@@ -35,6 +35,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.motionSpec
 import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.morphe_desktop.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
@@ -87,7 +88,7 @@ fun MorpheErrorBar(
         val dismissBg by animateColorAsState(
             if (isDismissHovered) accentColor.copy(alpha = 0.12f)
             else Color.Transparent,
-            animationSpec = MorpheMotion.fastTween()
+            animationSpec = motionSpec(MorpheMotion.fastTween())
         )
         Box(
             modifier = Modifier

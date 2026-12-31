@@ -85,6 +85,7 @@ import app.morphe.gui.ui.screens.home.components.CommunityPatchesNoticeDialog
 import app.morphe.gui.ui.screens.home.components.relativeOrShortDate
 import app.morphe.gui.ui.theme.MorpheMonoFamily
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.motionSpec
 import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.util.MorpheFilePicker
 import app.morphe.gui.util.PatchSourceNaming
@@ -694,7 +695,11 @@ private fun PositionField(position: Int, total: Int, onPosition: (Int) -> Unit, 
                 }
             }
     }
-    val border by animateColorAsState(if (focused) colors.primary else colors.primary.copy(alpha = 0.35f))
+    val border by animateColorAsState(
+        if (focused) colors.primary else colors.primary.copy(alpha = 0.35f),
+        animationSpec = motionSpec(androidx.compose.animation.core.spring()),
+        label = "sourcePriorityBorder",
+    )
     val shape = RoundedCornerShape(7.dp)
     val style = TextStyle(fontFamily = MorpheMonoFamily, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = colors.primary)
     MorpheTooltip(text = stringResource(Res.string.patch_source_dialog_priority_tooltip)) {
@@ -792,7 +797,9 @@ private fun SourceField(
             }
     }
     val border by animateColorAsState(
-        when {
+        animationSpec = motionSpec(androidx.compose.animation.core.spring()),
+        label = "sourceUrlBorder",
+        targetValue = when {
             blocked || invalid -> danger.copy(alpha = 0.7f)
             duplicate -> warning.copy(alpha = 0.7f)
             focused -> primary
@@ -1329,7 +1336,11 @@ private fun GhostCard(position: Int, dropHover: Boolean = false, modifier: Modif
     val scheme = MaterialTheme.colorScheme
     val shape = MorpheTheme.shapes.large
     val dashed = if (dropHover) colors.primary else scheme.outlineVariant
-    val fill by animateColorAsState(if (dropHover) colors.primary.copy(alpha = 0.06f) else Color.Transparent)
+    val fill by animateColorAsState(
+        if (dropHover) colors.primary.copy(alpha = 0.06f) else Color.Transparent,
+        animationSpec = motionSpec(androidx.compose.animation.core.spring()),
+        label = "sourceDropFill",
+    )
 
     Column(
         modifier = modifier

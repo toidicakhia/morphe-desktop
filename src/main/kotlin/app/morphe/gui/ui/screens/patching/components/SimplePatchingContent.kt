@@ -125,7 +125,7 @@ internal fun SimplePatchingContent(
                     stroke = stroke,
                     trackStroke = stroke,
                     wavelength = 40.dp,
-                    amplitude = { WavyProgressIndicatorDefaults.indicatorAmplitude(it) * 0.6f }
+                    amplitude = { if (reducedMotion) 0f else WavyProgressIndicatorDefaults.indicatorAmplitude(it) * 0.6f }
                 )
 
                 Column(
@@ -154,8 +154,8 @@ internal fun SimplePatchingContent(
 
             AnimatedVisibility(
                 visible = showSlowWarning,
-                enter = fadeIn() + expandVertically(),
-                exit = fadeOut() + shrinkVertically()
+                enter = motionEnter(fadeIn() + expandVertically()),
+                exit = motionExit(fadeOut() + shrinkVertically())
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Row(
@@ -186,7 +186,7 @@ internal fun SimplePatchingContent(
             val statusMessage = if (isCompleted) stringResource(Res.string.status_patching_completed) else step?.label().orEmpty()
             AnimatedContent(
                 targetState = statusMessage,
-                transitionSpec = { Animations.screenEnter togetherWith Animations.screenExit },
+                transitionSpec = { Animations.screenEnter(reducedMotion) togetherWith Animations.screenExit(reducedMotion) },
                 label = "statusMessageAnim"
             ) { targetMessage ->
                 Text(

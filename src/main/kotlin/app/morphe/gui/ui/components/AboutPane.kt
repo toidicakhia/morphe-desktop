@@ -73,8 +73,10 @@ import app.morphe.gui.ui.components.settings.SettingsSubViewHeader
 import app.morphe.gui.ui.components.settings.rememberSettingsCardBorderColor
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.theme.Animations
+import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.motionSpec
 import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.ui.theme.outlineStroke
 import app.morphe.morphe_desktop.generated.resources.*
@@ -137,6 +139,7 @@ fun AboutPane(
     val appUpdateState by appUpdateManager.state.collectAsState()
     val isPatching by LocalIsPatching.current
     val exitApplication = LocalExitApplication.current
+    val reducedMotion = LocalReducedMotion.current
 
     LaunchedEffect(updateCheckRepository) {
         updateCheck = updateCheckRepository.checkUpdate()
@@ -145,7 +148,7 @@ fun AboutPane(
     AnimatedContent(
         targetState = peopleList,
         modifier = modifier.fillMaxSize(),
-        transitionSpec = { Animations.screenEnter togetherWith Animations.screenExit },
+        transitionSpec = { Animations.screenEnter(reducedMotion) togetherWith Animations.screenExit(reducedMotion) },
         label = "aboutPeopleTransition",
     ) { targetList ->
         if (targetList != null) {
@@ -592,7 +595,7 @@ private fun AboutTile(
     }
     val containerColor by animateColorAsState(
         targetValue = targetContainer,
-        animationSpec = MorpheMotion.fastTween(),
+        animationSpec = motionSpec(MorpheMotion.fastTween()),
         label = "aboutTileContainer",
     )
 
@@ -608,7 +611,7 @@ private fun AboutTile(
     }
     val borderColor by animateColorAsState(
         targetValue = targetBorder,
-        animationSpec = MorpheMotion.fastTween(),
+        animationSpec = motionSpec(MorpheMotion.fastTween()),
         label = "aboutTileBorder",
     )
 

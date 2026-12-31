@@ -14,6 +14,7 @@ import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import app.morphe.gui.ui.icons.MorpheIcons
+import app.morphe.gui.ui.theme.LocalReducedMotion
 
 /** Types of animated backgrounds available in the app. */
 enum class BackgroundType {
@@ -76,7 +77,9 @@ fun AnimatedBackground(
     patchingCompleted: () -> Boolean = { false }
 ) {
     val effectiveType = if (type == BackgroundType.RANDOM) resolvedType ?: BackgroundType.DEFAULT else type
-    val resolvedSpeed = speedMultiplier()
+    val reducedMotion = LocalReducedMotion.current
+    val resolvedSpeed = if (reducedMotion) 0f else speedMultiplier()
+    val effectiveParallax = enableParallax && !reducedMotion
     val resolvedPatchingCompleted = patchingCompleted()
 
     Box(
@@ -90,73 +93,73 @@ fun AnimatedBackground(
         when (effectiveType) {
             BackgroundType.CIRCLES -> CirclesBackground(
                 modifier = Modifier.fillMaxSize(),
-                enableParallax = enableParallax,
+                enableParallax = effectiveParallax,
                 speedMultiplier = resolvedSpeed,
                 patchingCompleted = resolvedPatchingCompleted
             )
             BackgroundType.RINGS -> RingsBackground(
                 modifier = Modifier.fillMaxSize(),
-                enableParallax = enableParallax,
+                enableParallax = effectiveParallax,
                 speedMultiplier = resolvedSpeed,
                 patchingCompleted = resolvedPatchingCompleted
             )
             BackgroundType.MESH -> MeshBackground(
                 modifier = Modifier.fillMaxSize(),
-                enableParallax = enableParallax,
+                enableParallax = effectiveParallax,
                 speedMultiplier = resolvedSpeed,
                 patchingCompleted = resolvedPatchingCompleted
             )
             BackgroundType.SPACE -> SpaceBackground(
                 modifier = Modifier.fillMaxSize(),
-                enableParallax = enableParallax,
+                enableParallax = effectiveParallax,
                 speedMultiplier = resolvedSpeed,
                 patchingCompleted = resolvedPatchingCompleted
             )
             BackgroundType.SHAPES -> ShapesBackground(
                 modifier = Modifier.fillMaxSize(),
-                enableParallax = enableParallax,
+                enableParallax = effectiveParallax,
                 speedMultiplier = resolvedSpeed,
                 patchingCompleted = resolvedPatchingCompleted
             )
             BackgroundType.SNOW -> SnowBackground(
                 modifier = Modifier.fillMaxSize(),
-                enableParallax = enableParallax,
+                enableParallax = effectiveParallax,
                 speedMultiplier = resolvedSpeed,
                 patchingCompleted = resolvedPatchingCompleted
             )
             BackgroundType.GRID -> GridBackground(
                 modifier = Modifier.fillMaxSize(),
-                enableParallax = enableParallax,
+                enableParallax = effectiveParallax,
                 speedMultiplier = resolvedSpeed,
                 patchingCompleted = resolvedPatchingCompleted
             )
             BackgroundType.PARTICLES -> ParticlesBackground(
                 modifier = Modifier.fillMaxSize(),
-                enableParallax = enableParallax,
+                enableParallax = effectiveParallax,
                 speedMultiplier = resolvedSpeed,
                 patchingCompleted = resolvedPatchingCompleted
             )
             BackgroundType.LAVA -> LavaBackground(
                 modifier = Modifier.fillMaxSize(),
-                enableParallax = enableParallax,
+                enableParallax = effectiveParallax,
                 speedMultiplier = resolvedSpeed,
                 patchingCompleted = resolvedPatchingCompleted
             )
             BackgroundType.MATRIX -> MatrixBackground(
                 modifier = Modifier.fillMaxSize(),
-                enableParallax = enableParallax,
+                enableParallax = effectiveParallax,
                 speedMultiplier = resolvedSpeed,
                 patchingCompleted = resolvedPatchingCompleted
             )
             BackgroundType.HALLOWEEN -> HalloweenBackground(
                 modifier = Modifier.fillMaxSize(),
-                enableParallax = enableParallax,
+                enableParallax = effectiveParallax,
                 speedMultiplier = resolvedSpeed,
                 patchingCompleted = resolvedPatchingCompleted
             )
             BackgroundType.FIREWORKS -> FireworksBackground(
                 modifier = Modifier.fillMaxSize(),
-                enableParallax = enableParallax,
+                enableParallax = effectiveParallax,
                 speedMultiplier = resolvedSpeed,
                 patchingCompleted = resolvedPatchingCompleted
             )

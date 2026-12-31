@@ -67,6 +67,7 @@ import androidx.compose.ui.window.PopupProperties
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.motionSpec
 import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.ui.theme.outlineStroke
 import app.morphe.gui.ui.theme.panelFill
@@ -205,7 +206,7 @@ fun MorpheEditableDropdown(
             expanded || isFocused -> accents.primary.copy(alpha = 0.6f)
             else -> accents.primary.copy(alpha = 0.2f)
         },
-        animationSpec = MorpheMotion.fastTween(),
+        animationSpec = motionSpec(MorpheMotion.fastTween()),
         label = "editableDropdownBorder",
     )
 

@@ -52,6 +52,7 @@ import app.morphe.gui.ui.components.appCardColors
 import app.morphe.gui.ui.components.handCursor
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.screens.home.PatchedAppState
+import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.LocalThemeState
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.ThemeStyle
@@ -340,16 +341,22 @@ internal fun SkeletonAppCard(
     staggerOffsetMs: Int,
     modifier: Modifier = Modifier,
 ) {
-    val infinite = rememberInfiniteTransition(label = "skeletonPulse")
-    val alpha by infinite.animateFloat(
-        initialValue = 0.06f,
-        targetValue = 0.16f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 900, delayMillis = staggerOffsetMs),
-            repeatMode = RepeatMode.Reverse,
-        ),
-        label = "skeletonAlpha",
-    )
+    val reducedMotion = LocalReducedMotion.current
+    val alpha = if (reducedMotion) {
+        0.10f
+    } else {
+        val infinite = rememberInfiniteTransition(label = "skeletonPulse")
+        val animated by infinite.animateFloat(
+            initialValue = 0.06f,
+            targetValue = 0.16f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 900, delayMillis = staggerOffsetMs),
+                repeatMode = RepeatMode.Reverse,
+            ),
+            label = "skeletonAlpha",
+        )
+        animated
+    }
     val baseColor = MaterialTheme.colorScheme.onSurface.copy(alpha = alpha)
     val cardBg = MaterialTheme.colorScheme.surface.copy(alpha = 0.4f)
     val outline = MaterialTheme.colorScheme.outline.copy(alpha = 0.10f)

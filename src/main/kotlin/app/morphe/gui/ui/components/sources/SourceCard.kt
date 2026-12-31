@@ -85,8 +85,10 @@ import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.screens.home.components.fullDate
 import app.morphe.gui.ui.screens.home.components.humanSize
 import app.morphe.gui.ui.screens.home.components.relativeOrShortDate
+import app.morphe.gui.ui.theme.LocalReducedMotion
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.channelColor
+import app.morphe.gui.ui.theme.motionSpec
 import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.util.FormatUtils
 import app.morphe.gui.util.SourceApp
@@ -178,19 +180,27 @@ fun SourceCard(
     val accent = sourceAccent(source, avatar)
 
     val border by animateColorAsState(
-        when {
+        targetValue = when {
             isDragging -> primary
             isBlocked || failed -> danger.copy(alpha = 0.5f)
             on && hovered -> accent.copy(alpha = 0.6f)
             on -> accent.copy(alpha = 0.35f)
             hovered -> scheme.outlineVariant.copy(alpha = 0.7f)
             else -> scheme.outlineVariant.copy(alpha = 0.35f)
-        }
+        },
+        animationSpec = motionSpec(spring()),
+        label = "sourceCardBorder",
     )
     val cardBg by animateColorAsState(
-        if (on) scheme.surfaceContainer else scheme.surfaceContainer.copy(alpha = 0.35f)
+        targetValue = if (on) scheme.surfaceContainer else scheme.surfaceContainer.copy(alpha = 0.35f),
+        animationSpec = motionSpec(spring()),
+        label = "sourceCardBg",
     )
-    val contentAlpha by animateFloatAsState(if (on) 1f else 0.5f)
+    val contentAlpha by animateFloatAsState(
+        targetValue = if (on) 1f else 0.5f,
+        animationSpec = motionSpec(spring()),
+        label = "sourceCardContentAlpha",
+    )
 
     Column(
         modifier = modifier
@@ -347,7 +357,8 @@ fun SourceCard(
 
 @Composable
 private fun SourceRefreshButton(sourceName: String, spinning: Boolean, enabled: Boolean, onClick: () -> Unit) {
-    val rotation = if (spinning) {
+    val reducedMotion = LocalReducedMotion.current
+    val rotation = if (spinning && !reducedMotion) {
         val transition = rememberInfiniteTransition()
         transition.animateFloat(
             initialValue = 0f,
@@ -642,8 +653,16 @@ private fun Fact(
     val hover = remember { MutableInteractionSource() }
     val hovered by hover.collectIsHoveredAsState()
     val active = onClick != null && (hovered || expanded)
-    val tint by animateColorAsState(if (active) colors.primary else MaterialTheme.colorScheme.onSurface)
-    val chevronShift by animateDpAsState(if (active && !expanded && trailing == MorpheIcons.KeyboardArrowRight) 2.dp else 0.dp)
+    val tint by animateColorAsState(
+        targetValue = if (active) colors.primary else MaterialTheme.colorScheme.onSurface,
+        animationSpec = motionSpec(spring()),
+        label = "factTint",
+    )
+    val chevronShift by animateDpAsState(
+        targetValue = if (active && !expanded && trailing == MorpheIcons.KeyboardArrowRight) 2.dp else 0.dp,
+        animationSpec = motionSpec(spring()),
+        label = "factChevronShift",
+    )
     val body = @Composable { outerModifier: Modifier ->
         Column(
             horizontalAlignment = Alignment.Start,
@@ -676,7 +695,11 @@ private fun Fact(
             ) {
                 CompositionLocalProvider(LocalFactTint provides tint) { value() }
                 if (onClick != null && trailing != null) {
-                    val rotation by animateFloatAsState(if (expanded) 180f else 0f, spring(dampingRatio = 0.6f))
+                    val rotation by animateFloatAsState(
+                        targetValue = if (expanded) 180f else 0f,
+                        animationSpec = motionSpec(spring(dampingRatio = 0.6f)),
+                        label = "factChevronRotation",
+                    )
                     Icon(
                         trailing,
                         contentDescription = null,
@@ -1029,7 +1052,11 @@ private fun FooterAction(
     val colors = MorpheTheme.colors
     val hover = remember { MutableInteractionSource() }
     val hovered by hover.collectIsHoveredAsState()
-    val bg by animateColorAsState(if (hovered && enabled) colors.primary.copy(alpha = 0.06f) else Color.Transparent)
+    val bg by animateColorAsState(
+        targetValue = if (hovered && enabled) colors.primary.copy(alpha = 0.06f) else Color.Transparent,
+        animationSpec = motionSpec(spring()),
+        label = "footerActionBg",
+    )
     Row(
         modifier = modifier
             .fillMaxHeight()
@@ -1075,7 +1102,11 @@ private fun FooterIcon(
     nudgeUp: Boolean = false,
 ) {
     val hovered = LocalFooterHovered.current
-    val shift by animateDpAsState(if (hovered) (if (nudgeUp) (-2).dp else 3.dp) else 0.dp, spring(dampingRatio = 0.5f))
+    val shift by animateDpAsState(
+        targetValue = if (hovered) (if (nudgeUp) (-2).dp else 3.dp) else 0.dp,
+        animationSpec = motionSpec(spring(dampingRatio = 0.5f)),
+        label = "footerIconShift",
+    )
     Icon(
         icon,
         contentDescription = null,
@@ -1135,15 +1166,21 @@ private fun VerticalDivider() {
 
 @Composable
 internal fun Shimmer(width: Dp = 56.dp, modifier: Modifier = Modifier) {
-    val transition = rememberInfiniteTransition()
-    val alpha by transition.animateFloat(
-        initialValue = 0.35f,
-        targetValue = 0.8f,
-        animationSpec = infiniteRepeatable(
-            tween(700),
-            RepeatMode.Reverse,
-        ),
-    )
+    val reducedMotion = LocalReducedMotion.current
+    val alpha = if (reducedMotion) {
+        0.55f
+    } else {
+        val transition = rememberInfiniteTransition()
+        val animated by transition.animateFloat(
+            initialValue = 0.35f,
+            targetValue = 0.8f,
+            animationSpec = infiniteRepeatable(
+                tween(700),
+                RepeatMode.Reverse,
+            ),
+        )
+        animated
+    }
     Box(
         modifier
             .width(width)

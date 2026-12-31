@@ -92,6 +92,9 @@ import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.icons.autoMirrored
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.motionEnter
+import app.morphe.gui.ui.theme.motionExit
+import app.morphe.gui.ui.theme.motionSpec
 import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.ui.theme.outlineStroke
 import app.morphe.morphe_desktop.generated.resources.*
@@ -148,8 +151,8 @@ internal fun rememberSegmentShape(position: SegmentPosition): Shape {
         position == SegmentPosition.SINGLE || position == SegmentPosition.LAST -> 14.dp
         else -> 4.dp
     }
-    val topRadius by animateDpAsState(targetTop, MorpheMotion.fastTween(), label = "segmentTopRadius")
-    val bottomRadius by animateDpAsState(targetBottom, MorpheMotion.fastTween(), label = "segmentBottomRadius")
+    val topRadius by animateDpAsState(targetTop, motionSpec(MorpheMotion.fastTween()), label = "segmentTopRadius")
+    val bottomRadius by animateDpAsState(targetBottom, motionSpec(MorpheMotion.fastTween()), label = "segmentBottomRadius")
     return RoundedCornerShape(
         topStart = topRadius,
         topEnd = topRadius,
@@ -483,8 +486,8 @@ internal fun SettingsGroupContent(
 
                 AnimatedVisibility(
                     visible = shown[index],
-                    enter = expandVertically(MorpheMotion.mediumTween()) + fadeIn(MorpheMotion.fastTween()),
-                    exit = shrinkVertically(MorpheMotion.mediumTween()) + fadeOut(MorpheMotion.fastTween()),
+                    enter = motionEnter(expandVertically(MorpheMotion.mediumTween()) + fadeIn(MorpheMotion.fastTween())),
+                    exit = motionExit(shrinkVertically(MorpheMotion.mediumTween()) + fadeOut(MorpheMotion.fastTween())),
                 ) {
                     Column(modifier = Modifier.fillMaxWidth()) {
                         if (firstVisible != null && index > firstVisible) {
@@ -545,7 +548,7 @@ fun SettingsRow(
             interactive && hovered -> onSurface.copy(alpha = 0.035f)
             else -> onSurface.copy(alpha = 0f)
         },
-        MorpheMotion.fastTween(),
+        motionSpec(MorpheMotion.fastTween()),
         label = "settingsRowOverlay",
     )
 
@@ -580,7 +583,7 @@ fun SettingsRow(
                 hovered && active -> 1f
                 else -> RESET_RESTING_ALPHA
             },
-            MorpheMotion.fastTween(),
+            motionSpec(MorpheMotion.fastTween()),
             label = "settingsRowReset",
         )
         val resetControl: @Composable () -> Unit = {
@@ -1053,7 +1056,7 @@ fun SettingsSegmentCard(
         isHovered -> MaterialTheme.colorScheme.surfaceColorAtElevation(6.dp)
         else -> baseContainer
     }
-    val containerColor by animateColorAsState(targetContainer, MorpheMotion.fastTween(), label = "segmentContainer")
+    val containerColor by animateColorAsState(targetContainer, motionSpec(MorpheMotion.fastTween()), label = "segmentContainer")
 
     val baseBorder = if (problem) danger.copy(alpha = 0.65f) else rememberSettingsCardBorderColor()
     val targetBorder = when {
@@ -1062,7 +1065,7 @@ fun SettingsSegmentCard(
         isHovered -> lerp(baseBorder, MorpheTheme.colors.primary, 0.35f)
         else -> baseBorder
     }
-    val borderColor by animateColorAsState(targetBorder, MorpheMotion.fastTween(), label = "segmentBorder")
+    val borderColor by animateColorAsState(targetBorder, motionSpec(MorpheMotion.fastTween()), label = "segmentBorder")
 
     Surface(
         modifier = modifier

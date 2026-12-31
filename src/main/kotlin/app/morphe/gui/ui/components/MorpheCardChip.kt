@@ -36,6 +36,7 @@ import app.morphe.gui.ui.theme.LocalThemeState
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.ThemeStyle
+import app.morphe.gui.ui.theme.motionSpec
 import app.morphe.gui.ui.theme.outlineBorder
 
 /** Chip component with contrast styling adapted for card fills or plain surfaces. */
@@ -67,13 +68,13 @@ fun MorpheCardChip(
                 if (interactive && isHovered) 0.16f else 0.10f
             },
         ),
-        animationSpec = MorpheMotion.fastTween(),
+        animationSpec = motionSpec(MorpheMotion.fastTween()),
     )
     // Show border outline only for interactive chips when outlines are enabled.
     val showBorder = interactive && MorpheTheme.outlines
     val borderColor by animateColorAsState(
         if (showBorder) ink.copy(alpha = if (isHovered) 0.7f else 0.45f) else Color.Transparent,
-        animationSpec = MorpheMotion.fastTween(),
+        animationSpec = motionSpec(MorpheMotion.fastTween()),
     )
 
     var isTruncated by remember(text) { mutableStateOf(false) }

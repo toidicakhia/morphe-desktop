@@ -89,6 +89,7 @@ import app.morphe.gui.ui.icons.autoMirrored
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.contrastingForeground
+import app.morphe.gui.ui.theme.motionSpec
 import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.ui.theme.outlineStroke
 import app.morphe.morphe_desktop.generated.resources.*
@@ -324,7 +325,7 @@ private fun LanguageOptionCard(
     val secondaryLabel = languageSecondaryLabel(option, defaultCode)
     val badgeBorderColor by animateColorAsState(
         targetValue = if (isSelected) MorpheTheme.colors.primary else rememberSettingsCardBorderColor(),
-        animationSpec = MorpheMotion.fastTween(),
+        animationSpec = motionSpec(MorpheMotion.fastTween()),
         label = "languageBadgeBorder",
     )
 
@@ -413,7 +414,7 @@ private fun LanguageCardContainer(
     }
     val containerColor by animateColorAsState(
         targetValue = targetContainer,
-        animationSpec = MorpheMotion.fastTween(),
+        animationSpec = motionSpec(MorpheMotion.fastTween()),
         label = "languageCardContainer",
     )
 
@@ -426,7 +427,7 @@ private fun LanguageCardContainer(
     }
     val borderColor by animateColorAsState(
         targetValue = targetBorder,
-        animationSpec = MorpheMotion.fastTween(),
+        animationSpec = motionSpec(MorpheMotion.fastTween()),
         label = "languageCardBorder",
     )
 

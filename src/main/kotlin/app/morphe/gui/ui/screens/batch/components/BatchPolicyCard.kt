@@ -6,6 +6,10 @@
 package app.morphe.gui.ui.screens.batch.components
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -28,6 +32,8 @@ import app.morphe.gui.ui.components.MorpheSwitch
 import app.morphe.gui.ui.components.settings.SettingsSegmentCard
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.motionEnter
+import app.morphe.gui.ui.theme.motionExit
 import app.morphe.morphe_desktop.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
 
@@ -98,7 +104,11 @@ internal fun BatchPolicyCard(
                 )
             }
 
-            AnimatedVisibility(visible = installAfter) {
+            AnimatedVisibility(
+                visible = installAfter,
+                enter = motionEnter(fadeIn() + expandVertically()),
+                exit = motionExit(fadeOut() + shrinkVertically()),
+            ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,

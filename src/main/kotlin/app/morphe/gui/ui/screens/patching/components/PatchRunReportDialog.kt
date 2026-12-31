@@ -75,6 +75,9 @@ import app.morphe.gui.ui.screens.patching.PatchRunReport
 import app.morphe.gui.ui.screens.patching.PatchingStatus
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.motionEnter
+import app.morphe.gui.ui.theme.motionExit
+import app.morphe.gui.ui.theme.motionSpec
 import app.morphe.gui.ui.theme.panelFill
 import app.morphe.gui.util.currentLocale
 import app.morphe.morphe_desktop.generated.resources.Res
@@ -300,7 +303,7 @@ internal fun FoldingCardStack(
     val fills = fillExpanded.targetState
     val fillOpen by animateFloatAsState(
         targetValue = if (fills) 1f else 0f,
-        animationSpec = MorpheMotion.mediumTween(),
+        animationSpec = motionSpec(MorpheMotion.mediumTween()),
     )
 
     Layout(content = content, modifier = modifier) { measurables, constraints ->
@@ -343,7 +346,7 @@ internal fun ReportSectionCard(
     val expanded = expandedState.targetState
     val chevronRotation by animateFloatAsState(
         targetValue = if (expanded) 180f else 0f,
-        animationSpec = MorpheMotion.fastTween(),
+        animationSpec = motionSpec(MorpheMotion.fastTween()),
     )
     MorphePanel(
         modifier = modifier,
@@ -396,10 +399,14 @@ internal fun ReportSectionCard(
             AnimatedVisibility(
                 visibleState = expandedState,
                 modifier = FoldsToNothing,
-                enter = expandVertically(animationSpec = MorpheMotion.mediumTween()) +
-                    fadeIn(animationSpec = MorpheMotion.mediumTween()),
-                exit = shrinkVertically(animationSpec = MorpheMotion.mediumTween()) +
-                    fadeOut(animationSpec = MorpheMotion.fastTween()),
+                enter = motionEnter(
+                    expandVertically(animationSpec = MorpheMotion.mediumTween()) +
+                        fadeIn(animationSpec = MorpheMotion.mediumTween())
+                ),
+                exit = motionExit(
+                    shrinkVertically(animationSpec = MorpheMotion.mediumTween()) +
+                        fadeOut(animationSpec = MorpheMotion.fastTween())
+                ),
             ) {
                 Column(modifier = Modifier.fillMaxWidth()) {
                     HorizontalDivider(

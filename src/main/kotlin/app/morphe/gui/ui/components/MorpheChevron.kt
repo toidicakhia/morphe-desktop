@@ -18,6 +18,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.morphe.gui.ui.icons.MorpheIcons
 import app.morphe.gui.ui.theme.MorpheMotion
+import app.morphe.gui.ui.theme.motionSpec
 
 @Composable
 fun MorpheChevron(
@@ -28,7 +29,7 @@ fun MorpheChevron(
 ) {
     val rotation by animateFloatAsState(
         targetValue = if (expanded) 90f else 0f,
-        animationSpec = MorpheMotion.mediumTween(),
+        animationSpec = motionSpec(MorpheMotion.mediumTween()),
     )
     Icon(
         imageVector = MorpheIcons.KeyboardArrowRight,

@@ -66,6 +66,7 @@ import app.morphe.gui.ui.icons.autoMirrored
 import app.morphe.gui.ui.theme.MorpheMotion
 import app.morphe.gui.ui.theme.MorpheTheme
 import app.morphe.gui.ui.theme.THEME_PRESET_COLORS
+import app.morphe.gui.ui.theme.motionSpec
 import app.morphe.gui.ui.theme.ThemePreference
 import app.morphe.gui.ui.theme.ThemeStyle
 import app.morphe.gui.ui.theme.backgroundOver
@@ -354,7 +355,7 @@ internal fun AppearanceSettings(
                     MotionPreference.FULL -> stringResource(Res.string.settings_motion_desc_full)
                     MotionPreference.REDUCED -> stringResource(Res.string.settings_motion_desc_reduced)
                 },
-                keywords = listOf("animation", "reduce motion", "accessibility", "glitch", "shake"),
+                keywords = listOf("animation", "reduce motion", "accessibility", "glitch", "shake", "low-end", "performance", "slow"),
                 segments = listOf(
                     MorpheSegment(MotionPreference.SYSTEM, stringResource(Res.string.settings_motion_follow_system)),
                     MorpheSegment(MotionPreference.FULL, stringResource(Res.string.settings_motion_full)),
@@ -471,7 +472,7 @@ private fun ThemeModeCard(
             hovered -> MaterialTheme.colorScheme.outline
             else -> MaterialTheme.colorScheme.outlineVariant
         },
-        MorpheMotion.fastTween(),
+        motionSpec(MorpheMotion.fastTween()),
         label = "themeCardRing",
     )
     val shape = MorpheTheme.shapes.small

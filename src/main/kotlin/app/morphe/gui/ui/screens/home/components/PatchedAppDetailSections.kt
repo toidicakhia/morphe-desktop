@@ -62,6 +62,8 @@ import app.morphe.gui.ui.screens.home.DeviceAppInfo
 import app.morphe.gui.ui.screens.home.PatchedAppState
 import app.morphe.gui.ui.screens.home.RecallUpdateInfo
 import app.morphe.gui.ui.theme.MorpheTheme
+import app.morphe.gui.ui.theme.motionEnter
+import app.morphe.gui.ui.theme.motionExit
 import app.morphe.gui.ui.theme.outlineBorder
 import app.morphe.gui.util.FormatUtils
 import app.morphe.gui.util.MorpheFilePicker
@@ -363,7 +365,7 @@ internal fun PatchSourceSection(
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.fillMaxWidth(),
                 )
-                AnimatedVisibility(visible = enabled, enter = DisclosureEnter, exit = DisclosureExit) {
+                AnimatedVisibility(visible = enabled, enter = motionEnter(DisclosureEnter), exit = motionExit(DisclosureExit)) {
 
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
@@ -400,7 +402,7 @@ internal fun PatchSourceSection(
             )
         }
 
-        AnimatedVisibility(visible = expanded, enter = DisclosureEnter, exit = DisclosureExit) {
+        AnimatedVisibility(visible = expanded, enter = motionEnter(DisclosureEnter), exit = motionExit(DisclosureExit)) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
 
                 when {

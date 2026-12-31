@@ -111,8 +111,9 @@ fun ChangelogSectionView(
     val isCollapsible = section.items.size > SECTION_PREVIEW_LIMIT
     val shownItems = if (isCollapsible && !expanded) section.items.take(SECTION_PREVIEW_SIZE) else section.items
 
+    val reducedMotion = LocalReducedMotion.current
     Column(
-        modifier = modifier.fillMaxWidth().animateContentSize(),
+        modifier = if (reducedMotion) modifier.fillMaxWidth() else modifier.fillMaxWidth().animateContentSize(),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         // Section Header Row (flat, unboxed)
